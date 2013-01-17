@@ -8,7 +8,7 @@ If you don't have a *running* cloud, you can't use it.
 
 ## To get started:
 
-1. [Go to the README](https://github.com/ibmcb/cbtool) first for startup documentation on how to begin using the tool from the command-line
+1. [START HERE: Go to the README](https://github.com/ibmcb/cbtool/wiki/START-HERE:-README:-Getting-Started-on-the-Command-Line) first for startup documentation on how to begin using the tool from the command-line
 2. Read our latest paper (to appear in IC2E 2013).
 3. Try to get connected with the [Graphical Wizard](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Wizard-for-first-time-connection)
 4. Try administrating the tool with the [Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
