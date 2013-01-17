@@ -5,6 +5,9 @@ First, Upon downloading the tool and successfully running $ ./configure,
 point your browser to:
 > ###     http://localhost:7080
 
+**NOTE: You *must* run the command-line tool once to bootstrap the User Interface, or it will not run.**
+[Follow these instructions](https://github.com/ibmcb/cbtool/wiki/START-HERE:-README:-Getting-Started-on-the-Command-Line) if you have not yet run the command-line.
+
 You will immediately get a prompt that looks like this:
 
 ![Connecting to the Toolkit with GUI](https://raw.github.com/ibmcb/cbtool/9eed51644799781008798a84d3ed38e75a1eaf36/docs/screenshots/connecting.png)
