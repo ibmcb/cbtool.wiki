@@ -4,9 +4,10 @@ Before you can monitor your experiments, make sure you have followed previous tu
 2. [Interact with the Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
 
 ### Monitoring your Benchmarks:
-Click on the "**Dashboard**" tab after you have some VMs or Virtual Applications running:
+Click on the **"Dashboard"** tab after you have some VMs or Virtual Applications running:
 
 Here you have several categories of runtime information to choose from:
+
 1. Provisioning Metrics
 2. Application Metrics
 3. VM operating system metrics (provided by Ganglia)
@@ -14,15 +15,15 @@ Here you have several categories of runtime information to choose from:
 
 ![dashboard](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/dashboard.png)
 
-### Additional Birds-Eye-View Statistics
+### Additional Birds-Eye-View **"Statistics"**
 
-The framework can potentially have thousands of virtual machines involved in a Benchmark which cannot be easily visualized. If you click on the "**Statistics tab**" there are several other lower-level runtime statistics to give a birds-eye view of the running experiment.
+The framework can potentially have thousands of virtual machines involved in a Benchmark which cannot be easily visualized. If you click on the **"Statistics"** tab, there are several other lower-level runtime statistics to give a birds-eye view of the running experiment.
 
 ![dashboard](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/statistics.png)
 
-### Changing Configuration During Runtime:
+### Changing **"Configuration"** During Runtime:
 
-For more advanced users, there is also a direct way to change the parameters of a running experiment.
+For more advanced users, the **"configuration"** tab gives you a direct way to change the parameters of a running experiment during runtime.
 
 For example, you might want to adjust the load-injection parameters of a particular application type or any other configurable parts of the experiment:
 
