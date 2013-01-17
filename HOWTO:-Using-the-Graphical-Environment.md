@@ -6,6 +6,7 @@ point your browser to:
 > ###     http://localhost:7080
 
 **NOTE: You *must* run the command-line tool once to bootstrap the User Interface, or it will not run.**
+
 [Follow these instructions](https://github.com/ibmcb/cbtool/wiki/START-HERE:-README:-Getting-Started-on-the-Command-Line) if you have not yet run the command-line.
 
 You will immediately get a prompt that looks like this:
