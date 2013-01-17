@@ -8,8 +8,11 @@ If you don't have a *running* cloud, you can't use it.
 
 ## To get started:
 
-1. [Go to the README](https://github.com/ibmcb/cbtool) first for startup documentation on how to begin using the tool.
+1. [Go to the README](https://github.com/ibmcb/cbtool) first for startup documentation on how to begin using the tool from the command-line
 2. Read our latest paper (to appear in IC2E 2013).
+3. Try to get connected with the [Graphical Wizard](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Wizard-for-first-time-connection)
+4. Try administrating the tool with the [Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
+5. Then try [monitoring your experiments with the Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Monitoring-with-the-Graphical-Environment)
 
 ## Features:
 
@@ -28,5 +31,7 @@ If you don't have a *running* cloud, you can't use it.
 5. VMWare vCloud (in progress)
 
 Contact:
+
 Marcio Silva marcios@us.ibm.com
+
 Michael R. Hines mrhines@us.ibm.com
