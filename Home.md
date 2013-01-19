@@ -1,10 +1,6 @@
 # Welcome to the Cloud Rapid Experimentation and Analysis Toolkit
 
-This toolkit is designed for rapid, large-scale experimentation in the Cloud.
-
-If you don't have a *running* cloud, you can't use it.
-
-( If you're not planning to run more than a handful of VMs, then this tool is really not for you. )
+Cloud Rapid Experimentation and Analysis Tool is a framework that automates IaaS cloud benchmarking through the running of controlled experiments.
 
 ## To get started:
 
