@@ -16,19 +16,19 @@ If you don't have a *running* cloud, you can't use it.
 6. Try to [save experimental results to CSV files on the commandline](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Save-Monitoring-Data-on-the-Command-Line)
 
 ## Features:
-
-1. It runs actual multi-tier benchmarks (both IBM and non-IBM software).
-2. It can orchestrate different arrival rates and lifetimes using probability distributions.
-3. It exercises all of the components of the Cloud, including hosts, virtual machines, and their applications.
-4. It has integrated monitoring of application and system performance.
-5. It is designed from the ground up to be highly-scalable and parallel.
+- Automatic deployment and controlled execution of multiple multi-tier applications.
+Each individual application can have a specific load profile using probability distributions.
+- Adapters for multiple clouds (EC2 and OpenStack, among others), with a plugin structure that allows new cloud models to be added incrementally.
+- Can orchestrate different arrival rates and lifetimes for VMs using probability distributions.
+- Collects application and system (OS) performance data from hosts and guests in real time.
+- It is designed from the ground up to be highly scalable and parallel.
 
 ## Supported Clouds:
 
-1. Amazon
+1. Amazon EC2
 2. OpenStack
-3. IBM SCP and IBM Tivoli
-4. Libvirt (for machines without clouds)
+3. IBM SCP and IBM SCE
+4. "pure" Libvirt+KVM or Libvirt+XEN (soon)
 5. VMWare vCloud (in progress)
 
 Contact:
