@@ -4,12 +4,13 @@ Cloud Rapid Experimentation and Analysis Tool is a framework that automates IaaS
 
 ## To get started:
 
-1. [START HERE: Go to the README](https://github.com/ibmcb/cbtool/wiki/START-HERE:-README:-Getting-Started-on-the-Command-Line) first for startup documentation on how to begin using the tool from the command-line
-2. Read our latest paper (to appear in IC2E 2013).
-3. Try to get connected with the [Graphical Wizard](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Wizard-for-first-time-connection)
-4. Try administrating the tool with the [Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
-5. Then try [monitoring your experiments with the Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Monitoring-with-the-Graphical-Environment)
-6. Try to [save experimental results to CSV files on the commandline](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Save-Monitoring-Data-on-the-Command-Line)
+1. [Perform the initial installation](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation)
+2. [Execute the first functional tests on the command line]
+3. Read our latest paper (to appear in IC2E 2013).
+4. Try to get connected with the [Graphical Wizard](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Wizard-for-first-time-connection)
+5. Try administrating the tool with the [Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
+6. Then try [monitoring your experiments with the Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Monitoring-with-the-Graphical-Environment)
+7. Try to [save experimental results to CSV files on the commandline](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Save-Monitoring-Data-on-the-Command-Line)
 
 ## Features:
 - Automatic deployment and controlled execution of multiple multi-tier applications.
