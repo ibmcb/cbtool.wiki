@@ -4,11 +4,17 @@ Here the steps to install the tool are shown. These were extracted from an actua
 
 ### STEP 1 - Clone the git repository:
 ubuntu@ip-10-245-25-28:~$ git clone https://github.com/ibmcb/cbtool.git
+
 Cloning into 'cbtool'...
+
 remote: Counting objects: 806, done.
+
 remote: Compressing objects: 100% (558/558), done.
+
 remote: Total 806 (delta 479), reused 513 (delta 216)
+
 Receiving objects: 100% (806/806), 3.56 MiB | 6.44 MiB/s, done.
+
 Resolving deltas: 100% (479/479), done.
 
 ### STEP 2 - Run the tool's "configure" utility:
