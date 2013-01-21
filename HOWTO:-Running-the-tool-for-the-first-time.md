@@ -24,7 +24,7 @@ All ```*attach``` commands block the CLI during its execution. Since some comman
 
 To exit, use the exit command. You can exit and restart the tool at any moment; the data/state is stored on an Object Store (Redis server) that is accessed by the CLI. When the experiment is finished, use the command ```clddetach``` to make sure that no VMs were left behind on the cloud.
 
-![First clddetach ](https://raw.github.com/ibmcb/cbtool/master/screenshots/first_clddetach.png)
+![First clddetach ](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_clddetach.png)
 
 After this, you will see an empty prompt, ```()```, indicating that there is no
 cloud attached to this experiment.
