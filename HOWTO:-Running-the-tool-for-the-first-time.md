@@ -1,102 +1,27 @@
 The first time the tool is run, an experiment containing a simulated cloud, designated "TESTCLOUD" is automatically initiated. It is used just to confirm that the tool's main components (e.g., Object Store, Metric Store) are up and running before any interaction with a real cloud starts.
-Since the first execution includes the startup of both a Redis and MongoDB server, it is not unusual that it takes a couple of minutes (2 or 3). Here is an example execution: 
 
-ubuntu@ip-10-117-75-84:~$ ~/cbtool/cb --hard_reset
-Parsing "cloud definitions" file..... "/home/ubuntu/cbtool/lib/auxiliary//../..//configs/ubuntu_cloud_definitions.txt" opened and parsed successfully.
+The tool reads all configuration parameters from a file name <your username>_cloud_definitions.txt (or cloud_definitions.txt, in case it does not find the former) located on the configs directory. The step 5 of the installation instructions(https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation) directs you to precisely create such file.
 
-Checking "Object Store".....An Object Store of the kind "Redis" (private) on node 10.117.75.84, TCP port 6379, database id "0" seems to be running.
+To run the tool's CLI, type "cb". The aforementioned file, will automatically "attach" the simulated cloud "TESTCLOUD", which means that the commands cldattach sim TESTCLOUD, to initialize the cloud and vmcattach all, to register 4 "cloud regions" (with 5 simulated hosts per region) is automatically executed.
 
-Checking "Log Store".....A Log Store of the kind "rsyslog" (private) on node 10.117.75.84, UDP port 5114 seems to be running.
+Since the first execution includes the startup of both a Redis and MongoDB server, it is not unusual that it takes a couple of minutes (2 or 3). 
 
-Checking "Metric Store".....A Metric Store of the kind "MongoDB" (private) on node 10.117.75.84, TCP port 27017, database id "metrics" seems to be running.
+Here is an example execution: 
 
-Executing "hard" reset: (killing all running toolkit processes and flushing stores) before starting the experiment...... Success
+![First Run](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_run.png)
 
-Checking for a running API service daemon.....API Service daemon was successfully started. The process id is 1277. Port 7070.
+At this point you can create some simple simulated VMs with the command vmattach db2 or vmattach was. Make sure all simulated VMs are created with the command vmlist.
 
-Checking for a running GUI service daemon.....GUI Service daemon was successfully started. The process id is 1298. Port 8080.
+![First VM attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_vm_attach.png)
 
-The "sim" cloud named "TESTCLOUD" was successfully attached to this experiment.
-The experiment identifier is EXP-01-21-2013-02-11-05-PM-UTC
+Now try to attach some "Virtual Applications" (VApps). The VApps are internally designated "Application Instances". For instance, here two VApps are added, one "daytrader" and one "hadoop".
 
- status: VMC 2F441353-E518-5F85-A597-375FA2B490F1 was successfully registered on SimCloud "TESTCLOUD".
+![First AI attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_ai_attach.png)
 
- status: VMC E51A9623-DB5D-5E0C-8F62-CD3DDF74F3EC was successfully registered on SimCloud "TESTCLOUD".
+All *attach commands block the CLI during its execution. Since some commands (e.g., aiattach) can take quite a bit of time to complete, the keyword async can be appended at the end of the command to allow its execution in background. For instance, while deploying a DayTrader Virtual Application with the command aiattach daytrader would block the CLI for several minutes (depending on the cloud), the command aiattach daytrader async would return immediately, leaving a daemon executing the deployment in the background.
 
- status: VMC 5316B618-5BFB-528C-BDE4-F7A5AA8B2410 was successfully registered on SimCloud "TESTCLOUD".
+The purpose of starting with a simulated cloud is to make sure that everything is working properly within the tool before starting to use the tool against a real cloud.
 
- status: VMC 6BC50283-4CFD-509F-A473-BDC16B205C86 was successfully registered on SimCloud "TESTCLOUD".
+To exit, use the exit command. You can exit and restart the tool at any moment; the data/state is stored on an Object Store (Redis server) that is accessed by the CLI.
 
- status: Attribute "collect_from_host" was set to "false". Skipping Host OS performance monitor daemon startup
-
-All VMCs successfully attached to this experiment.
-
-(TESTCLOUD) cldlist
-
-The following CLOUDs are attached to this experiment (Cloud ) :
-
-|name                    |model                   |description
-             
-|TESTCLOUD               |sim                     |Cloudbench SimCloud.    
-
-(TESTCLOUD) vmclist
-
-The following VMCs are attached to this experiment (Cloud TESTCLOUD) :
-
-|name                    |host_count      |pool                    |cloud_hostname                  |cloud_ip         
-
-|simzone_a               |5               |sut                     |simzone_a                       |12.146.144.148   
-
-|simzone_b               |5               |sut                     |simzone_b                       |4.181.187.157    
-
-|simzone_c               |5               |sut                     |simzone_c                       |147.83.149.96    
-
-|simzone_d               |5               |lg                      |simzone_d                       |227.239.15.111   
-
-(TESTCLOUD) hostlist
-
-The following HOSTs are attached to this experiment (Cloud TESTCLOUD) :
-
-|name                          |vmc_name            |function                                          |pool         |cloud_hostname              |cloud_ip        
-
-|host_simhosta4                |simzone_a           |hypervisor                                        |SUT          |simhosta4                   |18.182.222.33   
-
-|host_simhosta0                |simzone_a           |hypervisor                                        |SUT          |simhosta0                   |175.173.29.107  
-
-|host_simhosta3                |simzone_a           |hypervisor                                        |SUT          |simhosta3                   |155.153.169.164 
-
-|host_simhosta1                |simzone_a           |hypervisor                                        |SUT          |simhosta1                   |39.81.69.76     
-
-|host_simhosta2                |simzone_a           |hypervisor                                        |SUT          |simhosta2                   |69.192.160.252  
-
-|host_simhostb0                |simzone_b           |hypervisor                                        |SUT          |simhostb0                   |65.32.51.87     
-
-|host_simhostb1                |simzone_b           |hypervisor                                        |SUT          |simhostb1                   |39.163.36.89    
-
-|host_simhostb4                |simzone_b           |hypervisor                                        |SUT          |simhostb4                   |3.207.134.13    
-
-|host_simhostb3                |simzone_b           |hypervisor                                        |SUT          |simhostb3                   |12.213.5.32     
-
-|host_simhostb2                |simzone_b           |hypervisor                                        |SUT          |simhostb2                   |197.92.61.118   
-
-|host_simhostc2                |simzone_c           |hypervisor                                        |SUT          |simhostc2                   |25.22.51.154    
-
-|host_simhostc1                |simzone_c           |hypervisor                                        |SUT          |simhostc1                   |42.177.200.170  
-
-|host_simhostc0                |simzone_c           |hypervisor                                        |SUT          |simhostc0                   |174.53.38.9     
-
-|host_simhostc4                |simzone_c           |hypervisor                                        |SUT          |simhostc4                   |123.212.67.247  
-
-|host_simhostc3                |simzone_c           |hypervisor                                        |SUT          |simhostc3                   |170.93.86.195   
-
-|host_simhostd1                |simzone_d           |hypervisor                                        |LG           |simhostd1                   |123.42.226.37   
-
-|host_simhostd3                |simzone_d           |hypervisor                                        |LG           |simhostd3                   |71.227.17.41    
-
-|host_simhostd4                |simzone_d           |hypervisor                                        |LG           |simhostd4                   |143.238.11.79   
-
-|host_simhostd0                |simzone_d           |hypervisor                                        |LG           |simhostd0                   |125.48.47.49    
-
-|host_simhostd2                |simzone_d           |hypervisor                                        |LG           |simhostd2                   |62.96.248.177   
-
-(TESTCLOUD) 
+Whenever a CLI is started, a web GUI daemon is also started. Just point your browser to the port indicated at the tool's CLI prompt (look for "GUI Service daemon was successfully started"), and then click on the Connect button on the top.
