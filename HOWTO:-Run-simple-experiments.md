@@ -1,5 +1,6 @@
 ## Running experiments
-To run an experiment, just create a text file named after experiment in ```~/cbtool/traces```, containing the list of commands described here. To run an experiment, execute the CLI with the ```--trace``` option (e.g., ```~/cbtool/cb --soft_reset --trace traces/exp1.txt```)
+To run an experiment, just create a text file named after experiment in ```~/cbtool/traces```, containing the list of commands just as the ones described here. 
+Then, execute the CLI with the ```--trace``` option (e.g., ```~/cbtool/cb --soft_reset --trace traces/exp1.txt```)
 
 ### EXPERIMENT 1
 
