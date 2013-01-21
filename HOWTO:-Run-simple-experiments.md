@@ -46,7 +46,7 @@ In this experiment, we deploy a DayTrader VApp with fixed load on a single host,
     expid exp3
     vmcattach all
     vmclist
-    typealter daytrader load_level=uniformIXIXI1I20
+    typealter daytrader load_level=25
     typealter daytrader client_daytrader_pref_host=<put the hostname here>
     typealter daytrader db2_pref_host=<put the hostname here>
     typealter daytrader was_pref_host=<put the hostname here>
