@@ -1,8 +1,8 @@
 The first time the tool is run, an experiment containing a simulated cloud, designated "TESTCLOUD" is automatically initiated. It is used just to confirm that the tool's main components (e.g., Object Store, Metric Store) are up and running before any interaction with a real cloud starts.
 
-The tool reads all configuration parameters from a file name <your username>_cloud_definitions.txt (or cloud_definitions.txt, in case it does not find the former) located on the configs directory. The step 5 of the installation instructions(https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation) directs you to precisely create such file.
+The tool reads all configuration parameters from a file name <your username>_cloud_definitions.txt (or cloud_definitions.txt, in case it does not find the former) located on the configs directory. The step 5 of the [installation instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation) directs you to precisely create such file.
 
-To run the tool's CLI, type "cb". The aforementioned file, will automatically "attach" the simulated cloud "TESTCLOUD", which means that the commands cldattach sim TESTCLOUD, to initialize the cloud and vmcattach all, to register 4 "cloud regions" (with 5 simulated hosts per region) is automatically executed.
+To run the tool's CLI, type ```cb```. The aforementioned file, will automatically "attach" the simulated cloud "TESTCLOUD", which means that the commands ```cldattach sim TESTCLOUD```, to initialize the cloud and ```vmcattach all```, to register 4 "cloud regions" (with 5 simulated hosts per region) is automatically executed.
 
 Since the first execution includes the startup of both a Redis and MongoDB server, it is not unusual that it takes a couple of minutes (2 or 3). 
 
@@ -18,10 +18,13 @@ Now try to attach some "Virtual Applications" (VApps). The VApps are internally 
 
 ![First AI attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_ai_attach.png)
 
-All *attach commands block the CLI during its execution. Since some commands (e.g., aiattach) can take quite a bit of time to complete, the keyword async can be appended at the end of the command to allow its execution in background. For instance, while deploying a DayTrader Virtual Application with the command aiattach daytrader would block the CLI for several minutes (depending on the cloud), the command aiattach daytrader async would return immediately, leaving a daemon executing the deployment in the background.
+All ```*attach``` commands block the CLI during its execution. Since some commands (e.g., aiattach) can take quite a bit of time to complete, the keyword async can be appended at the end of the command to allow its execution in background. For instance, while deploying a DayTrader Virtual Application with the command ```aiattach daytrader``` would block the CLI for several minutes (depending on the cloud), the command ```aiattach daytrader async``` would return immediately, leaving a daemon executing the deployment in the background.
 
-The purpose of starting with a simulated cloud is to make sure that everything is working properly within the tool before starting to use the tool against a real cloud.
+![First AI attach async](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_ai_attach_async.png)
 
-To exit, use the exit command. You can exit and restart the tool at any moment; the data/state is stored on an Object Store (Redis server) that is accessed by the CLI.
+To exit, use the exit command. You can exit and restart the tool at any moment; the data/state is stored on an Object Store (Redis server) that is accessed by the CLI. When the experiment is finished, use the command ```clddetach``` to make sure that no VMs were left behind on the cloud.
 
-Whenever a CLI is started, a web GUI daemon is also started. Just point your browser to the port indicated at the tool's CLI prompt (look for "GUI Service daemon was successfully started"), and then click on the Connect button on the top.
+![First clddetach ](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/docs/screenshots/first_clddetach.png)
+
+After this, you will see an empty prompt, ```()```, indicating that there is no
+cloud attached to this experiment.
