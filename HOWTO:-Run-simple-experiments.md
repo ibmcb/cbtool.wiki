@@ -15,7 +15,7 @@ The following experiment file will create three VMs on an OpenStack cloud, witho
     vmattach db2
     vmattach netperf
     vmlist
-    waitfor 4m
+    waitfor 10m
     vmdetach all
     monextract all
     clddetach
