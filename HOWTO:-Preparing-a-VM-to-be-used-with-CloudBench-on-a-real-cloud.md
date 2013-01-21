@@ -1,0 +1,41 @@
+### STEP 0 - Follow steps 0 through 4 on the [Initial Installation](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation). The tool's code needs to be installed on each VM image that will be used by CloudBench in the very same way it was installed on Orchestrator node. Again, it is recommended to install everything directly on your home directory, being the code path then ```~/cbtool/```
+
+After you prepared the image (the ```configure``` command has to be run without any problems), import your image in OpenStack's Glance (image repository).
+
+### STEP 1 - Edit your private configuration and execute some changes. 
+1. Comment out the line ```STARTUP_CLOUD = TESTCLOUD``` (we don't want the simulated cloud "TESTCLOUD" to be automatically attached to the experiment whenever we run the CLI)
+
+2. Alter the appropriate section corresponding to the cloud model that intend to use. For instance, to use CloudBench with an OpenStack cloud, alter these configuration parameters:
+
+```# OpenStack (OSK) requires the following parameters (replace everything between <>)```
+
+```[USER-DEFINED : CLOUDOPTION_MYOPENSTACK]```
+
+```OSK_ACCESS = http://<address>:5000/v2.0/                   # Address of controlled node (where nova-api runs)```
+
+```OSK_CREDENTIALS =  <user>-<password>-<tenant>```
+
+```OSK_KEY_NAME = <key name>                                  # Create the key on OpenStack first```
+
+```OSK_SECURITY_GROUPS = default	                           # Make sure that this group exists first```
+
+```OSK_INITIAL_VMCS = RegionOne:sut                           # Change "RegionOne" accordingly```
+
+```OSK_SSH_KEY_NAME = priv_key_filename                       # Name of the private key used to login on the VMs```
+
+```OSK_LOGIN = cbuser                                         # The username that logins on the VMs```
+
+### STEP 2 - Execute the CLI forcing a re-read of the configuration file ```cb --soft_reset``` (--hard_reset could also be used).
+
+![First OpenStack cloud attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_openstack_cloud_attach.png)
+
+### STEP 4 - Attach a VM and manually check if it was properly configured. For this, we will temporarily disable the automatic script execution on the VM, login and run it manually to make sure that there are no execution errors.
+
+1. Deploy a single VM to this cloud, disable the automated script execution first.
+![First OpenStack VM attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_openstack_vm_attach.png)
+
+2. Login on the VM, and run the ```~/cbtool/scripts/common/cb_post_boot.sh```. If this returns without any errors, then the image is ready to be used.
+
+![First cb_post_boot execution](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_cb_post_boot_run.png)
+
+If you the "OK" at the end of the execution, then this image is ready to be used by CloudBench.
