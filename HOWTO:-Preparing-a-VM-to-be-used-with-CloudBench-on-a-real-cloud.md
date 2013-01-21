@@ -29,7 +29,7 @@ After you prepared the image (the ```configure``` command has to be run without 
 
 ![First OpenStack cloud attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_openstack_cloud_attach.png)
 
-### STEP 4 - Attach a VM and manually check if it was properly configured. For this, we will temporarily disable the automatic script execution on the VM, login and run it manually to make sure that there are no execution errors.
+### STEP 3 - Attach a VM and manually check if it was properly configured. For this, we will temporarily disable the automatic script execution on the VM, login and run it manually to make sure that there are no execution errors.
 
 1. Deploy a single VM to this cloud, disable the automated script execution first.
 ![First OpenStack VM attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_openstack_vm_attach.png)
