@@ -41,7 +41,7 @@ After you prepared the image (the ```configure``` command has to be run without 
 ![First cb_post_boot execution](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_cb_post_boot_run.png)
 
 If you see the "OK" at the end of the execution, then this image is ready to be used by CloudBench. 
-At this point, please go back to the tool's CLI and check if the VM is reporting management (i.e., provisioning, boot) and OS resource (through the Ganglia monitoring tool) by issuing the command ```monlist VM```. 
+At this point, please go back to the tool's CLI and check if the VM is reporting management (i.e., provisioning, boot) and OS resource (through the Ganglia monitoring tool) metrics by issuing the command ```monlist VM```. 
 
 ![First OpenStack monlist VM](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/\first_openstack_monlist.png)
 
