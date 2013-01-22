@@ -7,7 +7,6 @@ Then, execute the CLI with the ```--trace``` option (e.g., ```~/cbtool/cb --soft
 The following experiment file will create three VMs on an OpenStack cloud, without generating any application load on it. It is highly useful to "unit test" a) VM deployment on the cloud, b) OS resource usage collection and c) VM termination on the cloud.
 
     cldattach osk TESTOPENSTACK
-    clddefault TESTOPENSTACK
     expid exp1
     vmcattach all
     vmclist
@@ -21,12 +20,58 @@ The following experiment file will create three VMs on an OpenStack cloud, witho
     clddetach
     exit
 
-### EXPERIMENT 2 - Performance profile (i.e, Performance vs Load) for a single Virtual Application.
+### EXPERIMENT 2 - Deploy a "nullworkload" (i.e., VApp with a single VM that does nothing) to test a *single* host's ability to instantiate VMs arriving with an increasing higher arrival rate. Rates used a 10, 20, 50, 100 and 200 VMs/h.
+
+    cldattach osk TESTOPENSTACK
+    expid exp2
+    vmcattach all
+    vmclist
+    typealter nullworkload tinyvm_pref_host=<put the hostname here>
+    patternalter simplenw iait=360
+    aidrsattach simplenw
+    waitfor 1h
+    aidrsdetach all
+    waituntil AI ARRIVING=0
+    aidetach all
+    patternalter simplenw iait=180
+    aidrsattach simplenw
+    waitfor 1h
+    aidrsdetach all
+    waituntil AI ARRIVING=0
+    aidetach all
+    patternalter simplenw iait=72
+    aidrsattach simplenw
+    waitfor 1h
+    aidrsdetach all
+    waituntil AI ARRIVING=0
+    aidetach all
+    patternalter simplenw iait=36
+    aidrsattach simplenw
+    waitfor 1h
+    aidrsdetach all
+    waituntil AI ARRIVING=0
+    aidetach all
+    patternalter simplenw iait=18
+    aidrsattach simplenw
+    waitfor 1h
+    aidrsdetach all
+    waituntil AI ARRIVING=0
+    aidetach all
+    patternalter simplenw iait=9
+    aidrsattach simplenw
+    waitfor 1h
+    aidrsdetach all
+    waituntil AI ARRIVING=0
+    aidetach all
+    monextract all
+    clddetach
+    exit
+
+### EXPERIMENT 3 - Performance profile (i.e, Performance vs Load) for a single Virtual Application.
 This second experiment will deploy a single DayTrader VApp on an OpenStack Cloud, and will vary the load level with a uniform distribution with load level values between 1 and 20 (simultaneous clients). It will select a new load level each 90 seconds, and will run for 5 hours.
 
     cldattach osk TESTOPENSTACK
-    clddefault TESTOPENSTACK
-    expid exp2
+    expid exp3
     vmcattach all
     vmclist
     typealter daytrader load_level=uniformIXIXI1I20
@@ -38,12 +83,11 @@ This second experiment will deploy a single DayTrader VApp on an OpenStack Cloud
     clddetach
     exit
 
-### EXPERIMENT 3 - Effect of VApp deployment (i.e., VM provisioning) on already deployed VApp. 
+### EXPERIMENT 4 - Effect of VApp deployment (i.e., VM provisioning) on already deployed VApp. 
 In this experiment, we deploy a DayTrader VApp with fixed load on a single host, wait 10 minutes for the application performance to stabilize, and then deploy a second VApp on the same host. We repeat the process once again, and then remove all three VApps.
 
     cldattach osk TESTOPENSTACK
-    clddefault TESTOPENSTACK
-    expid exp3
+    expid exp4
     vmcattach all
     vmclist
     typealter daytrader load_level=25
@@ -61,12 +105,11 @@ In this experiment, we deploy a DayTrader VApp with fixed load on a single host,
     clddetach
     exit
 
-### EXPERIMENT 4 - Multiple DayTrader and Hadoop VApps
+### EXPERIMENT 5 - Multiple DayTrader and Hadoop VApps
 This third experiment will keep generating new DayTrader and Hadoop VApps, with a specific arrival rate for each VApp Type. DayTrader VApps will arrive with an inter-arrival time according to an exponential distribution with an average of 600 seconds (with maximum and minimum values of 200 and 2000 seconds), while Hadoop VApps will arrive with an inter-arrival time according to a uniform distribution with values between 200 and 900 seconds. Also the load level of the VApp Hadoop is set to be according to a normal distribution with average 5, standard deviation 2, and maximum and minimal values 1 and 9, while the lifetime is fixed to be 7200 seconds. Finally, no more than 40 DayTrader VApps should be created, and we should wait until the number of created VApps is equal to 100, and the wait for 5 more hours.
 
     cldattach osk TESTOPENSTACK
-    clddefault TESTOPENSTACK
-    expid exp3
+    expid exp5
     vmcattach all
     vmclist
     patternlist
