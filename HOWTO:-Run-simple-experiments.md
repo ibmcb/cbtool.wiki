@@ -13,7 +13,7 @@ The following experiment file will create three VMs on an OpenStack cloud, witho
     vmclist
     hostlist
     vmattach db2
-    vmattach netperf
+    vmattach netclient
     vmlist
     waitfor 10m
     vmdetach all
