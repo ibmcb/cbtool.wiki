@@ -40,4 +40,9 @@ After you prepared the image (the ```configure``` command has to be run without 
 
 ![First cb_post_boot execution](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_cb_post_boot_run.png)
 
-If you the "OK" at the end of the execution, then this image is ready to be used by CloudBench.
+If you see the "OK" at the end of the execution, then this image is ready to be used by CloudBench. 
+At this point, please go back to the tool's CLI and check if the VM is reporting management (i.e., provisioning, boot) and OS resource (through the Ganglia monitoring tool) by issuing the command ```monlist VM```. 
+
+![First OpenStack monlist VM](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/\first_openstack_monlist.png)
+
+If the metrics ages are small and positive, then the VM and the Tool's Orchestrator node are synchronized through NTP. Any negative or big age (thousands of seconds) indicates that they are out of sync. It is very important for the booted VM and the tool's Orchestration node to be time-synchronized (through NTP), since it will be *very* important for the appropriate data collection later.
