@@ -4,6 +4,8 @@ Boot your VM image and make sure that you have a user created there other than r
 
 After you prepared the image (the ```configure``` command has to be run without any problems), import your image in OpenStack's Glance (image repository).
 
+**Important: You don't need to run ```~/cbtool/cb``` on the VM!!! Just run ```~/cbtool/configure```, and make sure that it was executed without any errors.**
+
 ### STEP 1 - Edit your private configuration and execute some changes. 
 1. Comment out the line ```STARTUP_CLOUD = TESTCLOUD``` (we don't want the simulated cloud "TESTCLOUD" to be automatically attached to the experiment whenever we run the CLI)
 
