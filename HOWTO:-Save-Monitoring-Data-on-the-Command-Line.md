@@ -4,7 +4,7 @@ To extract the application performance samples, use ```monextract all```, which 
 
 1. ```VM_management_<experiment id>.csv```: contains information regarding the provisioning time, capture time, among others, all extracted directly from the cloud management system.
 
-Here is an example of the data plotted from this file:
+Here is an example of the data plotted from this file (all graphs are auto-generated with ```~/cbtool/util/plot/cbplotgen.R```:
 
 ![Example mgt](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/example_prov_lat_plot.png)
 
