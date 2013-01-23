@@ -28,6 +28,7 @@ Deploy a "nullworkload" (i.e., VApp with a single VM that does nothing) to test 
     vmcattach all
     vmclist
     typealter nullworkload tinyvm_pref_host=<put the hostname here>
+    patternalter simplenw lifetime=7200
     patternalter simplenw iait=360
     aidrsattach simplenw
     waitfor 1h
