@@ -1,6 +1,12 @@
 Here the steps to install the tool are shown. These were extracted from an actual installation done on an Ubuntu VM on Amazon EC2. Please make sure that you execute *all* the steps:
 
-### STEP 0 - Before starting, make sure that git, python-setuptools, make and gcc are installed. If you using a RedHat system, it is a good idea add the EPEL repository (e.g., sudo rpm -Uvh http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm)
+### STEP 0 - Before starting, make sure that some specific packages are installed
+RHEL
+* It is a good idea add the EPEL repository (e.g., sudo rpm -Uvh http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm) as an additional source of packages
+* sudo yum install git make gcc python-setuptools python-setuptools python-daemon python-twisted-web python-webob python-beaker nc screen ganglia-gmond ganglia-gmond-python
+
+Ubuntu
+* sudo apt-get install git make gcc python-setuptools python-setuptools python-daemon python-twisted-web python-webob python-beaker netcat-openbsd screen ganglia-monitor
 
 ### STEP 1 - Clone the git repository:
 ubuntu@ip-10-245-25-28:~$ git clone https://github.com/ibmcb/cbtool.git
