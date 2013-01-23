@@ -1,4 +1,4 @@
-### STEP 0 (On the VM) - Follow steps 0 through 4 on the [Initial Installation](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation). 
+### STEP 0 (On the VM being prepared) - Follow steps 0 through 4 on the [Initial Installation](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation). 
 
 Boot your VM image and make sure that you have a user created there other than root (the default user for the tool is ```cbuser```). The tool's code needs to be installed on each VM image that will be used by CloudBench in the very same way it was installed on the Orchestrator node. Again, it is recommended to install everything directly on your home directory, being the code path then ```~/cbtool/```
 
