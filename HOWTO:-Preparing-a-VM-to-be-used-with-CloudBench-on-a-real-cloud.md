@@ -1,4 +1,4 @@
-### STEP 0 - Follow steps 0 through 4 on the [Initial Installation](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation). 
+### STEP 0 (On the VM) - Follow steps 0 through 4 on the [Initial Installation](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation). 
 
 Boot your VM image and make sure that you have a user created there other than root (the default user for the tool is ```cbuser```). The tool's code needs to be installed on each VM image that will be used by CloudBench in the very same way it was installed on the Orchestrator node. Again, it is recommended to install everything directly on your home directory, being the code path then ```~/cbtool/```
 
@@ -6,7 +6,7 @@ After you prepared the image (the ```configure``` command has to be run without 
 
 **Important: You don't need to run ```~/cbtool/cb``` on the VM!!! Just run ```~/cbtool/configure```, and make sure that it was executed without any errors.**
 
-### STEP 1 - Edit your private configuration and execute some changes. 
+### STEP 1 (Back to the tool's Orchestrator Node) - Edit your private configuration and execute some changes. 
 1. Comment out the line ```STARTUP_CLOUD = TESTCLOUD``` (we don't want the simulated cloud "TESTCLOUD" to be automatically attached to the experiment whenever we run the CLI)
 
 2. Alter the appropriate section corresponding to the cloud model that intend to use. For instance, to use CloudBench with an OpenStack cloud, alter these configuration parameters:
