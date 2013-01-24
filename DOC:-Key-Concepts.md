@@ -16,15 +16,15 @@ _**Virtual Application**_ (VApp): A collection of VMs that run cooperatively to 
 DayTrader:1_x_driver_daytrader->1_x_WAS->1_x_DB2 VM
 Hadoop:1_x_driver_hadoop->1_x_hadoopmaster->4_x_hadoopslave
 
-_**Virtual Machine_** (VM): Individual _Virtual Machine_ instances are the only element whose state (i.e., created, running, destroyed) are effectively know by a given cloud.
+_**Virtual Machine**_ (VM): Individual _Virtual Machine_ instances are the only element whose state (i.e., created, running, destroyed) are effectively know by a given cloud.
 * VMs are instantiated and terminated (the latter only in case of an AS with a variable number of instances) by the submission of the appropriate commands/operations/requests to the cloud by CBTOOL.
 * In order to be properly created, a VM with a given ```role``` needs to be fully identified within the cloud, with some cloud-specific information, like _image id_, _instance size_ and/or _class_. This is designated a ```VM template```.
 
 DB2:“ami-e7f63a8e”, “m1.large” (Amazon EC2)
 
-_**Host:_: Individual _Hypervisors_ where VMs are effectively deployed.
+_**Host**_: Individual _Hypervisors_ where VMs are effectively deployed.
 * Not all clouds allow Hosts to be discovered/monitored (e.g., Amazon EC2)
 
-_**Virtual Machine Container (VMC)_**: A “place” where VMs can be instantiated. 
+_**Virtual Machine Container (VMC)**_: A “place” where VMs can be instantiated. 
 * Each VMC has a cloud-wide unique identifier
 * Its meaning is highly cloud-dependent. It could be a group of Hosts (NanoCloud), a DataCenter (SmartCloud Enterprise, RackSpace) or a “Region” (Elastic Compute Cloud).
