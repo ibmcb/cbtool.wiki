@@ -8,7 +8,7 @@ A2: No. CBTOOL assumes that the application binaries are already installed on th
 
 Q3: What are the differences between a Virtual Application (VApp) and a Virtual Application Submmiter (VAppS).
 
-A3: Basically, multiple instances of Virtual Application (VApps) in "immediate" mode by typing the command ```aiattach (vapp type)``` on CBTOOL's CLI. It is useful if you want to deploy a fixed number Virtual Applications and then collect data on the VApp's application performance. A VApp deployed explicitly will run until you remove it. Virtual Application Submmiters (VAppS), on other side, keep deploying Virtual Applications, running it for a specified time, and then removing it. Please take a look at the [CBTOOL concepts] (https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts)
+A3: Basically, multiple instances of Virtual Application (VApps) in "immediate" mode by typing the command ```aiattach (vapp type)``` on CBTOOL's CLI. It is useful if you want to deploy a fixed number Virtual Applications and then collect data on the VApp's application performance. A VApp deployed explicitly will run until you remove it. Virtual Application Submmiters (VAppS), on other side, keep deploying Virtual Applications, running it for a specified time, and then removing it. Please take a look at the [CBTOOL Key Concepts] (https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts)
 
 Q4: I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?
 
