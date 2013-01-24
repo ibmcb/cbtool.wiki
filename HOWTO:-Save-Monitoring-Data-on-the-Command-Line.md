@@ -57,5 +57,3 @@ runtime_os_HOST_msilva
 runtime_os_VM_msilva
 
 system.indexes
-
-trace_maugusto
