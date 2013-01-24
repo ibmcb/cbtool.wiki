@@ -1,6 +1,6 @@
-### STEP 0 (On the VM being prepared) - Follow steps 0 through 4 on the [Initial Installation](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation). 
+### STEP 0 (On the VM being prepared) - Follow steps 0 through 4 on the [Initial Installation](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation).
 
-Boot your VM image and make sure that you have a user created there other than root (the default user for the tool is ```cbuser```). The tool's code needs to be installed on each VM image that will be used by CloudBench in the very same way it was installed on the Orchestrator node. Again, it is recommended to install everything directly on your home directory, being the code path then ```~/cbtool/```
+Boot your VM image and make sure that you have a user created there other than root (the default user for the tool is ```cbuser```). The tool's code needs to be installed on each VM image that will be used by CBTOOL in the very same way it was installed on the Orchestrator node. Again, it is recommended to install everything directly on your home directory, being the code path then ```~/cbtool/```
 
 After you prepared the image (the ```configure``` command has to be run without any problems), import your image in OpenStack's Glance (image repository).
 
@@ -9,7 +9,7 @@ After you prepared the image (the ```configure``` command has to be run without 
 ### STEP 1 (Back to the tool's Orchestrator Node) - Edit your private configuration and execute some changes. 
 1. Comment out the line ```STARTUP_CLOUD = TESTCLOUD``` (we don't want the simulated cloud "TESTCLOUD" to be automatically attached to the experiment whenever we run the CLI)
 
-2. Alter the appropriate section corresponding to the cloud model that intend to use. For instance, to use CloudBench with an OpenStack cloud, alter these configuration parameters:
+2. Alter the appropriate section corresponding to the cloud model that intend to use. For instance, to use CBTOOL with an OpenStack cloud, alter these configuration parameters:
 
 ```# OpenStack (OSK) requires the following parameters (replace everything between <>)```
 
@@ -42,7 +42,7 @@ After you prepared the image (the ```configure``` command has to be run without 
 
 ![First cb_post_boot execution](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_cb_post_boot_run.png)
 
-If you see the "OK" at the end of the execution, then this image is ready to be used by CloudBench. 
+If you see the "OK" at the end of the execution, then this image is ready to be used by CBTOOL. 
 At this point, please go back to the tool's CLI and check if the VM is reporting management (i.e., provisioning, boot) and OS resource (through the Ganglia monitoring tool) metrics by issuing the command ```monlist VM```. 
 
 ![First OpenStack monlist VM](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/\first_openstack_monlist.png)
