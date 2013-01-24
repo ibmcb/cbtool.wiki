@@ -1,11 +1,19 @@
 [Introduction](https://github.com/ibmcb/cbtool/wiki/DOC:-Introduction)
-[Key Concepts](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts)
-[Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)
-[Virtual Application Submitters](https://github.com/ibmcb/cbtool/wiki/DOC-Virtual-Application-Submitter)
-[Experimental Capabilities](https://github.com/ibmcb/cbtool/wiki/DOC:-Experimental-Capabilities)
-[Architecture Layers](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-(Layers))
-[Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-(Components))
-[VM provisioning Time Measurement](https://github.com/ibmcb/cbtool/wiki/DOC:-Provision-Time-Measurement)
-[Performance Metrics Collection](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection)
-[Logging](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging)
 
+[Key Concepts](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts)
+
+[Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)
+
+[Virtual Application Submitters](https://github.com/ibmcb/cbtool/wiki/DOC-Virtual-Application-Submitter)
+
+[Experimental Capabilities](https://github.com/ibmcb/cbtool/wiki/DOC:-Experimental-Capabilities)
+
+[Architecture Layers](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-(Layers))
+
+[Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-(Components))
+
+[VM provisioning Time Measurement](https://github.com/ibmcb/cbtool/wiki/DOC:-Provision-Time-Measurement)
+
+[Performance Metrics Collection](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection)
+
+[Logging](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging)
