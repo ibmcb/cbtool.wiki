@@ -32,7 +32,7 @@ Each individual application can have a specific load profile using probability d
 4. "pure" Libvirt+KVM or Libvirt+XEN (soon)
 5. VMWare vCloud (in progress)
 
-Contact:
+Contacts:
 
 Marcio Silva marcios@us.ibm.com
 
