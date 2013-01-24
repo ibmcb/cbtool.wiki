@@ -1,6 +1,6 @@
 # Welcome to the Cloud Rapid Experimentation and Analysis Toolkit
 
-Cloud Rapid Experimentation and Analysis Tool is a framework that automates IaaS cloud benchmarking through the running of controlled experiments.
+Cloud Rapid Experimentation and Analysis Tool (aka CBTOOL) is a framework that automates IaaS cloud benchmarking through the running of controlled experiments.
 
 ## To get started:
 
