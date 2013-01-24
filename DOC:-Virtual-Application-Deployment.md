@@ -16,6 +16,10 @@
 
 * After the VMs are booted, CBTOOL logins on each VM through SSH, configures the applications and starts a _Load Manager_ daemon in one of the VMs (one of the VMs in a VApp is designated to be the "Load Manager" for the whole VApp). At this point, _management metrics_ (e.g., image creation time, boot time) are collected directly from the cloud management platform.
 
+![Vapp Deployment](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/vapp_deployment.png)
+
 * During the whole VApp lifecycle, application (e.g. latency, throughput) performance and OS resource usage (e.g., CPU and Memory usage, disk throughput, network bandwidth) - grouped under the moniker _runtime metrics_ - are collected and stored. If the cloud allows direct access to the hosts, their OS resource usage metrics are also collected.
+
+![Vapp Execution](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/vapp_execution.png)
 
 * A VApp can be removed automatically or explicitly.
