@@ -51,5 +51,6 @@ If the metrics ages are small and positive, then the VM and the Tool's Orchestra
 
 **Important: Before capturing the VM, please perform a cleanup on the image**
 
-pkill -9 -f gmond; pkill -9 -f gmetad; pkill -9 -f rsyslog; pkill -9 -f ntp
+sudo pkill -9 -f gmond; sudo pkill -9 -f gmetad; sudo pkill -9 -f rsyslog; sudo pkill -9 -f ntp
+
 rm ~/cb_* ; rm ~/redis*; rm ~/barrier.py; rm scp2_python_proxy.rb; rm ~/rsyslog.conf; rm ~/scp_python_proxy.sh; rm ~/monitor-core; rm ~/util; rm ~/standalone.sh; rm ~/ai_mapping_file.txt; rm ~/gmetad-vms.conf; rm ~/gmond-vms.conf; rm ~/ntp.conf; rm ~/rsyslog.pid; rm -rf ~/logs
