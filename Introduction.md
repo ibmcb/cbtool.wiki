@@ -1,6 +1,6 @@
 Cloud Rapid Experimentation and Analysis Tool (a.k.a. CBTOOL) is a framework that automates IaaS cloud benchmarking through the running of controlled experiments.
 
-An _Experiment_ is executed by the deployment and running of a set of _Virtual Applications_ (VApps). An experiment can be done interactively, having the user typing commands directly on a CLI, or having a series of commands in text format in an experiment file.
+An _Experiment_ is executed by the deployment and running of a set of _Virtual Applications_ (VApps). _Experiments_ can be executed interactively, having the user typing commands directly on a CLI, or in batch, by having a series of commands in text format in an experiment file read by the tool.
 
 A VApp represents a group of VMs, with different roles, logically connected to execute different application types. For instance, a DayTrader VApp is composed by one VM with the ```role``` _load driver_, one VM with the ```role``` _application server_ (either Tomcat or WAS) and one VM with the ```role``` _database_ (either DB2 or MySQL). On other hand a Hadoop VApp is composed by one VM with the ```role``` _master_ and N VMs with the ```role``` _slave_. To see a list of available VM roles, use the command ```rolelist``` on the CLI. To see a list of VApp types use the command ```typelist```. To see a description of a particular VApp, use the command ```typeshow (vapp type)```
 
