@@ -1,0 +1,11 @@
+Cloud Rapid Experimentation and Analysis Tool (a.k.a. CBTOOL) is a framework that automates IaaS cloud benchmarking through the running of controlled experiments.
+
+An _Experiment_ is executed by the deployment and running of a set of _Virtual Applications_ (VApps). An experiment can be done interactively, having the user typing commands directly on a CLI, or having a series of commands in text format in an experiment file.
+
+A VApp represents a group of VMs, with different roles, logically connected to execute different application types. For instance, a DayTrader VApp is composed by one VM with the ```role``` _load driver_, one VM with the ```role``` _application server_ (either Tomcat or WAS) and one VM with the ```role``` _database_ (either DB2 or MySQL). On other hand a Hadoop VApp is composed by one VM with the ```role``` _master_ and N VMs with the ```role``` _slave_. To see a list of available VM roles, use the command ```rolelist``` on the CLI. To see a list of VApp types use the command ```typelist```. To see a description of a particular VApp, use the command ```typeshow (vapp type)```
+
+Each VApp has its own _load behavior_, with independent _load profile_, _load level_ and _load duration_. The values for _load level_ and _load duration_ can be set as random distributions (exponential, uniform, gamma, normal), fixed numbers or monotonically increasing/decreasing sequences. The _load level_, has a meaning that is specific to each VApp type. For instance, for a DayTrader Vapp, it represents the number of simultaneous clients on the load generator, while for Hadoop it represents the size of dataset to be sorted.
+
+VApps can be deployed explicitly by the experimenter (using either the CLI or GUI) or implicitly through one or more _VApp Submitter_. A _VApp Submitter_ deploys Vapps with a given pattern, represented by a certain inter-arrival time and a lifetime (also fixed, distributions or sequences). To see a list of available patterns, use the command ```patternlist``` on the CLI. To see a description of a particular pattern, use the command ```patternshow (vapp submitter pattern)```. 
+
+The tool was written in Python (about 20K lines of code), and has only open-source dependencies (mainly, Redis, MongoDB and Ganglia).
