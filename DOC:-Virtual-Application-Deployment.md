@@ -1,0 +1,21 @@
+* Virtual Application (VApp) deployments are carried out by "Virtual Application Daemons", spawned by the CBTOOL API server.
+
+* CBTOOL decides which VMs to create (based on a **_Virtual Application template_**), and instructs the cloud to carry out the creation.
+
+* **_Virtual Application template_** are defined by supplying five nine key pieces of information on a “template” file.
+
+1. A list of VM ```roles``` within the VApp, including the number of VMs per ```role```.
+2. Identification of the VM ```role``` running the load generating process used by the actual benchmark the VApp is associated to.
+3. Identification of the VM ```role``` running the _Load Manager_.
+4. Identification of the VM ```role``` running the _Metrics Collector_.
+5. A list of scripts to be run at the VApp’s deployment.
+6. A list of scripts to be run at the beginning of each new _Load Duration_ period (with a new _Load Level_).
+7. The name of the script to be run to start the load generating process.
+8. A random distribution for the _Load Level_.
+9. A random distribution for the _Load Duration_.
+
+* After the VMs are booted, CBTOOL logins on each VM through SSH, configures the applications and starts a _Load Manager_ daemon in one of the VMs (one of the VMs in a VApp is designated to be the "Load Manager" for the whole VApp). At this point, _management metrics_ (e.g., image creation time, boot time) are collected directly from the cloud management platform.
+
+* During the whole VApp lifecycle, application (e.g. latency, throughput) performance and OS resource usage (e.g., CPU and Memory usage, disk throughput, network bandwidth) - grouped under the moniker _runtime metrics_ - are collected and stored. If the cloud allows direct access to the hosts, their OS resource usage metrics are also collected.
+
+* A VApp can be removed automatically or explicitly.
