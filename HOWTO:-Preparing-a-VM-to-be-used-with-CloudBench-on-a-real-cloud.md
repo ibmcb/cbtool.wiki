@@ -48,3 +48,8 @@ At this point, please go back to the tool's CLI and check if the VM is reporting
 ![First OpenStack monlist VM](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/\first_openstack_monlist.png)
 
 If the metrics ages are small and positive, then the VM and the Tool's Orchestrator node are synchronized through NTP. Any negative or big age (thousands of seconds) indicates that they are out of sync. It is very important for the booted VM and the tool's Orchestration node to be time-synchronized (through NTP), since it will be *very* important for the appropriate data collection later.
+
+**Important: Before capturing the VM, please perform a cleanup on the image**
+
+pkill -9 -f gmond; pkill -9 -f gmetad; pkill -9 -f rsyslog; pkill -9 -f ntp
+rm ~/cb_* ; rm ~/redis*; rm ~/barrier.py; rm scp2_python_proxy.rb; rm ~/rsyslog.conf; rm ~/scp_python_proxy.sh; rm ~/monitor-core; rm ~/util; rm ~/standalone.sh; rm ~/ai_mapping_file.txt; rm ~/gmetad-vms.conf; rm ~/gmond-vms.conf; rm ~/ntp.conf; rm ~/rsyslog.pid; rm -rf ~/logs
