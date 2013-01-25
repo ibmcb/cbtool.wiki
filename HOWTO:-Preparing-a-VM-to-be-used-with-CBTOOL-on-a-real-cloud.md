@@ -14,6 +14,7 @@ Boot your VM image and make sure that you have a user created there other than r
 ```[USER-DEFINED : CLOUDOPTION_MYOPENSTACK]```
 ```OSK_ACCESS = http://<address>:5000/v2.0/                   # Address of controlled node (where nova-api runs)```
 ```OSK_CREDENTIALS =  <user>-<password>-<tenant>```
+
 ```OSK_KEY_NAME = <key name>                                  # Create the key on OpenStack first```
 ```OSK_SECURITY_GROUPS = default	                           # Make sure that this group exists first```
 ```OSK_INITIAL_VMCS = RegionOne:sut                           # Change "RegionOne" accordingly```
