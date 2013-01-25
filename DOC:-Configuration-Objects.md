@@ -1,0 +1,3 @@
+_Configuration Objects_ are used to customize the CBTOOL behavior for each specific environment, plus to alter the execution behavior while running experiments. These _objects_ are basically a list of key-value pairs (in fact, they are internally implemented as Python dictionaries) that are stored on the Object Store (implemented in Redis as _hashes_).
+
+At the beginning of a CBTOOL execution (or whenever the tool is started with the ```--soft_reset``` or ```--hard_reset``` option), the _configuration objects_ are built by parsing multiple configuration files, stored on the ```~/cbtool/configs/templates/``` directory plus a "private" configuration file (by the default, CBTOOL looks for a file called ```(your username)_cloud_definitions.txt``` in ```~/cbtool/configs```).
