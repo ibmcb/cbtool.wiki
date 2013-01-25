@@ -10,7 +10,7 @@
 
 [Architecture Layers](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-(Layers))
 
-[Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-(Components))
+[Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-Components)
 
 [VM provisioning Time Measurement](https://github.com/ibmcb/cbtool/wiki/DOC:-Provision-Time-Measurement)
 
