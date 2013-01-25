@@ -1,6 +1,6 @@
 [Introduction](https://github.com/ibmcb/cbtool/wiki/DOC:-Introduction)
 
-[Key Concepts](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts)
+[Key Concepts](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-(Objects))
 
 [Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)
 
