@@ -17,6 +17,7 @@ TBA
     <td>Native python client (libvirt)</td>
     <td>Marcio Silva, Michael Hines</td>
     <td>Completed</td>
+    <td>None</td>
   </tr>
   <tr>
     <th>Amazon Elastic Compute Cloud</th>
@@ -24,7 +25,23 @@ TBA
     <td>Native python client (boto)</td>
     <td>Marcio Silva, Michael Hines</td>
     <td>Completed</td>
-    <th>None</th>
+    <td>None</td>
+  </tr>
+  <tr>
+    <th>OpenStack</th>
+    <td>osk</td>
+    <td>Native python client (python nova)</td>
+    <td>Marcio Silva</td>
+    <td>Completed</td>
+    <td>None</td>
+  </tr>
+  <tr>
+    <th>IBM Smart Cloud Provisioning</th>
+    <td>scp</td>
+    <td>XML-RPC with a deployed daemon</td>
+    <td>Michael Hines</td>
+    <td>Completed</td>
+    <td>None</td>
   </tr>
 </table>
 
