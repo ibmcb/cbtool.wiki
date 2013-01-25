@@ -1,4 +1,4 @@
-TBA
+CBTOOL is organized as an extensible framework. In order to make it flexible and extensible, each cloud infrastructure management platform (cloud manager, or simply "cloud") and application (workload or benchmark) has a self-contained adapter. The framework is responsible for providing basic common services, such as distributed state management, structured data sharing and message passing.
 
 ![Architecture Layer](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/cbtool_architecture.png)
 
