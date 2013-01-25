@@ -2,8 +2,6 @@
 
 Boot your VM image and make sure that you have a user created there other than root (the default user for the tool is ```cbuser```). The tool's code needs to be installed on each VM image that will be used by CBTOOL in the very same way it was installed on the Orchestrator node. Again, it is recommended to install everything directly on your home directory, being the code path then ```~/cbtool/```
 
-After you prepared the image (the ```configure``` command has to be run without any problems), import your image in OpenStack's Glance (image repository).
-
 **Important: You don't need to run ```~/cbtool/cb``` on the VM!!! Just run ```~/cbtool/configure```, and make sure that it was executed without any errors.**
 
 ### STEP 1 (Back to the tool's Orchestrator Node) - Edit your private configuration and execute some changes. 
@@ -54,3 +52,5 @@ If the metrics ages are small and positive, then the VM and the Tool's Orchestra
 sudo pkill -9 -f gmond; sudo pkill -9 -f gmetad; sudo pkill -9 -f rsyslog; sudo pkill -9 -f ntp
 
 rm ~/cb_* ; rm ~/redis*; rm ~/barrier.py; rm scp2_python_proxy.rb; rm ~/rsyslog.conf; rm ~/scp_python_proxy.sh; rm ~/monitor-core; rm ~/util; rm ~/standalone.sh; rm ~/ai_mapping_file.txt; rm ~/gmetad-vms.conf; rm ~/gmond-vms.conf; rm ~/ntp.conf; rm ~/rsyslog.pid; rm -rf ~/logs
+
+After you prepared the image (the ```configure``` command has to be run without any problems), import or capture your image on the cloud.
