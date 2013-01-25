@@ -12,7 +12,6 @@ Boot your VM image and make sure that you have a user created there other than r
 ```# OpenStack (OSK) requires the following parameters (replace everything between <>)```
 
 ```[USER-DEFINED : CLOUDOPTION_MYOPENSTACK]```
-
 ```OSK_ACCESS = http://<address>:5000/v2.0/                   # Address of controlled node (where nova-api runs)```
 
 ```OSK_CREDENTIALS =  <user>-<password>-<tenant>```
