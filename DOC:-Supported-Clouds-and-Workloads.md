@@ -10,7 +10,6 @@ TBA
     <th>Authors</th>
     <th>Status</th>
     <th>Comments</th>
-    <th>None</th>
   </tr>
   <tr>
     <th>Parallel Libvirt Manager</th>
