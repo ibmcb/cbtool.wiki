@@ -8,9 +8,9 @@
 
 [Experimental Capabilities](https://github.com/ibmcb/cbtool/wiki/DOC:-Experimental-Capabilities)
 
-[Architecture Layers](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-(Layers))
+[Supported Clouds and Workloads](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-(Layers))
 
-[Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-Components)
+[Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)
 
 [VM provisioning Time Measurement](https://github.com/ibmcb/cbtool/wiki/DOC:-Provision-Time-Measurement)
 
