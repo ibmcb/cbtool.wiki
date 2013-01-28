@@ -44,3 +44,19 @@ The dashboard also provides a number of other useful preferences:
 3. **Convert Some Metrics**: There is limited support for converting common metrics to more common units that we are familiar with, such as "mbps" for gigabit networks or "MB" for memory and swap space.
 
 Any of these actions can be reversed by going back and selecting the corresponding "Show" button for that action.
+
+### **Making Your Filters / Choices Permanent Across Experiments**
+
+Once you have finished customized your dashboard the way you like it, click the **Save Prefs URL** section of the **Options** dialog and expand it:
+
+![dashboard](https://raw.github.com/ibmcb/cbtool/mrhines/docs/screenshots/save_preferences.png) 
+
+Here, you will see a long string of characters in the form of a URL. Copy and paste this entire string and open your CBTOOL configuration file.
+
+Create a section in your configuration file that looks like this:
+
+![dashboard](https://raw.github.com/ibmcb/cbtool/mrhines/docs/screenshots/config_filters_saved.png)
+
+Save the configuration, and the next time you reset your CBTOOL experiment, your dashboard filter settings will be preserved across experiments so that you do not have to re-enter those settings the next time you interact with the dashboard user interface.
+
+Happy Filtering!
