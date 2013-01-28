@@ -2,6 +2,7 @@ Before you can monitor your experiments, make sure you have followed previous tu
 
 1. [Connect to Your Cloud with the Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Wizard-for-first-time-connection)
 2. [Interact with the Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
+3. When you're finished with this tutorial, [you can try to customize the graphical monitoring dashboard](  https://github.com/ibmcb/cbtool/wiki/HOWTO:-Customize-Dashboard-Monitoring-in-the-Graphical-Environment)
 
 ### Monitoring your Benchmarks:
 Click on the **"Dashboard"** tab after you have some VMs or Virtual Applications running:
