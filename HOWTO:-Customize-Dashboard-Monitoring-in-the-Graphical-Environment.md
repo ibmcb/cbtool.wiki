@@ -10,3 +10,4 @@ NOTE: This tutorial assumes you have the toolkit already up and running and:
 
 Upon clicking on "**Dashboard**" at the top of the User Interface, you will see an "**Options**" button underneath the title bar on the top, left-hand side:
 
+![dashboard](https://raw.github.com/ibmcb/cbtool/mrhines/docs/screenshots/customize_dashboard.png)
