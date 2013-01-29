@@ -6,4 +6,4 @@
 *The data is then sent to the _Metric Aggregator_, which in turn writes it to the metric store.
 
 
-![Vapp Deployment](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/metrics_collection.png)
+![Vapp Deployment](https://raw.github.com/ibmcb/cbtool/master/docs/figures/metrics_collection.png)
