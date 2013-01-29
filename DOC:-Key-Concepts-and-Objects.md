@@ -1,14 +1,14 @@
-**Experiment**: A Scenario and an execution table (with start times and duration for each execution).
+**Experiment**: A sequence of CBTOOL directives (with start times and duration for each execution), processed and executed sequentially.
 
 An experiment is composed by a set of _Experiment Objects_. _Experiment objects_ are defined within CBTOOL, and used by it to control the effective deployment and execution of benchmark applications. 
 
 Objects are of three classes. 
 
-* The _configuration objects_ are used by CBTOOL for internal code execution and bookkeeping. The parameters on these objects control several aspects of the CBTOOL execution (e.g., the IP address of the node that executes the Metric Store, what is the default polling interval for provisioning operations, the location of the ssh private keys used to connect to the VMs).
+* The _configuration objects_ are used by CBTOOL for environment configuration and experiment execution customization. The parameters of these objects control several aspects of the CBTOOL execution (e.g., the IP address of the node that executes the Metric Store, what is the default polling interval for provisioning operations, the location of the ssh private keys used to connect to the VMs). These objects are also know internally as _global objects_, since all other objects (_concrete_ and _abstract_ have parameters derived from "templates" on _configuration objects_.
 * The _concrete objects_ are managed and tracked by both CBTOOL and the cloud manager.
 * The _abstract objects_ are the ones whose meaning and state are tracked only by CBTOOL, representing a logical aggregation of the multiple instances of _concrete objects_. _Abstract objects_ can represent either a single _Virtual Application_ deployed on a cloud, or a group of inter-related VApps. It is through the specification of abstract objects that an experiment assumes a truly dynamic behavior.
 
-Concrete objects are of four flavors: _Clouds_, _Virtual Machine Container_, _Hosts_ (exposed by some Clouds) and Virtual Machines (VMs). 
+Concrete objects are of four flavors: _Clouds_, _Virtual Machine Containers_ (VMCs), _Hosts_ (exposed by some Clouds) and Virtual Machines (VMs). 
 
 _**Cloud**_: The Cloud object represents the cloud manager, and includes in its description all information required to establish a connection to it, including access and authentication credentials. 
 * By having a whole cloud as an object, CloudBench allows one direct an individual experiment plan at multiple clouds to compare them against each other.
