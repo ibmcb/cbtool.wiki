@@ -8,7 +8,7 @@ RHEL
 Ubuntu
 * sudo apt-get install git make gcc python-setuptools python-setuptools python-daemon python-twisted-web python-webob python-beaker netcat-openbsd screen ganglia-monitor
 
-Please make sure that the user that you selected can perform passwordless sudo and make sure that the line that says ```#Defaults    requiretty``` on the sudoers file is commented out.
+Please make sure that the user that you selected can perform passwordless sudo (if not please edit the sudoers file) and make sure that the line that says ```#Defaults    requiretty``` on the sudoers file is commented out.
 
 ### STEP 1 - Clone the git repository:
 ![git clone](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/initial_git_clone.png)
