@@ -9,3 +9,5 @@ To check the contents of the _configuration objects_ on the _Object Store_ (i.e.
 ![metricstore cli](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/metricstore.png)
 
 ![vm_defaults cli](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/vm_defaults.png)
+
+![vm_templates cli](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/vm_templates.png)
