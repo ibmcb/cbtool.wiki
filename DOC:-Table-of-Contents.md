@@ -4,7 +4,7 @@
 
 [Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)
 
-[Virtual Application Submitters](https://github.com/ibmcb/cbtool/wiki/DOC-Virtual-Application-Submitter)
+[Virtual Application Submitters](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Submitter)
 
 [Experimental Capabilities](https://github.com/ibmcb/cbtool/wiki/DOC:-Experimental-Capabilities)
 
