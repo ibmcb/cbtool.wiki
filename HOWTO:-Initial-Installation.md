@@ -8,20 +8,10 @@ RHEL
 Ubuntu
 * sudo apt-get install git make gcc python-setuptools python-setuptools python-daemon python-twisted-web python-webob python-beaker netcat-openbsd screen ganglia-monitor
 
+Please make sure that the user that you selected can perform passwordless sudo and make sure that the line that says ```#Defaults    requiretty``` on the sudoers file is commented out.
+
 ### STEP 1 - Clone the git repository:
-ubuntu@ip-10-245-25-28:~$ git clone https://github.com/ibmcb/cbtool.git
-
-Cloning into 'cbtool'...
-
-remote: Counting objects: 806, done.
-
-remote: Compressing objects: 100% (558/558), done.
-
-remote: Total 806 (delta 479), reused 513 (delta 216)
-
-Receiving objects: 100% (806/806), 3.56 MiB | 6.44 MiB/s, done.
-
-Resolving deltas: 100% (479/479), done.
+![git clone](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_run.png)
 
 ### STEP 2 - Run the tool's "configure" utility:
 ubuntu@ip-10-245-25-28:~$ ~/cbtool/configure 
