@@ -25,8 +25,6 @@ _**Virtual Machine**_ (VM): Individual _Virtual Machine_ instances are the only 
 * VMs are instantiated and terminated (the latter only in case of an AS with a variable number of instances) by the submission of the appropriate commands/operations/requests to the cloud by CBTOOL.
 * In order to be properly created, a VM with a given ```role``` needs to be fully identified within the cloud, with some cloud-specific information, like _image id_, _instance size_ and/or _class_. This is designated a ```VM template```.
 
-DB2:“ami-e7f63a8e”, “m1.large” (Amazon EC2)
-
 Abstract objects are of two flavors: _Virtual Applications_ and _Virtual Application Submitters_
 
 _**Virtual Application Submitter**_ (VAppS): A collection of Application Instances of a given Application Type. 
@@ -39,6 +37,3 @@ _**Virtual Application**_ (VApp): A collection of VMs that run cooperatively to 
 * Every VM has a “role” within the VApp.
 * One of the VMs has to have the roles load manager and metrics aggregator. This VM will: (1) manage the load applied to the rest of the AI and (2) collect performance data from the VApp.
 * Each VApp has an “_Virtual Application_ template”, containing a list of VM ```roles``` and its topology.
-
-DayTrader:1_x_driver_daytrader->1_x_WAS->1_x_DB2 VM
-Hadoop:1_x_driver_hadoop->1_x_hadoopmaster->4_x_hadoopslave
