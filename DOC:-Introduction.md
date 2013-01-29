@@ -10,4 +10,4 @@ Each VApp has its own _load behavior_, with independent _load profile_, _load le
 
 VApps can be deployed explicitly by the experimenter (using either the CLI or GUI) or implicitly through one or more _VApp Submitter_. A _VApp Submitter_ deploys Vapps with a given pattern, represented by a certain inter-arrival time and a lifetime (also fixed, distributions or sequences). To see a list of available patterns, use the command ```patternlist``` on the CLI. To see a description of a particular pattern, use the command ```patternshow (vapp submitter pattern)```. 
 
-The tool was written in Python (about 20K lines of code), and has only open-source dependencies (mainly, [Redis](http://redis.io), MongoDB and Ganglia).
+The tool was written in Python (about 20K lines of code), and has only open-source dependencies (mainly, [Redis](http://redis.io), [MongoDB](http://www.mongodb.org) and [Ganglia](http://ganglia.sourceforge.net/).
