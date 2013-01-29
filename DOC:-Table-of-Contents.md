@@ -2,7 +2,7 @@
 
 2. [Key Concepts and Objects](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects)
 
-3. Configuration (Global) Objects
+3. [Configuration (Global) Objects](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects)
 
 4. [Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)
 
