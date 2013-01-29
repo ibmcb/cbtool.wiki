@@ -6,7 +6,7 @@ A new _Virtual Application_ type is typically implemented in approximately 150 l
 
 This "layered" architecture is shown here:
 
-![Architecture Layer](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/cbtool_architecture.png)
+![Architecture Layer](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_architecture.png)
 
 <table>
   <tr>
