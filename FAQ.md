@@ -21,18 +21,23 @@ A5: Yes. On the CLI, just type ```aiattach (vapp type) async=N``` (where N is th
 **Q6**: I have an external Redis/MongoDB node (or set of nodes) that I would like to use as _Object Store_/_Metric Store_ for CBTOOL. Which configurations do I need to change to "point" CBTOOL to these?
 
 A6: Assuming that the tools server are reachable through IP address "ABC", add the following line to your "private" configuration file (more information on private configuration files can be found here): 
+
 ...
+
 [OBJECTSTORE]
 
 HOST = ABC
 
 USAGE = shared
+
 ...
+
 [METRICSTORE]
 
 HOST = 172.16.0.254
 
 USAGE = shared
+
 ....
 
 Please note the "shared" attribute means that CBTOOL will stop controlling the store's state (i.e., it will stop trying to automatically start it every time the CLI is run). Also keep in mind that it is important for the network latency between the "Orchestration" node, this external node that houses the _Object Store_/_Metric Store_ and the instantiated VMs might play an important role, specially when performance data is being collected at a high frequency.
