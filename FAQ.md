@@ -23,7 +23,6 @@ A5: Yes. On the CLI, just type ```aiattach (vapp type) async=N``` (where N is th
 A6: Assuming that the tools server are reachable through IP address "ABC", add the following line to your "private" configuration file (more information on private configuration files can be found here): 
 
 [OBJECTSTORE]
-
 HOST = ABC
 
 USAGE = shared
