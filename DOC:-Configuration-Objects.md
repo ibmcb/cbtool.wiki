@@ -12,6 +12,6 @@ To check the contents of the _configuration objects_ on the _Object Store_ (i.e.
 
 ![vm_templates cli](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/vm_templates.png)
 
-To alter any paramater on any _configuration object_ before they are processed and stored on the _Object Store_, add it to your "private" configuration file. It is important to remember that, whenever a new attribute is added to this file, the whole configuration has to be re-processed (exactly like described in the diagram above) by re-executing CBTOOL's CLI binary with the reset options (```~/cbtoo/cb --soft_reset``` or ```~/cbtool/cb --hard_reset```).
+To alter any paramater on any _configuration object_ *before* they are processed and stored on the _Object Store_, add it to your "private" configuration file. It is important to remember that, whenever a new attribute is added to this file, the whole configuration has to be re-processed (exactly like described in the diagram above) by re-executing CBTOOL's CLI binary with the reset options (```~/cbtoo/cb --soft_reset``` or ```~/cbtool/cb --hard_reset```).
 
-It is possible to alter any parameter on _configuration object_ directly on the _Object Store_, during an experiment execution. To do so, use the command ```cldalter (configuration object name)``` on the CLI.
+It is possible to alter any parameter on _configuration object_ *after* these were processed, directly on the _Object Store_. This is highly useful during an experiment execution, as it can change CBTOOL's execution characteristics without having to restart it from scratch. To do so, use the command ```cldalter (configuration object name)``` on the CLI.
