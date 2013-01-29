@@ -34,7 +34,7 @@ USAGE = shared
 
 [METRICSTORE]
 
-HOST = 172.16.0.254
+HOST = ABC
 
 USAGE = shared
 
