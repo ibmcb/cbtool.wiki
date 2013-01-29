@@ -36,4 +36,4 @@ _**Virtual Application**_ (VApp): A collection of VMs that run cooperatively to 
 * Due to "historical" reasons, this abstraction is also called _Application Instance_ (AI)
 * Every VM has a “role” within the VApp.
 * One of the VMs has to have the roles load manager and metrics aggregator. This VM will: (1) manage the load applied to the rest of the AI and (2) collect performance data from the VApp.
-* Each VApp has an “_Virtual Application_ template”, containing a list of VM ```roles``` and its topology.
+* Each VApp has an “ _Virtual Application_ template”, containing a list of VM ```roles``` and its topology.
