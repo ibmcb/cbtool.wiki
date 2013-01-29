@@ -4,7 +4,7 @@ An experiment is composed by a set of _Experiment Objects_. _Experiment objects_
 
 Objects are of three classes. 
 
-* The _configuration objects_ are used by CBTOOL for environment configuration and experiment execution customization. The parameters of these objects control several aspects of the CBTOOL execution (e.g., the IP address of the node that executes the Metric Store, what is the default polling interval for provisioning operations, the location of the ssh private keys used to connect to the VMs). These objects are also know internally as _global objects_, since all other objects (_concrete_ and _abstract_ have parameters derived from "templates" on _configuration objects_.
+* The _configuration objects_ are used by CBTOOL for environment configuration and experiment execution customization. The parameters of these objects control several aspects of the CBTOOL execution (e.g., the IP address of the node that executes the Metric Store, what is the default polling interval for provisioning operations, the location of the ssh private keys used to connect to the VMs). These objects are also know internally as _global objects_, since all other objects ( _concrete_ and _abstract_ have parameters derived from "templates" on _configuration objects_.
 * The _concrete objects_ are managed and tracked by both CBTOOL and the cloud manager.
 * The _abstract objects_ are the ones whose meaning and state are tracked only by CBTOOL, representing a logical aggregation of the multiple instances of _concrete objects_. _Abstract objects_ can represent either a single _Virtual Application_ deployed on a cloud, or a group of inter-related VApps. It is through the specification of abstract objects that an experiment assumes a truly dynamic behavior.
 
