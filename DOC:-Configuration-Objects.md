@@ -2,4 +2,4 @@ _Configuration Objects_ are used to customize the CBTOOL behavior for each speci
 
 At the beginning of a CBTOOL execution (or whenever the tool is started with the ```--soft_reset``` or ```--hard_reset``` option), the _configuration objects_ are built by parsing multiple configuration files, stored on the ```~/cbtool/configs/templates/``` directory plus a "private" configuration file (by the default, CBTOOL looks for a file called ```(your username)_cloud_definitions.txt``` in ```~/cbtool/configs```). After all _configuration objects_ are built by the combination of multiple files (the "private" configuration file is used to override any attribute described on any other files), each object is stored on the _Object Store_ (i.e., a Redis) server. 
 
-![Configuration Objects](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/configuration_objects.png)
+![Configuration Objects](https://raw.github.com/ibmcb/cbtool/master/docs/figures/configuration_objects.png)
