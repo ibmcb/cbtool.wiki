@@ -1,19 +1,21 @@
-[Introduction](https://github.com/ibmcb/cbtool/wiki/DOC:-Introduction)
+1. [Introduction](https://github.com/ibmcb/cbtool/wiki/DOC:-Introduction)
 
-[Key Concepts and Objects](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects)
+2. [Key Concepts and Objects](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects)
 
-[Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)
+3. Configuration (Global) Objects
 
-[Virtual Application Submitters](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Submitter)
+4. [Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)
 
-[Experimental Capabilities](https://github.com/ibmcb/cbtool/wiki/DOC:-Experimental-Capabilities)
+5. [Virtual Application Submitters](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Submitter)
 
-[Supported Clouds and Workloads](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds-and-Workloads)
+6. [Experimental Capabilities](https://github.com/ibmcb/cbtool/wiki/DOC:-Experimental-Capabilities)
 
-[Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)
+7. [Supported Clouds and Workloads](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds-and-Workloads)
 
-[VM provisioning Time Measurement](https://github.com/ibmcb/cbtool/wiki/DOC:-Provision-Time-Measurement)
+8. [Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)
 
-[Performance Metrics Collection](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection)
+9. [VApp Deployment Detailed Timeline](https://github.com/ibmcb/cbtool/wiki/DOC:-Provision-Time-Measurement)
 
-[Logging](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging)
+10. [Performance Metrics Collection](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection)
+
+11.[Logging](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging)
