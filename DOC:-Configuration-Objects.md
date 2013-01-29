@@ -4,7 +4,7 @@ At the beginning of a CBTOOL execution (or whenever the tool is started with the
 
 ![Configuration Objects](https://raw.github.com/ibmcb/cbtool/master/docs/figures/configuration_objects.png)
 
-To check the contents of the _configuration objects_ on the _Object Store_ (i.e., after all overrides from the "private" configuration file are properly processed), use the command ```cldshow``` on the CLI. Some examples:
+To check the contents of the _configuration objects_ on the _Object Store_ (i.e., after all overrides from the "private" configuration file are properly processed), use the command ```cldshow``` on the CLI. Please note that on the CLI, the _Configuration Objects_ are called _Global Objects_. Some examples:
 
 ![metricstore cli](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/metricstore.png)
 
