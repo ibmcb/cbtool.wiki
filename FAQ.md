@@ -23,11 +23,15 @@ A5: Yes. On the CLI, just type ```aiattach (vapp type) async=N``` (where N is th
 A6: Assuming that the tools server are reachable through IP address "ABC", add the following line to your "private" configuration file (more information on private configuration files can be found here): 
 
 [OBJECTSTORE]
+
 HOST = ABC
+
 USAGE = shared
 
 [METRICSTORE]
+
 HOST = 172.16.0.254
+
 USAGE = shared
 
 Please note the "shared" attribute means that CBTOOL will stop controlling the store's state (i.e., it will stop trying to automatically start it every time the CLI is run). Also keep in mind that it is important for the network latency between the "Orchestration" node and this external node that houses the _Object Store_/_Metric Store_ might play an important role, specially when performance data is being collected at a high frequency.
