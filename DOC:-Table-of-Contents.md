@@ -18,4 +18,4 @@
 
 10. [Performance Metrics Collection](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection)
 
-11.[Logging](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging)
+11. [Logging](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging)
