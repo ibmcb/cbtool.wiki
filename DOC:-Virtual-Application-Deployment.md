@@ -4,7 +4,7 @@
 
 ![example typeshow](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/typeshow.png)
 
-* **_Virtual Application template_** are defined by supplying five nine key pieces of information on a “template” file.
+* **_Virtual Application template_** are defined by supplying at least nine key attributes on a “template” file (more optional attributes can be added).
 
 1. A list of VM ```roles``` within the VApp, including the number of VMs per ```role```. The list of role attributes can be inspected with the command ```roleshow (vm role)```.
 ![example roleshow](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/roleshow.png).
