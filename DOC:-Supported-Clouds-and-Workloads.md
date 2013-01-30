@@ -49,6 +49,14 @@ This "layered" architecture is shown here:
     <td>Completed</td>
     <td>None</td>
   </tr>
+  <tr>
+    <th>Simulated Cloud</th>
+    <td>sim</td>
+    <td>None</td>
+    <td>Marcio Silva</td>
+    <td>Completed</td>
+    <td>Simulated cloud just creates objects on the Object Store (used for development)</td>
+  </tr>
 </table>
 
 TBA
