@@ -2,7 +2,7 @@
 
 * CBTOOL decides which VMs to create (based on a **_Virtual Application template_**), and instructs the cloud to carry out the creation. The list of template attributes can be inspected with the command ```typeshow (vapp type)```.
 
-![example typeshow](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/typeshow.png)
+* ![example typeshow](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/typeshow.png)
 
 * **_Virtual Application template_** are defined by supplying at least nine key attributes on a “template” file (more optional attributes can be added).
 
