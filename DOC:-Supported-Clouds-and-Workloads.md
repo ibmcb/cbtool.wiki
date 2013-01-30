@@ -55,7 +55,7 @@ This "layered" architecture is shown here:
     <td>None</td>
     <td>Marcio Silva</td>
     <td>Completed</td>
-    <td>Simulated cloud just creates objects on the Object Store (used for development)</td>
+    <td>Simulated cloud just creates objects on the Object Store. It is used for debugging/development.</td>
   </tr>
 </table>
 
