@@ -6,7 +6,7 @@ RHEL
 * sudo yum install git make gcc python-setuptools python-setuptools python-daemon python-twisted-web python-webob python-beaker nc screen ganglia-gmond ganglia-gmond-python
 
 Ubuntu
-* sudo apt-get install git make gcc python-setuptools python-setuptools python-daemon python-twisted-web python-webob python-beaker netcat-openbsd screen ganglia-monitor
+* sudo apt-get install git make gcc python-setuptools python-setuptools python-daemon python-twisted-web python-webob python-beaker netcat-openbsd screen ganglia-monitor r-base-core
 
 Please make sure that the user that you selected can perform passwordless sudo (if not please edit the sudoers file) and make sure that the line that says ```#Defaults    requiretty``` on the sudoers file is commented out.
 
