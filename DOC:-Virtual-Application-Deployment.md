@@ -1,10 +1,14 @@
-* Virtual Application (VApp) deployments are carried out by "Virtual Application Daemons", spawned by the CBTOOL API server.
+* Virtual Application (VApp) deployments are carried out by "Virtual Application Daemons", spawned by the CBTOOL API server. More details can be found [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps).
 
-* CBTOOL decides which VMs to create (based on a **_Virtual Application template_**), and instructs the cloud to carry out the creation.
+* CBTOOL decides which VMs to create (based on a **_Virtual Application template_**), and instructs the cloud to carry out the creation. The list of template attributes can be inspected with the command ```typeshow (vapp type)```.
+
+![example typeshow](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/typeshow.png)
 
 * **_Virtual Application template_** are defined by supplying five nine key pieces of information on a “template” file.
 
-1. A list of VM ```roles``` within the VApp, including the number of VMs per ```role```.
+1. A list of VM ```roles``` within the VApp, including the number of VMs per ```role```. The list of role attributes can be inspected with the command ```roleshow (vm role)```.
+![example roleshow](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/roleshow.png).
+
 2. Identification of the VM ```role``` running the load generating process used by the actual benchmark the VApp is associated to.
 3. Identification of the VM ```role``` running the _Load Manager_.
 4. Identification of the VM ```role``` running the _Metrics Collector_.
