@@ -14,7 +14,7 @@
 
 8. [Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)
 
-9. [VApp Deployment Detailed Timeline](https://github.com/ibmcb/cbtool/wiki/DOC:-Provision-Time-Measurement)
+9. [VApp Deployment Detailed Timeline](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps)
 
 10. [Performance Metrics Collection](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection)
 
