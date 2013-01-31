@@ -163,5 +163,37 @@ This "layered" architecture is shown here:
     <td>Marcio Silva</td>
     <td>Completed</td>
   </tr>
+  <tr>
+    <td>SPECWeb<sup>9</sup></th>
+    <td align="center"><p>1Xclient_specweb</p> <p>V</p> <p>1xspecwebfront</p> <p>V</p> <p>1Xspecwebback</p></td>
+    <td>single ("default")</td>
+    <td>Pre-generated</td>
+    <td>specweb</td>
+    <td>TBD</td>
+    <td>Latency and Throughput</td>
+    <td>Michael Hines</td>
+    <td>Completed</td>
+  </tr>
+    <td>SPECJbb<sup>10</sup></th>
+    <td align="center"><p>1Xspecjbb</p></p></td>
+    <td>single ("default")</td>
+    <td>Generated for each new load level</td>
+    <td>specjbb</td>
+    <td>TBD</td>
+    <td>Latency and Throughput</td>
+    <td>Marcio Silva, Michael Dawson</td>
+    <td>Completed</td>
+  </tr>
+  </tr>
+    <td>nullworkload<sup>10</sup></th>
+    <td align="center"><p>1Xtinyvm</p></p></td>
+    <td>single ("default")</td>
+    <td>N/A</td>
+    <td>N/A</td>
+    <td>N/A</td>
+    <td>N/A</td>
+    <td>Marcio Silva</td>
+    <td>Completed</td>
+  </tr>
   </tr>
 </table>
