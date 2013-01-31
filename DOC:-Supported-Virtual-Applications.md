@@ -45,6 +45,16 @@
 <table align="center">
 <caption><font size="6">Big Data Virtual Applications</font></caption>
   <tr>
+    <th>Type</th>
+    <th>Topology</th>
+    <th>Profiles</th>
+    <th>Data Generation</th>
+    <th>Load Generator</th>
+    <th>Load Level</th>
+    <th>Reported Metrics</th>
+    <th>Authors</th>
+  </tr>
+  <tr>
     <td>Hadoop<sup>4</sup></td>
     <td align="center"><p>1Xhadoopmaster</p> <p>V</p> <p>3xhadoopslave</p></td>
     <td>terasort</td>
