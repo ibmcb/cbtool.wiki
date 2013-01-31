@@ -1,7 +1,7 @@
 <table>
   <tr>
     <th>Cloud</th>
-    <th>Model Identifier (in CBTOOL)</th>
+    <th>Identifier</th>
     <th>Access Method</th>
     <th>Authors</th>
     <th>Status</th>
