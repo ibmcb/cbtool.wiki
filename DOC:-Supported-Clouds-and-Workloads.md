@@ -77,7 +77,7 @@ This "layered" architecture is shown here:
   </tr>
   <tr>
     <td>DayTrader</th>
-    <td><p>1Xclient_daytrader</p> <p>V</p> <p>1xWAS</p> <p>V</p> <p>1XDB2</p></td>
+    <td align="center"><p>1Xclient_daytrader</p> <p>V</p> <p>1xWAS</p> <p>V</p> <p>1XDB2</p></td>
     <td>single ("default")</td>
     <td>Pre-generated</td>
     <td>iwlengine</td>
