@@ -1,5 +1,3 @@
-### Supported Virtual Applications
-
 <table align="center">
   <tr>
     <th>Type</th>
