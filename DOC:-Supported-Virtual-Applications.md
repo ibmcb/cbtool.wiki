@@ -108,7 +108,6 @@
     <td>Latency and Throughput</td>
     <td>Marcio Silva, Michael Dawson</td>
   </tr>
-  </tr>
     <td>nullworkload<sup>10</sup></th>
     <td align="center"><p>1Xtinyvm</p></p></td>
     <td>single ("default")</td>
