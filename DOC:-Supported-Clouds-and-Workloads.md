@@ -86,5 +86,49 @@ This "layered" architecture is shown here:
     <td>Marcio Silva, Michael Hines</td>
     <td>Completed</td>
   </tr>
+  <tr>
+    <td>Tradelite<sup>2</sup></th>
+    <td align="center"><p>1Xclient_tradelite</p> <p>V</p> <p>1xWAS</p></td>
+    <td>single ("default")</td>
+    <td>Generated for each new load level</td>
+    <td>iwlengine</td>
+    <td>Number of simultaneous clients</td>
+    <td>Latency and Throughput</td>
+    <td>Marcio Silva, Scott Trent</td>
+    <td>Completed</td>
+  </tr>
+  <tr>
+    <td>LOST<sup>3</sup></th>
+    <td align="center"><p>1Xclient_lost</p> <p>V</p> <p>1xlostfront</p> <p>V</p> <p>1Xlostback</p></td>
+    <td>single ("default")</td>
+    <td>Generated for each new load level</td>
+    <td>autobench</td>
+    <td>Number of simultaneous clients</td>
+    <td>Latency and Throughput</td>
+    <td>Michael Hines</td>
+    <td>Completed</td>
+  </tr>
+  <tr>
+    <td>Hadoop<sup>4</sup></th>
+    <td align="center"><p>1Xhadoopmaster</p> <p>V</p> <p>3xhadoopslave</p></td>
+    <td>terasort</td>
+    <td>Generated once during deployment</td>
+    <td>terasort</td>
+    <td>Size of the dataset to be sorted</td>
+    <td>Latency</td>
+    <td>Marcio Silva, Yoonseo Choi</td>
+    <td>Completed</td>
+  </tr>
+  <tr>
+    <td>netperf<sup>4</sup></th>
+    <td align="center"><p>1Xnetclient</p> <p>V</p> <p>1xnetserver</p></td>
+    <td><p>TCP_STREAM</p><p>TCP_MAERTS</p><p>TCP_RR</p><p>TCP_CC</p></td>
+    <td>N/A</td>
+    <td>netperf</td>
+    <td>N/A</td>
+    <td>Latency, Throughput and Bandwidth</td>
+    <td>Marcio Silva</td>
+    <td>Completed</td>
+  </tr>
   </tr>
 </table>
