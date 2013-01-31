@@ -120,13 +120,24 @@ This "layered" architecture is shown here:
     <td>Completed</td>
   </tr>
   <tr>
-    <td>netperf<sup>4</sup></th>
+    <td>netperf<sup>5</sup></th>
     <td align="center"><p>1Xnetclient</p> <p>V</p> <p>1xnetserver</p></td>
-    <td><p>TCP_STREAM</p><p>TCP_MAERTS</p><p>TCP_RR</p><p>TCP_CC</p></td>
+    <td><p>TCP_STREAM</p><p>TCP_MAERTS</p><p>TCP_RR</p><p>TCP_CC</p><p>TCP_CRR</p><p>UDP_STREAM</p><p>UDP_RR</p></td>
     <td>N/A</td>
     <td>netperf</td>
     <td>N/A</td>
     <td>Latency, Throughput and Bandwidth</td>
+    <td>Marcio Silva</td>
+    <td>Completed</td>
+  </tr>
+  <tr>
+    <td>coremark<sup>6</sup></th>
+    <td align="center"><p>1Xcoremark</p></td>
+    <td>single ("default")</td>
+    <td>N/A</td>
+    <td>coremark</td>
+    <td>Number of operations to be executed</td>
+    <td>Latency, Throughput</td>
     <td>Marcio Silva</td>
     <td>Completed</td>
   </tr>
