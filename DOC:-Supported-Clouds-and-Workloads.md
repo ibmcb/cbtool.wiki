@@ -76,13 +76,14 @@ This "layered" architecture is shown here:
   </tr>
   <tr>
     <td>DayTrader</th>
-    <td>1Xclient_daytrader->1xWAS->1XDB2</td>
+    <td>1 X client_daytrader -> 1 x WAS -> 1 X DB2</td>
     <td>only one ("default")</td>
     <td>iwlengine</td>
     <td>Latency and Throughput</td>
     <td>Marcio Silva, Michael Hines</td>
     <td>Completed</td>
-    <td>None</td>
+    <td><pre>Requires proprietary IBM software (WAS, DB2 and iwlengine). 
+Datafiles can be placed on ramdisk by setting the parameter "DB2_ON_RAMDISK = $True". </pre> </td>
   </tr>
   </tr>
 </table>
