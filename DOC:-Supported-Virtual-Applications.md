@@ -104,7 +104,7 @@ Comments:
     <th>Authors</th>
   </tr>
   <tr>
-    <td>Hadoop<sup>4</sup></td>
+    <td>Hadoop<sup>6</sup></td>
     <td align="center"><p>1Xhadoopmaster</p> <p>V</p> <p>3xhadoopslave</p></td>
     <td>terasort</td>
     <td>Generated once during deployment</td>
@@ -115,6 +115,39 @@ Comments:
   </tr>
   </tr>
 </table>
+
+Comments: 
+6 (Hadoop)
+* TBA
+
+<table align="center">
+<caption><font size="6">HPC Virtual Applications</font></caption>
+  <tr>
+    <th>Type</th>
+    <th>Topology</th>
+    <th>Profiles</th>
+    <th>Data Generation</th>
+    <th>Load Generator</th>
+    <th>Load Level</th>
+    <th>Reported Metrics</th>
+    <th>Authors</th>
+  </tr>
+  <tr>
+    <td>HPCC<sup>7</sup></td>
+    <td align="center"><p>1Xfen_hpc</p> <p>V</p> <p>3xcn_hpc</p></td>
+    <td>single ("default")</td>
+    <td>Generated for each new load level</td>
+    <td>hpcc</td>
+    <td>N/A</td>
+    <td><p>Latency</p><p>Throughput</p><p>Bandwidth</p></td>
+    <td>Marcio Silva, Diego Gallo</td>
+  </tr>
+  </tr>
+</table>
+
+Comments: 
+7 (HPCC)
+* TBA
 
 <table align="center">
 <caption><font size="6">Synthetic Virtual Applications</font></caption>
@@ -129,17 +162,17 @@ Comments:
     <th>Authors</th>
   </tr>
   <tr>
-    <td>netperf<sup>5</sup></td>
+    <td>netperf<sup>8</sup></td>
     <td align="center"><p>1Xnetclient</p> <p>V</p> <p>1xnetserver</p></td>
     <td><p>TCP_STREAM</p><p>TCP_MAERTS</p><p>TCP_RR</p><p>TCP_CC</p><p>TCP_CRR</p><p>UDP_STREAM</p><p>UDP_RR</p></td>
     <td>N/A</td>
     <td>netperf</td>
     <td>N/A</td>
-    <td>Latency, Throughput and Bandwidth</td>
+    <td><p>Latency</p><p>Throughput</p><p>Bandwidth</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>coremark<sup>6</sup></td>
+    <td>coremark<sup>9</sup></td>
     <td align="center"><p>1Xcoremark</p></td>
     <td>single ("default")</td>
     <td>N/A</td>
@@ -149,7 +182,7 @@ Comments:
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>filebench<sup>8</sup></td>
+    <td>filebench<sup>10</sup></td>
     <td align="center"><p>1Xfilebench</p></td>
     <td><p>fileserver</p><p>oltp_noism</p><p>varmail</p><p>videoserver</p><p>webproxy</p></td>
     <td>Generated for each new load level</td>
@@ -159,7 +192,7 @@ Comments:
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>ddgen<sup>8</sup></td>
+    <td>ddgen<sup>11</sup></td>
     <td align="center"><p>1Xddgen</p></td>
     <td>single ("default")</td>
     <td>Generated for each new load level</td>
@@ -169,7 +202,7 @@ Comments:
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>nullworkload<sup>11</sup></td>
+    <td>nullworkload<sup>12</sup></td>
     <td align="center"><p>1Xtinyvm</p></p></td>
     <td>single ("default")</td>
     <td>N/A</td>
@@ -181,10 +214,17 @@ Comments:
   </tr>
 </table>
 
-Comments:
+Comments: 
+8 (netperf)
+* TBA
 
-1. Requires preparation of the environment (Hosts with KVM) before it can be used. VM images will have to be manually copied to each Host before starting.
-2. None.
-3. OpenStack Folsom only.
-4. The deployed daemon is part of CBTOOL's code, and works as an "endpoint" for the requests sent by CBTOOL. The deployment means that during cloud attachment, CBTOOL will ssh into the VM "webservice" (part of a normal SCP installation) and copy (and execute) the Ruby daemon originally located on (```~/cbtool/scripts/common/scp2_python_proxy.rb```).
-5. Simulated cloud just creates _concrete objects_ (e.g., Hosts and VMs) and _abstract objects_ (e.g., Virtual Applications) on the _Object Store_ **only**. Since the each operation takes only 1 second, it is a good way to test your experiment plan before running it on an actual cloud. In addition to that, this "cloud" is heavily used for debugging/development.
+9 (coremark)
+* TBA
+
+10 (filebench)
+* TBA
+
+11 (ddgen)
+* TBA
+
+12 (nullworkload)
