@@ -8,7 +8,6 @@
     <th>Load Level</th>
     <th>Reported Metrics</th>
     <th>Authors</th>
-    <th>Status</th>
   </tr>
   <tr>
     <td>DayTrader<sup>1</sup></th>
@@ -19,7 +18,6 @@
     <td>Number of simultaneous clients</td>
     <td>Latency and Throughput</td>
     <td>Marcio Silva, Michael Hines</td>
-    <td>Completed</td>
   </tr>
   <tr>
     <td>Tradelite<sup>2</sup></th>
@@ -30,7 +28,6 @@
     <td>Number of simultaneous clients</td>
     <td>Latency and Throughput</td>
     <td>Marcio Silva, Scott Trent</td>
-    <td>Completed</td>
   </tr>
   <tr>
     <td>LOST<sup>3</sup></th>
@@ -41,7 +38,6 @@
     <td>Number of simultaneous clients</td>
     <td>Latency and Throughput</td>
     <td>Michael Hines</td>
-    <td>Completed</td>
   </tr>
   <tr>
     <td>Hadoop<sup>4</sup></th>
@@ -52,7 +48,6 @@
     <td>Size of the dataset to be sorted</td>
     <td>Latency</td>
     <td>Marcio Silva, Yoonseo Choi</td>
-    <td>Completed</td>
   </tr>
   <tr>
     <td>netperf<sup>5</sup></th>
@@ -63,7 +58,6 @@
     <td>N/A</td>
     <td>Latency, Throughput and Bandwidth</td>
     <td>Marcio Silva</td>
-    <td>Completed</td>
   </tr>
   <tr>
     <td>coremark<sup>6</sup></th>
@@ -74,7 +68,6 @@
     <td>Number of operations to be executed</td>
     <td>Latency, Throughput</td>
     <td>Marcio Silva</td>
-    <td>Completed</td>
   </tr>
   <tr>
     <td>filebench<sup>8</sup></th>
@@ -85,7 +78,6 @@
     <td>N/A</td>
     <td>Latency, Throughput</td>
     <td>Marcio Silva</td>
-    <td>Completed</td>
   </tr>
   <tr>
     <td>ddgen<sup>8</sup></th>
@@ -96,7 +88,6 @@
     <td>Number of blocks written</td>
     <td>Bandwidth</td>
     <td>Marcio Silva</td>
-    <td>Completed</td>
   </tr>
   <tr>
     <td>SPECWeb<sup>9</sup></th>
@@ -107,7 +98,6 @@
     <td>TBD</td>
     <td>Latency and Throughput</td>
     <td>Michael Hines</td>
-    <td>Completed</td>
   </tr>
     <td>SPECJbb<sup>10</sup></th>
     <td align="center"><p>1Xspecjbb</p></p></td>
@@ -117,7 +107,6 @@
     <td>TBD</td>
     <td>Latency and Throughput</td>
     <td>Marcio Silva, Michael Dawson</td>
-    <td>Completed</td>
   </tr>
   </tr>
     <td>nullworkload<sup>10</sup></th>
@@ -128,7 +117,6 @@
     <td>N/A</td>
     <td>N/A</td>
     <td>Marcio Silva</td>
-    <td>Completed</td>
   </tr>
   </tr>
 </table>
