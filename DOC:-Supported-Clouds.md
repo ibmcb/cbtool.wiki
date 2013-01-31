@@ -3,43 +3,42 @@
     <th>Cloud</th>
     <th>Identifier</th>
     <th>Access Method</th>
+    <th>Capabilities</th>
     <th>Authors</th>
-    <th>Status</th>
   </tr>
   <tr>
     <td>Parallel Libvirt Manager<sup>1</sup></td>
     <td>plm</td>
     <td>Native python client (libvirt)</td>
+    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p></td>
     <td>Marcio Silva, Michael Hines</td>
-    <td>Testing</td>
   </tr>
   <tr>
     <td>Amazon Elastic Compute Cloud<sup>2</sup></td>
     <td>ec2</td>
     <td>Native python client (boto)</td>
+    <td><p>VM suspend/resume</p><p>VM capture</p></td>
     <td>Marcio Silva, Michael Hines</td>
-    <td>Completed</td>
   </tr>
   <tr>
     <td>OpenStack<sup>3</sup></td>
     <td>osk</td>
     <td>Native python client (python nova)</td>
+    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p></td>
     <td>Marcio Silva</td>
-    <td>Completed</td>
   </tr>
   <tr>
     <td>IBM Smart Cloud Provisioning<sup>4</sup></td>
     <td>scp</td>
     <td>XML-RPC with a deployed daemon</td>
+    <td><p>VM suspend/resume</p><p>VM capture</p></td>
     <td>Michael Hines</td>
-    <td>Completed</td>
   </tr>
   <tr>
     <td>Simulated Cloud<sup>5</sup></td>
     <td>sim</td>
     <td>None</td>
     <td>Marcio Silva</td>
-    <td>Completed</td>
   </tr>
 </table>
 
