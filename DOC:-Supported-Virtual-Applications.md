@@ -66,7 +66,7 @@
 Comments: 
 
 1 (Daytrader)
-* [DayTrader](https://cwiki.apache.org/GMOxDOC20/daytrader.html) is benchmark application built around the paradigm of an online stock trading system. It has 3 tiers, a client VM, generating requests, a WAS VM as the application server and a DB2 VM as the database backend.
+* [DayTrader](https://cwiki.apache.org/GMOxDOC20/daytrader.html) is a benchmark application built around the paradigm of an online stock trading system. It has 3 tiers, a client VM, generating requests, a WAS VM as the application server and a DB2 VM as the database backend.
 * The application performance is reported by the _Load Generator_ process running on the client VM - [iwlengine](http://www-01.ibm.com/software/awdtools/studioworkloadsimulator/library/) - at the end of an execution with each load level (the execution runs for the duration specified by the load duration).
 * Daytrader has two pre-generated database sizes: 400 MB, by setting the attribute "TRADEDB_SIZE = small" and 6 GB, by setting the attribute "TRADEDB_SIZE = large".
 * When using the "large" database, the number of users and quotes on the database can be increase by changing the attributes "NR_QUOTES=6000000" (default is 40000) and "NR_USERS=3000000" (default is 15000)
