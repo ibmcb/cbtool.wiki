@@ -63,12 +63,10 @@ This "layered" architecture is shown here:
 
 ### Supported Virtual Applications
 
-<table width="100%">
-  <col width="10">
-  <col width="100">
+<table>
   <tr>
     <th>Type</th>
-    <th>Topology</th>
+    <th>Topology      </th>
     <th>Profiles</th>
     <th>Load Generator</th>
     <th>Load Level</th>
