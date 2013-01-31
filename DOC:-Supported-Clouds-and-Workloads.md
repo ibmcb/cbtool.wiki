@@ -69,6 +69,7 @@ This "layered" architecture is shown here:
     <th>Topology</th>
     <th>Profiles</th>
     <th>Load Generator</th>
+    <th>Load Level</th>
     <th>Reported Metrics</th>
     <th>Authors</th>
     <th>Status</th>
@@ -79,10 +80,11 @@ This "layered" architecture is shown here:
     <td>1 X client_daytrader -> 1 x WAS -> 1 X DB2</td>
     <td>only one ("default")</td>
     <td>iwlengine</td>
+    <td>number of simultaneous clients</td>
     <td>Latency and Throughput</td>
     <td>Marcio Silva, Michael Hines</td>
     <td>Completed</td>
-    <td><p>Requires proprietary IBM software (WAS, DB2 and iwlengine). </p> Datafiles can be placed on ramdisk by setting the parameter "DB2_ON_RAMDISK = $True". </pre> </td>
+    <td><p>Requires proprietary IBM software (WAS, DB2 and iwlengine).</p> <p>Datafiles can be placed on ramdisk by setting the parameter "DB2_ON_RAMDISK = $True".</p> <p> A load balancer with "N" was VMs can be added by setting the parameter "SUT = 1_x_client_daytrader->1_x_lb->N_x_was->1_x_db2" </p> </td>
   </tr>
   </tr>
 </table>
