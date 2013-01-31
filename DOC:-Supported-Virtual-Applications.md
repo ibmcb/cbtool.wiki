@@ -37,7 +37,7 @@
     <td>Generated for each new load level</td>
     <td>autobench</td>
     <td>Number of simultaneous clients</td>
-    <td>Latency and Throughput</td>
+    <td><p>Latency</p><p>Throughput</p></td>
     <td>Michael Hines</td>
   </tr>
   <tr>
@@ -47,7 +47,7 @@
     <td>Pre-generated</td>
     <td>specweb</td>
     <td>TBD</td>
-    <td>Latency and Throughput</td>
+    <td><p>Latency</p><p>Throughput</p></td>
     <td>Michael Hines</td>
   </tr>
   <tr>
@@ -66,15 +66,31 @@
 Comments: 
 
 1 (Daytrader)
-
+* [DayTrader](https://cwiki.apache.org/GMOxDOC20/daytrader.html) is benchmark application built around the paradigm of an online stock trading system. It has 3 tiers, a client VM, generating requests, a WAS VM as the application server and a DB2 VM as the database backend.
+* The application performance is reported by the _Load Generator_ process running on the client VM - [iwlengine](http://www-01.ibm.com/software/awdtools/studioworkloadsimulator/library/) - at the end of an execution with each load level (the execution runs for the duration specified by the load duration).
 * Daytrader has two pre-generated database sizes: 400 MB, by setting the attribute "TRADEDB_SIZE = small" and 6 GB, by setting the attribute "TRADEDB_SIZE = large".
 * When using the "large" database, the number of users and quotes on the database can be increase by changing the attributes "NR_QUOTES=6000000" (default is 40000) and "NR_USERS=3000000" (default is 15000)
 * The database can be placed on a ramdisk inside the DB2 VM, by setting the attribute "DB2_ON_RAMDISK = $True"
 * Daytrader can be used in "scale-out" mode, by having a load balancer in front of multiple WAS VMs. To do so, changing the attribute "LOAD_BALANCER = $True". The number of WAS VMs can the be controlled by changing the attribute "SUT=client_daytrader->3_x_was->db2
 
 2 (Tradelite)
-* Contrary to DayTrader, the database is rebuilt each time a new load level is selected, using the default configurations on application.
+* Tradelite uses the same "DayTrader" application and the same _Load Generator_ process (iwlengine) as the above Virtual Application.
+* Contrary to the DayTrader Virtual Application, the database is rebuilt each time a new load level is selected, using the default configurations on application.
 * Usually Tradelite uses a [Derby](http://db.apache.org/derby/) database, running co-located within the WAS VM. A 3rd tier, containing an actual DB2 database running on a separate VM can be added by setting the attribute "SUT=client_tradelite->was->db2"
+
+3 (LOST)
+* LOST stands for (IBM) "LTC Online Store Test". It is basically a 3-tier LAMP (Linux Apache MySQL PHP) stack that simulates and on-line store.
+* The whole setup is controlled by [autobench](http://www.xenoclast.org/autobench/) to start/stop the Apache server running on lostfront VM and MySQL server running on the lostback VM. It means that whenever a load level is changed by CBTOOL, both Apache and MySQL are restarted. We are looking into change this behavior.
+* The application performance is not reported by the _Load Generation_ process. It has to be collected, at regular intervals, from Apache and MySQL.
+
+4 (SPECWeb)
+* SPECWeb is a 3-tier application, with a client VM, generating requests, a web server VM and "backend emulator" VM.
+* The application performance is not reported by the _Load Generation_ process. It has to be collected, at regular intervals, from Apache running in the specwebfront VM.
+* A modified version of the SPECWeb benchmark is used for this Virtual Application, which runs only on 32-bit VMs.
+
+5 (SPECJbb)
+* TBA
+
 <table align="center">
 <caption><font size="6">Big Data Virtual Applications</font></caption>
   <tr>
