@@ -1,5 +1,5 @@
 <table align="center">
-<caption><font size="16">Transactional Virtual Applications</font></caption>
+<caption><font size="14">Transactional Virtual Applications</font></caption>
   <tr>
     <th>Type</th>
     <th>Topology</th>
