@@ -76,7 +76,7 @@ This "layered" architecture is shown here:
   </tr>
   <tr>
     <td>DayTrader</th>
-    <td>1 x client_daytrader -> 1 x WAS -> 1 X DB2</td>
+    <td>1Xclient_daytrader->1xWAS->1XDB2</td>
     <td>only one ("default")</td>
     <td>iwlengine</td>
     <td>Latency and Throughput</td>
