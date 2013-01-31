@@ -76,7 +76,7 @@ This "layered" architecture is shown here:
     <th>Status</th>
   </tr>
   <tr>
-    <td>DayTrader</th>
+    <td>DayTrader<sup>1</sup></th>
     <td align="center"><p>1Xclient_daytrader</p> <p>V</p> <p>1xWAS</p> <p>V</p> <p>1XDB2</p></td>
     <td>single ("default")</td>
     <td>Pre-generated</td>
