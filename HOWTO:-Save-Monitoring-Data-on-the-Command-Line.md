@@ -6,13 +6,25 @@ To extract the application performance samples, use ```monextract all```, which 
 
 Here is an example of the data plotted from this file (all graphs are auto-generated with ```~/cbtool/util/plot/cbplotgen.R```):
 
+This first plot was generated as part of the [Experiment 4](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
+
 ![Example mgt](https://raw.github.com/ibmcb/cbtool/master/docs/plots/example_prov_lat_plot.png)
 
+This second and third plots were generated as part of the [Experiment 2](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
+
+![Example mgt2](https://raw.github.com/ibmcb/cbtool/master/docs/plots/agg_prov_lat_plot.png)
+
+![Example mgt3](https://raw.github.com/ibmcb/cbtool/master/docs/plots/agg_prov_fail_plot.png)
+
 2. ```VM_runtime_app_<experiment id>.csv```: contains information regarding the application performance, such as latency, throughput and bandwidth, all generated directly from the VM.
+
+These plots were generated as part of the [Experiment 4] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
 
 ![Example app lat vs time](https://raw.github.com/ibmcb/cbtool/master/docs/plots/example_vm_app_latency_vs_time_plot_daytrader.png)
 
 ![Example app tput vs time](https://raw.github.com/ibmcb/cbtool/master/docs/plots/example_vm_app_throughput_vs_time_plot_daytrader.png)
+
+These plots were generated as part of the [Experiment 3] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
 
 ![Example app lat vs load](https://raw.github.com/ibmcb/cbtool/master/docs/plots/example_vm_app_latency_vs_load_plot_daytrader.png)
 
