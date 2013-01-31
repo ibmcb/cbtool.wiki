@@ -8,6 +8,8 @@ This "layered" architecture is shown here:
 
 ![Architecture Layer](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_architecture.png)
 
+### Supported Clouds
+
 <table>
   <tr>
     <th>Cloud</th>
