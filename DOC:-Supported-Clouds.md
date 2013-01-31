@@ -14,28 +14,28 @@
     <td>Testing</td>
   </tr>
   <tr>
-    <td>Amazon Elastic Compute Cloud</td>
+    <td>Amazon Elastic Compute Cloud<sup>2</sup></td>
     <td>ec2</td>
     <td>Native python client (boto)</td>
     <td>Marcio Silva, Michael Hines</td>
     <td>Completed</td>
   </tr>
   <tr>
-    <td>OpenStack</td>
+    <td>OpenStack<sup>3</sup></td>
     <td>osk</td>
     <td>Native python client (python nova)</td>
     <td>Marcio Silva</td>
     <td>Completed</td>
   </tr>
   <tr>
-    <td>IBM Smart Cloud Provisioning</td>
+    <td>IBM Smart Cloud Provisioning<sup>4</sup></td>
     <td>scp</td>
     <td>XML-RPC with a deployed daemon</td>
     <td>Michael Hines</td>
     <td>Completed</td>
   </tr>
   <tr>
-    <td>Simulated Cloud</td>
+    <td>Simulated Cloud<sup>5</sup></td>
     <td>sim</td>
     <td>None</td>
     <td>Marcio Silva</td>
