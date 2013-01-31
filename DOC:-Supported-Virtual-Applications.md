@@ -116,7 +116,8 @@ Comments:
   </tr>
 </table>
 
-Comments: 
+Comments:
+
 6 (Hadoop)
 * TBA
 
@@ -145,7 +146,8 @@ Comments:
   </tr>
 </table>
 
-Comments: 
+Comments:
+ 
 7 (HPCC)
 * TBA
 
@@ -214,7 +216,8 @@ Comments:
   </tr>
 </table>
 
-Comments: 
+Comments:
+
 8 (netperf)
 * TBA
 
@@ -228,3 +231,4 @@ Comments:
 * TBA
 
 12 (nullworkload)
+* TBA
