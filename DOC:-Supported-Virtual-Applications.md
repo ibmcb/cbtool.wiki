@@ -40,6 +40,10 @@
     <td>Latency and Throughput</td>
     <td>Michael Hines</td>
   </tr>
+  </tr>
+</table>
+<table align="center">
+<caption><font size="6">Big Data Virtual Applications</font></caption>
   <tr>
     <td>Hadoop<sup>4</sup></td>
     <td align="center"><p>1Xhadoopmaster</p> <p>V</p> <p>3xhadoopslave</p></td>
