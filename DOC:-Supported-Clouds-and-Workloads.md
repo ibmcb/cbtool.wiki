@@ -141,5 +141,27 @@ This "layered" architecture is shown here:
     <td>Marcio Silva</td>
     <td>Completed</td>
   </tr>
+  <tr>
+    <td>filebench<sup>8</sup></th>
+    <td align="center"><p>1Xfilebench</p></td>
+    <td><p>fileserver</p><p>oltp_noism</p><p>varmail</p><p>videoserver</p><p>webproxy</p></td>
+    <td>Generated for each new load level</td>
+    <td>filebench</td>
+    <td>N/A</td>
+    <td>Latency, Throughput</td>
+    <td>Marcio Silva</td>
+    <td>Completed</td>
+  </tr>
+  <tr>
+    <td>ddgen<sup>8</sup></th>
+    <td align="center"><p>1Xddgen</p></td>
+    <td>single ("default")</td>
+    <td>Generated for each new load level</td>
+    <td>dd</td>
+    <td>Number of blocks written</td>
+    <td>Bandwidth</td>
+    <td>Marcio Silva</td>
+    <td>Completed</td>
+  </tr>
   </tr>
 </table>
