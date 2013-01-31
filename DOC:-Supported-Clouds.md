@@ -1,5 +1,3 @@
-### Supported Clouds
-
 <table>
   <tr>
     <th>Cloud</th>
@@ -7,23 +5,20 @@
     <th>Access Method</th>
     <th>Authors</th>
     <th>Status</th>
-    <th>Comments</th>
   </tr>
   <tr>
-    <td>Parallel Libvirt Manager</td>
+    <td>Parallel Libvirt Manager<sup>1</sup></td>
     <td>plm</td>
     <td>Native python client (libvirt)</td>
     <td>Marcio Silva, Michael Hines</td>
     <td>Testing</td>
-    <td>None</td>
   </tr>
   <tr>
-    <th>Amazon Elastic Compute Cloud</th>
+    <td>Amazon Elastic Compute Cloud</td>
     <td>ec2</td>
     <td>Native python client (boto)</td>
     <td>Marcio Silva, Michael Hines</td>
     <td>Completed</td>
-    <td>None</td>
   </tr>
   <tr>
     <td>OpenStack</td>
@@ -31,7 +26,6 @@
     <td>Native python client (python nova)</td>
     <td>Marcio Silva</td>
     <td>Completed</td>
-    <td>None</td>
   </tr>
   <tr>
     <td>IBM Smart Cloud Provisioning</td>
@@ -39,7 +33,6 @@
     <td>XML-RPC with a deployed daemon</td>
     <td>Michael Hines</td>
     <td>Completed</td>
-    <td>None</td>
   </tr>
   <tr>
     <td>Simulated Cloud</td>
@@ -47,6 +40,5 @@
     <td>None</td>
     <td>Marcio Silva</td>
     <td>Completed</td>
-    <td>Simulated cloud just creates objects on the Object Store. It is used for debugging/development.</td>
   </tr>
 </table>
