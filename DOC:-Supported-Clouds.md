@@ -11,14 +11,14 @@
     <td>plm</td>
     <td>Native python client (libvirt)</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p></td>
-    <td>Marcio Silva, Michael Hines</td>
+    <td><p>Marcio Silva</p><p>Michael Hines</p></td>
   </tr>
   <tr>
     <td>Amazon Elastic Compute Cloud<sup>2</sup></td>
     <td>ec2</td>
     <td>Native python client (boto)</td>
     <td><p>VM suspend/resume</p><p>VM capture</p></td>
-    <td>Marcio Silva, Michael Hines</td>
+    <td><p>Marcio Silva</p><p>Michael Hines</p></td>
   </tr>
   <tr>
     <td>OpenStack<sup>3</sup></td>
@@ -38,6 +38,7 @@
     <td>Simulated Cloud<sup>5</sup></td>
     <td>sim</td>
     <td>None</td>
+    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p></td>
     <td>Marcio Silva</td>
   </tr>
 </table>
