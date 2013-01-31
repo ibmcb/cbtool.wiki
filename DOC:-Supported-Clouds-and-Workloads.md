@@ -20,11 +20,11 @@ This "layered" architecture is shown here:
     <th>Comments</th>
   </tr>
   <tr>
-    <th>Parallel Libvirt Manager</th>
+    <td>Parallel Libvirt Manager</td>
     <td>plm</td>
     <td>Native python client (libvirt)</td>
     <td>Marcio Silva, Michael Hines</td>
-    <td>Completed</td>
+    <td>Testing</td>
     <td>None</td>
   </tr>
   <tr>
@@ -36,7 +36,7 @@ This "layered" architecture is shown here:
     <td>None</td>
   </tr>
   <tr>
-    <th>OpenStack</th>
+    <td>OpenStack</td>
     <td>osk</td>
     <td>Native python client (python nova)</td>
     <td>Marcio Silva</td>
@@ -44,7 +44,7 @@ This "layered" architecture is shown here:
     <td>None</td>
   </tr>
   <tr>
-    <th>IBM Smart Cloud Provisioning</th>
+    <td>IBM Smart Cloud Provisioning</td>
     <td>scp</td>
     <td>XML-RPC with a deployed daemon</td>
     <td>Michael Hines</td>
@@ -52,7 +52,7 @@ This "layered" architecture is shown here:
     <td>None</td>
   </tr>
   <tr>
-    <th>Simulated Cloud</th>
+    <td>Simulated Cloud</td>
     <td>sim</td>
     <td>None</td>
     <td>Marcio Silva</td>
@@ -61,4 +61,28 @@ This "layered" architecture is shown here:
   </tr>
 </table>
 
-TBA
+### Supported Virtual Applications
+
+<table>
+  <tr>
+    <th>Type</th>
+    <th>Topology</th>
+    <th>Profiles</th>
+    <th>Load Generator</th>
+    <th>Reported Metrics</th>
+    <th>Authors</th>
+    <th>Status</th>
+    <th>Comments</th>
+  </tr>
+  <tr>
+    <td>DayTrader</th>
+    <td>1 x client_daytrader -> 1 x WAS -> 1 X DB2</td>
+    <td>only one ("default")</td>
+    <td>iwlengine</td>
+    <td>Latency and Throughput</td>
+    <td>Marcio Silva, Michael Hines</td>
+    <td>Completed</td>
+    <td>None</td>
+  </tr>
+  </tr>
+</table>
