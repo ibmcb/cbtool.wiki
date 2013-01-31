@@ -4,7 +4,7 @@ Boot your VM image and make sure that you have a user created there other than r
 
 **Important: You don't need to run ```~/cbtool/cb``` on the VM!!! Just run ```~/cbtool/configure```, and make sure that it was executed without any errors.**
 
-### STEP 1 (Back to the tool's Orchestrator Node) - Edit your private configuration and execute some changes. 
+### STEP 1 (Back to the CBTOOL's Orchestrator Node) - Edit your private configuration and execute some changes. 
 1. Comment out the line ```STARTUP_CLOUD = TESTCLOUD``` (we don't want the simulated cloud "TESTCLOUD" to be automatically attached to the experiment whenever we run the CLI)
 
 2. Alter the appropriate section corresponding to the cloud model that intend to use. For instance, to use CBTOOL with an OpenStack cloud, alter these configuration parameters:
