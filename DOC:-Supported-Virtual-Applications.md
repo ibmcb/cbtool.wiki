@@ -42,6 +42,7 @@
   </tr>
   </tr>
 </table>
+
 <table align="center">
 <caption><font size="6">Big Data Virtual Applications</font></caption>
   <tr>
@@ -63,6 +64,21 @@
     <td>Size of the dataset to be sorted</td>
     <td>Latency</td>
     <td>Marcio Silva, Yoonseo Choi</td>
+  </tr>
+  </tr>
+</table>
+
+<table align="center">
+<caption><font size="6">Synthetic Virtual Applications</font></caption>
+  <tr>
+    <th>Type</th>
+    <th>Topology</th>
+    <th>Profiles</th>
+    <th>Data Generation</th>
+    <th>Load Generator</th>
+    <th>Load Level</th>
+    <th>Reported Metrics</th>
+    <th>Authors</th>
   </tr>
   <tr>
     <td>netperf<sup>5</sup></td>
