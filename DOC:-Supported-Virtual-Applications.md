@@ -40,6 +40,26 @@
     <td>Latency and Throughput</td>
     <td>Michael Hines</td>
   </tr>
+  <tr>
+    <td>SPECWeb<sup>9</sup></td>
+    <td align="center"><p>1Xclient_specweb</p> <p>V</p> <p>1xspecwebfront</p> <p>V</p> <p>1Xspecwebback</p></td>
+    <td>single ("default")</td>
+    <td>Pre-generated</td>
+    <td>specweb</td>
+    <td>TBD</td>
+    <td>Latency and Throughput</td>
+    <td>Michael Hines</td>
+  </tr>
+  <tr>
+    <td>SPECJbb<sup>10</sup></td>
+    <td align="center"><p>1Xspecjbb</p></p></td>
+    <td>single ("default")</td>
+    <td>Generated for each new load level</td>
+    <td>specjbb</td>
+    <td>TBD</td>
+    <td>Latency and Throughput</td>
+    <td>Marcio Silva, Michael Dawson</td>
+  </tr>
   </tr>
 </table>
 
@@ -121,27 +141,7 @@
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>SPECWeb<sup>9</sup></td>
-    <td align="center"><p>1Xclient_specweb</p> <p>V</p> <p>1xspecwebfront</p> <p>V</p> <p>1Xspecwebback</p></td>
-    <td>single ("default")</td>
-    <td>Pre-generated</td>
-    <td>specweb</td>
-    <td>TBD</td>
-    <td>Latency and Throughput</td>
-    <td>Michael Hines</td>
-  </tr>
-  <tr>
-    <td>SPECJbb<sup>10</sup></td>
-    <td align="center"><p>1Xspecjbb</p></p></td>
-    <td>single ("default")</td>
-    <td>Generated for each new load level</td>
-    <td>specjbb</td>
-    <td>TBD</td>
-    <td>Latency and Throughput</td>
-    <td>Marcio Silva, Michael Dawson</td>
-  </tr>
-  <tr>
-    <td>nullworkload<sup>10</sup></td>
+    <td>nullworkload<sup>11</sup></td>
     <td align="center"><p>1Xtinyvm</p></p></td>
     <td>single ("default")</td>
     <td>N/A</td>
