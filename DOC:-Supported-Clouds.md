@@ -9,7 +9,7 @@
   <tr>
     <td>Parallel Libvirt Manager<sup>1</sup></td>
     <td>plm</td>
-    <td>Native python client (libvirt)</td>
+    <td>Native python client (<a href="libvirt">http://libvirt.org/</a>)</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p></td>
     <td><p>Marcio Silva</p><p>Michael Hines</p></td>
   </tr>
