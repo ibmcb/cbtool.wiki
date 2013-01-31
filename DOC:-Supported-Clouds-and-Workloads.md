@@ -63,7 +63,7 @@ This "layered" architecture is shown here:
 
 ### Supported Virtual Applications
 
-<table>
+<table align="center">
   <tr>
     <th>Type</th>
     <th>Topology</th>
