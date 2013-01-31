@@ -17,7 +17,7 @@
     <td>Pre-generated</td>
     <td>iwlengine</td>
     <td>Number of simultaneous clients</td>
-    <td>Latency and Throughput</td>
+    <td><p>Latency</p><p>Throughput</p></td>
     <td>Marcio Silva, Michael Hines</td>
   </tr>
   <tr>
@@ -27,7 +27,7 @@
     <td>Generated for each new load level</td>
     <td>iwlengine</td>
     <td>Number of simultaneous clients</td>
-    <td>Latency and Throughput</td>
+    <td><p>Latency</p><p>Throughput</p></td>
     <td>Marcio Silva, Scott Trent</td>
   </tr>
   <tr>
