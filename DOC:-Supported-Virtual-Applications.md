@@ -99,6 +99,7 @@
     <td>Latency and Throughput</td>
     <td>Michael Hines</td>
   </tr>
+  <tr>
     <td>SPECJbb<sup>10</sup></td>
     <td align="center"><p>1Xspecjbb</p></p></td>
     <td>single ("default")</td>
@@ -108,6 +109,7 @@
     <td>Latency and Throughput</td>
     <td>Marcio Silva, Michael Dawson</td>
   </tr>
+  <tr>
     <td>nullworkload<sup>10</sup></td>
     <td align="center"><p>1Xtinyvm</p></p></td>
     <td>single ("default")</td>
