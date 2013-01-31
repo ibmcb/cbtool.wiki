@@ -82,8 +82,7 @@ This "layered" architecture is shown here:
     <td>Latency and Throughput</td>
     <td>Marcio Silva, Michael Hines</td>
     <td>Completed</td>
-    <td><pre>Requires proprietary IBM software (WAS, DB2 and iwlengine). 
-Datafiles can be placed on ramdisk by setting the parameter "DB2_ON_RAMDISK = $True". </pre> </td>
+    <td><p>Requires proprietary IBM software (WAS, DB2 and iwlengine). </p> Datafiles can be placed on ramdisk by setting the parameter "DB2_ON_RAMDISK = $True". </pre> </td>
   </tr>
   </tr>
 </table>
