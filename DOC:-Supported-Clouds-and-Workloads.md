@@ -77,7 +77,7 @@ This "layered" architecture is shown here:
   </tr>
   <tr>
     <td>DayTrader</th>
-    <td>1 X client_daytrader -> 1 x WAS -> 1 X DB2</td>
+    <td><p> 1 X client_daytrader </p> <p>V</p> 1 x WAS <p>V</p> 1 X DB2</td>
     <td>only one ("default")</td>
     <td>iwlengine</td>
     <td>number of simultaneous clients</td>
