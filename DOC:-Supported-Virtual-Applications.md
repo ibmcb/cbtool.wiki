@@ -41,7 +41,7 @@
     <td>Michael Hines</td>
   </tr>
   <tr>
-    <td>SPECWeb<sup>9</sup></td>
+    <td>SPECWeb<sup>4</sup></td>
     <td align="center"><p>1Xclient_specweb</p> <p>V</p> <p>1xspecwebfront</p> <p>V</p> <p>1Xspecwebback</p></td>
     <td>single ("default")</td>
     <td>Pre-generated</td>
@@ -51,7 +51,7 @@
     <td>Michael Hines</td>
   </tr>
   <tr>
-    <td>SPECJbb<sup>10</sup></td>
+    <td>SPECJbb<sup>5</sup></td>
     <td align="center"><p>1Xspecjbb</p></p></td>
     <td>single ("default")</td>
     <td>Generated for each new load level</td>
@@ -62,7 +62,7 @@
   </tr>
   </tr>
 </table>
-<p></p>
+<p>     </p>
 <table align="center">
 <caption><font size="6">Big Data Virtual Applications</font></caption>
   <tr>
