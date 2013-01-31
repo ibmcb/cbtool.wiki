@@ -10,12 +10,16 @@
 
 6. [Experimental Capabilities](https://github.com/ibmcb/cbtool/wiki/DOC:-Experimental-Capabilities)
 
-7. [Supported Clouds and Workloads](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds-and-Workloads)
+7. [Architecture Layers](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds-and-Workloads)
 
-8. [Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)
+8. [Supported Clouds](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds)
 
-9. [VApp Deployment Detailed Timeline](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps)
+9. [Supported Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications)
 
-10. [Performance Metrics Collection](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection)
+10. [Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)
 
-11. [Logging](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging)
+11. [VApp Deployment Detailed Timeline](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps)
+
+12. [Performance Metrics Collection](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection)
+
+13. [Logging](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging)
