@@ -66,8 +66,9 @@ This "layered" architecture is shown here:
 <table>
   <tr>
     <th>Type</th>
-    <th>Topology      </th>
+    <th>Topology          </th>
     <th>Profiles</th>
+    <th>Data Generation</th>
     <th>Load Generator</th>
     <th>Load Level</th>
     <th>Reported Metrics</th>
@@ -79,6 +80,7 @@ This "layered" architecture is shown here:
     <td>DayTrader</th>
     <td><p> 1 X client_daytrader </p> <p>V</p> 1 x WAS <p>V</p> 1 X DB2</td>
     <td>only one ("default")</td>
+    <td>Pre-generated</td>
     <td>iwlengine</td>
     <td>number of simultaneous clients</td>
     <td>Latency and Throughput</td>
