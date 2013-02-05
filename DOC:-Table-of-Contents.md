@@ -10,7 +10,7 @@
 
 6. [Experimental Capabilities](https://github.com/ibmcb/cbtool/wiki/DOC:-Experimental-Capabilities)
 
-7. [Architecture Layers](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds-and-Workloads)
+7. [Architecture Layers](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-Layers)
 
 8. [Supported Clouds](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds)
 
