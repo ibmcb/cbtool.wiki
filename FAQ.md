@@ -49,7 +49,7 @@ A4: While **any** _Object_ could be changed by adding overriding attributes on y
     <td><p>[SPACE]</p><p>...</p><p>STORES_WORKING_DIR = /home/$MAIN_USERNAME/stores</p><p>...</p></td>
     <td>Refers only to *your* specific environment</td>
   </tr>
-  </tr>
+  <tr>
     <td>[TIME]</td>
     <td>private configuration file</td>
     <td><p>[TIME]</p><p>...</p><p>STORES_WORKING_DIR = /home/$MAIN_USERNAME/stores</p><p>...</p></td>
