@@ -20,7 +20,6 @@ A3: You can deploy multiple instances of _Virtual Application_ (VApps) in "immed
 A4: While **any** _Object_ could be changed by adding overriding attributes on your private cloud configuration file, we believe that it is a "best practice" to alter any parameters on the _Configuration (Global) Objects_ that refer to your particular environment in your private configuration file, but alter any parameter on objects that refer to any VM, VApp or VAppS directly on the CLI (i.e., directly on the _Object Store_). It means that any experiment trace file submitted to CBTOOL should explicitly include the command to alter these _Configuration Objects_, increasing the reproducibility of your experiment, should you send it to another person to be re-run. The following table summarizes it, with some examples:
 
 <table align="center">
-<caption><font size="6">Big Data Virtual Applications</font></caption>
   <tr>
     <th>Configuration Object</th>
     <th>Altering method</th>
@@ -30,7 +29,19 @@ A4: While **any** _Object_ could be changed by adding overriding attributes on y
   <tr>
     <td>[OBJECTSTORE]</td>
     <td>private configuration file</td>
-    <td><p>[OBJECTSTORE]</p> <p>PORT = 10000</p></td>
+    <td><p>[OBJECTSTORE]</p><p>...</p><p>PORT = 10000</p><p>...</p></td>
+    <td>Refers only to *your* specific environment</td>
+  </tr>
+  <tr>
+    <td>[LOGSTORE]</td>
+    <td>private configuration file</td>
+    <td><p>[LOGSTORE]</p><p>...</p><p>VERBOSITY = 5</p><p>...</p></td>
+    <td>Refers only to *your* specific environment</td>
+  </tr>
+  <tr>
+    <td>[METRICSTORE]</td>
+    <td>private configuration file</td>
+    <td><p>[METRICSTORE]</p><p>...</p><p>DATABASE = mymetrics</p><p>...</p></td>
     <td>Refers only to *your* specific environment</td>
   </tr>
   </tr>
