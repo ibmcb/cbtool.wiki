@@ -8,6 +8,8 @@ Objects are of three classes.
 * The _concrete objects_ are managed and tracked by both CBTOOL and the cloud manager.
 * The _abstract objects_ are the ones whose meaning and state are tracked only by CBTOOL, representing a logical aggregation of the multiple instances of _concrete objects_. _Abstract objects_ can represent either a single _Virtual Application_ deployed on a cloud, or a group of inter-related VApps. It is through the specification of abstract objects that an experiment assumes a truly dynamic behavior.
 
+***
+
 _**Concrete Objects**_ are of four flavors: _Clouds_, _Virtual Machine Containers_ (VMCs), _Hosts_ (exposed by some Clouds) and Virtual Machines (VMs). 
 
 _**Cloud**_: The Cloud object represents the cloud manager, and includes in its description all information required to establish a connection to it, including access and authentication credentials. 
@@ -24,6 +26,8 @@ _**Host**_: Individual _Hypervisors_ where VMs are effectively deployed.
 _**Virtual Machine**_ (VM): Individual _Virtual Machine_ instances are the only element whose state (i.e., created, running, destroyed) are effectively know by a given cloud.
 * VMs are instantiated and terminated (the latter only in case of an AS with a variable number of instances) by the submission of the appropriate commands/operations/requests to the cloud by CBTOOL.
 * In order to be properly created, a VM with a given ```role``` needs to be fully identified within the cloud, with some cloud-specific information, like _image id_, _instance size_ and/or _class_. This is designated a ```VM template```.
+
+***
 
 _**Abstract Objects**_ are of two flavors: _Virtual Applications_ and _Virtual Application Submitters_
 
