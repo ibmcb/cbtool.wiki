@@ -55,13 +55,13 @@ A4: While **any** _Object_ could be changed by adding overriding attributes on y
     <td><p>[TIME]</p><p>...</p><p>STORES_WORKING_DIR = /home/$MAIN_USERNAME/stores</p><p>...</p></td>
     <td>Refers only to *your* specific environment</td>
   </tr>
-  </tr>
+  <tr>
     <td>[VM_DEFAULTS]</td>
     <td>CLI or experiment trace file</td>
     <td>```cldalter vm_defaults run_generic_scripts=false```</td>
     <td>Refers only to an specific experiment</td>
   </tr>
-  </tr>
+  <tr>
     <td>[VM_TEMPLATES]</td>
     <td>private configuration file (cloud-specific)</td>
     <td><p>[VM_TEMPLATES : OSK_CLOUDCONFIG]</p><p>...</p><p>DB2 = size:m1.medium, lb_size:m1.large, imageid1:cloudbench_root</p><p>...</p><p>[VM_TEMPLATES : EC2_CLOUDCONFIG]</p><p>...</p><p>DB2 = size:m1.large, imageid1:ami-b3e44dda</p><p>...</p></td></td>
