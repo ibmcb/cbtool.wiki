@@ -56,6 +56,12 @@ A4: While **any** _Object_ could be changed by adding overriding attributes on y
     <td>Refers only to *your* specific environment</td>
   </tr>
   <tr>
+    <td>[VMC_DEFAULTS]</td>
+    <td>private configuration file</td>
+    <td><p>[VMC_DEFAULTS]</p><p>...</p><p>DISCOVER_HOSTS = $True</p><p>...</p></td>
+    <td>Refers only to *your* specific environment</td>
+  </tr>
+  <tr>
     <td>[VM_DEFAULTS]</td>
     <td>CLI or experiment trace file</td>
     <td>cldalter vm_defaults run_generic_scripts=false</td>
@@ -64,8 +70,32 @@ A4: While **any** _Object_ could be changed by adding overriding attributes on y
   <tr>
     <td>[VM_TEMPLATES]</td>
     <td>private configuration file (cloud-specific)</td>
-    <td><p>[VM_TEMPLATES : OSK_CLOUDCONFIG]</p><p>...</p><p>HADOOPMASTER = size:m1.large, imageid1:ami-b3e44dda</p><p>...</p><p>[VM_TEMPLATES : EC2_CLOUDCONFIG]</p><p>...</p><p>HADOOPMASTER = size:m1.large, imageid1:ami-b3e44dda</p><p>...</p></td></td>
+    <td><p>[VM_TEMPLATES : OSK_CLOUDCONFIG]</p><p>...</p><p>HADOOPMASTER = size:m1.small, imageid1:cloudbench_root</p><p>...</p><p>[VM_TEMPLATES : EC2_CLOUDCONFIG]</p><p>...</p><p>HADOOPMASTER = size:m1.large, imageid1:ami-b3e44dda</p><p>...</p></td></td>
     <td>Refers only to *your* specific environment</td>
+  </tr>
+  <tr>
+    <td>[AI_DEFAULTS]</td>
+    <td>CLI or experiment trace file</td>
+    <td>cldalter ai_defaults attach_parallelism=5</td>
+    <td>Refers only to an specific experiment</td>
+  </tr>
+  <tr>
+    <td>[AI_TEMPLATES]</td>
+    <td>CLI or experiment trace file</td>
+    <td>typealter daytrader db2_on_ramdisk=true</td>
+    <td>Refers only to an specific experiment</td>
+  </tr>
+  <tr>
+    <td>[AIDRS_DEFAULTS]</td>
+    <td>CLI or experiment trace file</td>
+    <td>cldalter aidrs_defaults daemon_parallelism=100</td>
+    <td>Refers only to an specific experiment</td>
+  </tr>
+  <tr>
+    <td>[AIDRS_TEMPLATES]</td>
+    <td>CLI or experiment trace file</td>
+    <td>patternalter simplenw iait=10\</td>
+    <td>Refers only to an specific experiment</td>
   </tr>
   </tr>
 </table>
