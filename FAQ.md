@@ -15,6 +15,16 @@ A2: No. CBTOOL assumes that the application binaries are already installed on th
 A3: You can deploy multiple instances of _Virtual Application_ (VApps) in "immediate" mode by typing the command ```aiattach (vapp type)``` on CBTOOL's CLI. It is useful if you want to deploy a fixed number _Virtual Applications_ and then collect data on the VApp's application performance. A VApp deployed explicitly will run until you remove it. _Virtual Application Submmiters_ (VAppS), on other side, keep deploying _Virtual Applications_, running it for a specified time, and then removing it. Please take a look at the [CBTOOL Key Concepts] (https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts)
 
 ***
+
+**Q4**: The documentation refers to _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS), but on CBTOOL messages keep referring to _Application Instance_ (AI) and _Application Instance Deployment Request Submitter_ (AIDRS). That is confusing.
+
+A4: For historical reason, the code still uses the "old" nomenclature (it will be changed someday). For now, just keep in mind:
+_Virtual Application_ (VApp) = _Application Instance_ (AI)
+
+_Virtual Application Submmiter_ (VAppS) = _Application Instance Deployment Request Submitter_ (AIDRS)
+
+***
+
 **Q4**: What is my "private" cloud configuration file? Where is it located?
 
 A4: Your "private" configuration file contains configuration changes made on CBTOOL when running on your environment, as explained [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects). By the default, CBTOOL looks for a file called ```(your username)_cloud_definitions.txt``` in ```~/cbtool/configs```, but you can indicate any other file by just running the tool's CLI with the ```--config``` option (e.g. ```~/cbtool/cb --config <another cloud configuration file>.txt```).
@@ -123,6 +133,12 @@ A7: Yes. Just deploy one or more instances of the _Virtual Application_ (VApp) c
 **Q8**: I know that the _Virtual Application Submitters_ can continuously deploy _Virtual Applications_ with a certain arrival rate. What I want is to deploy a bunch of _Virtual Applications_ **at once** (i.e., "bulk arrival"). Can I do that with CBTOOL?
 
 A8: Yes. On the CLI, just type ```aiattach (vapp type) async=N``` (where N is the number of Virtual Applications)
+
+***
+
+**Q9**: Can I use CBTOOL to just deploy a _Virtual Application_, without starting to generate load?
+
+A9: Yes. On the CLI, just type ```cldalter ai_defaults dont_start_load_manager=true```. After this, any VApp deployed with ```aiattach (vapp type)``` will just be deployed, without generating any application load.
 
 ***
 
