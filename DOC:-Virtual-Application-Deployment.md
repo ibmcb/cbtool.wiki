@@ -1,10 +1,10 @@
 * Virtual Application (VApp) deployments are carried out by "Virtual Application Daemons", spawned by the CBTOOL API server. More details can be found [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps).
 
-* CBTOOL decides which VMs to create (based on a **_Virtual Application template_**), and instructs the cloud to carry out the creation. The list of template attributes can be inspected with the command ```typeshow (vapp type)```.
+* CBTOOL decides which VMs to create (based on a **_Virtual Application template_** [AI_TEMPLATE]), and instructs the cloud to carry out the creation. The list of template attributes can be inspected with the command ```typeshow (vapp type)```.
 
 * ![example typeshow](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/typeshow.png)
 
-* **_Virtual Application template_** are defined by supplying at least nine key attributes on a “template” file (more optional attributes can be added).
+* **_Virtual Application templates_** are defined by supplying at least nine key attributes on a “template” file (more optional attributes can be added).
 
 1. A list of VM ```roles``` within the VApp, including the number of VMs per ```role```. The list of role attributes can be inspected with the command ```roleshow (vm role)```.
 ![example roleshow](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/roleshow.png).
