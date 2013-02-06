@@ -19,15 +19,9 @@ A3: You can deploy multiple instances of _Virtual Application_ (VApps) in "immed
 
 A4: While **any** _Object_ could be changed by adding overriding attributes on your private cloud configuration file, we believe that it is a "best practice" to alter any parameters on the _Configuration (Global) Objects_ that refer to your particular environment in your private configuration file, but alter any parameter on objects that refer to any VM, VApp or VAppS directly on the CLI (i.e., directly on the _Object Store_). It means that any experiment trace file submitted to CBTOOL should explicitly include the command to alter these _Configuration Objects_, increasing the reproducibility of your experiment, should you send it to another person to be re-run. The following table summarizes it, with some examples:
 
-<STYLE TYPE="text/css">
-<!--
-TD{font-family: Arial; font-size: 10pt;}
---->
-</STYLE>
-
 <table align="center" font size="2">
   <tr>
-    <th>Configuration Object</th>
+    <th><font face="Arial">Configuration Object</font></th>
     <th>Altering method</th>
     <th>Example</th>
     <th>Comment</th>
