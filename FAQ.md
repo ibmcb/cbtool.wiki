@@ -18,7 +18,7 @@ A3: You can deploy multiple instances of _Virtual Application_ (VApps) in "immed
 
 **Q4**: The documentation refers to _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS), but on CBTOOL's CLI, messages and commands keep referring to _Application Instance_ (AI) and _Application Instance Deployment Request Submitter_ (AIDRS).
 
-A4: For historical reason, the code still uses the "old" nomenclature (it will be changed someday). For now, just keep in mind:
+A4: For "historical" reasons, the code still uses the "old" nomenclature (it will be changed someday). For now, just keep in mind:
 
 _Virtual Application_ (VApp) = _Application Instance_ (AI)
 
