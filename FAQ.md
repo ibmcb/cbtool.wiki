@@ -19,27 +19,28 @@ A3: You can deploy multiple instances of _Virtual Application_ (VApps) in "immed
 **Q4**: The documentation refers to _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS), but on CBTOOL messages keep referring to _Application Instance_ (AI) and _Application Instance Deployment Request Submitter_ (AIDRS). That is confusing.
 
 A4: For historical reason, the code still uses the "old" nomenclature (it will be changed someday). For now, just keep in mind:
+
 _Virtual Application_ (VApp) = _Application Instance_ (AI)
 
 _Virtual Application Submmiter_ (VAppS) = _Application Instance Deployment Request Submitter_ (AIDRS)
 
 ***
 
-**Q4**: What is my "private" cloud configuration file? Where is it located?
+**Q5**: What is my "private" cloud configuration file? Where is it located?
 
-A4: Your "private" configuration file contains configuration changes made on CBTOOL when running on your environment, as explained [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects). By the default, CBTOOL looks for a file called ```(your username)_cloud_definitions.txt``` in ```~/cbtool/configs```, but you can indicate any other file by just running the tool's CLI with the ```--config``` option (e.g. ```~/cbtool/cb --config <another cloud configuration file>.txt```).
-
-***
-
-**Q5**: What is the difference between ```--soft_reset``` and ```--hard_reset``` ?
-
-A5: "Soft Reset" kill all running CBTOOL daemons (list of daemons [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)) and cleans up the _Object Store_. "Hard Reset" goes beyond that by also removing any old log files from the _Log Store_, and removes all the collected performance data from the _Metric Store_. The cleanup of the _Metric Store_ is kind of a big deal. *If you didn't extract all values from the _Metric Store_ to comma-separated value files using the command ```monextract```, you will lose experiment data permanently.
+A5: Your "private" configuration file contains configuration changes made on CBTOOL when running on your environment, as explained [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects). By the default, CBTOOL looks for a file called ```(your username)_cloud_definitions.txt``` in ```~/cbtool/configs```, but you can indicate any other file by just running the tool's CLI with the ```--config``` option (e.g. ```~/cbtool/cb --config <another cloud configuration file>.txt```).
 
 ***
 
-**Q6** Reading [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects) and [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects), I understand that there are in fact **two** ways to alter an attribute on an _Object_: (a) by changing my private cloud configuration file or (b) by issuing ```cldalter```, ```rolealter```, ```typealter``` and ```patternalter``` commands on the CLI. That is a tiny bit confusing. Are there any guidelines on when to use (a) or (b).
+**Q6**: What is the difference between ```--soft_reset``` and ```--hard_reset``` ?
 
-A6: While **any** _Object_ could be changed by adding overriding attributes on your private cloud configuration file, we believe that it is a "best practice" to alter any parameters on the _Configuration (Global) Objects_ that refer to your particular environment in your private configuration file, but alter any parameter on objects that refer to any VM, VApp or VAppS directly on the CLI (i.e., directly on the _Object Store_). It means that any experiment trace file submitted to CBTOOL should explicitly include the command to alter these _Configuration Objects_, increasing the reproducibility of your experiment, should you send it to another person to be re-run. The following table summarizes it, with some examples:
+A6: "Soft Reset" kill all running CBTOOL daemons (list of daemons [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)) and cleans up the _Object Store_. "Hard Reset" goes beyond that by also removing any old log files from the _Log Store_, and removes all the collected performance data from the _Metric Store_. The cleanup of the _Metric Store_ is kind of a big deal. *If you didn't extract all values from the _Metric Store_ to comma-separated value files using the command ```monextract```, you will lose experiment data permanently.
+
+***
+
+**Q7** Reading [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects) and [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects), I understand that there are in fact **two** ways to alter an attribute on an _Object_: (a) by changing my private cloud configuration file or (b) by issuing ```cldalter```, ```rolealter```, ```typealter``` and ```patternalter``` commands on the CLI. That is a tiny bit confusing. Are there any guidelines on when to use (a) or (b).
+
+A7: While **any** _Object_ could be changed by adding overriding attributes on your private cloud configuration file, we believe that it is a "best practice" to alter any parameters on the _Configuration (Global) Objects_ that refer to your particular environment in your private configuration file, but alter any parameter on objects that refer to any VM, VApp or VAppS directly on the CLI (i.e., directly on the _Object Store_). It means that any experiment trace file submitted to CBTOOL should explicitly include the command to alter these _Configuration Objects_, increasing the reproducibility of your experiment, should you send it to another person to be re-run. The following table summarizes it, with some examples:
 
 <table align="center" font size="2">
   <tr>
@@ -124,27 +125,27 @@ A6: While **any** _Object_ could be changed by adding overriding attributes on y
 
 ***
 
-**Q7**: I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?
+**Q8**: I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?
 
-A7: Yes. Just deploy one or more instances of the _Virtual Application_ (VApp) called _NullWorkload_. On the CLI, type ```aiattach nullworkload````
-
-***
-
-**Q8**: I know that the _Virtual Application Submitters_ can continuously deploy _Virtual Applications_ with a certain arrival rate. What I want is to deploy a bunch of _Virtual Applications_ **at once** (i.e., "bulk arrival"). Can I do that with CBTOOL?
-
-A8: Yes. On the CLI, just type ```aiattach (vapp type) async=N``` (where N is the number of Virtual Applications)
+A8: Yes. Just deploy one or more instances of the _Virtual Application_ (VApp) called _NullWorkload_. On the CLI, type ```aiattach nullworkload````
 
 ***
 
-**Q9**: Can I use CBTOOL to just deploy a _Virtual Application_, without starting to generate load?
+**Q9**: I know that the _Virtual Application Submitters_ can continuously deploy _Virtual Applications_ with a certain arrival rate. What I want is to deploy a bunch of _Virtual Applications_ **at once** (i.e., "bulk arrival"). Can I do that with CBTOOL?
 
-A9: Yes. On the CLI, just type ```cldalter ai_defaults dont_start_load_manager=true```. After this, any VApp deployed with ```aiattach (vapp type)``` will just be deployed, without generating any application load.
+A9: Yes. On the CLI, just type ```aiattach (vapp type) async=N``` (where N is the number of Virtual Applications)
 
 ***
 
-**Q9**: I have an external Redis/MongoDB node (or set of nodes) that I would like to use as _Object Store_/_Metric Store_ for CBTOOL. Which configurations do I need to change to "point" CBTOOL to these?
+**Q10**: Can I use CBTOOL to just deploy a _Virtual Application_, without starting to generate load?
 
-A9: Assuming that the _Object and Metric Stores_ are reachable through IP address "ABC", add the following line to your "private" configuration file (more information on private configuration files can be found here): 
+A10: Yes. On the CLI, just type ```cldalter ai_defaults dont_start_load_manager=true```. After this, any VApp deployed with ```aiattach (vapp type)``` will just be deployed, without generating any application load.
+
+***
+
+**Q11**: I have an external Redis/MongoDB node (or set of nodes) that I would like to use as _Object Store_/_Metric Store_ for CBTOOL. Which configurations do I need to change to "point" CBTOOL to these?
+
+A11: Assuming that the _Object and Metric Stores_ are reachable through IP address "ABC", add the following line to your "private" configuration file (more information on private configuration files can be found here): 
 
 ...
 
