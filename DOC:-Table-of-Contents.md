@@ -23,3 +23,5 @@
 12. [Performance Metrics Collection](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection)
 
 13. [Logging](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging)
+
+14. [API Description]
