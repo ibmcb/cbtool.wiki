@@ -137,7 +137,7 @@ A9: Yes. On the CLI, just type ```aiattach (vapp type) async=N``` (where N is th
 
 ***
 
-**Q10**: Can I use CBTOOL to just deploy a _Virtual Application_, without starting to generate load?
+**Q10**: Can I use CBTOOL to just deploy a _Virtual Application_, without generating load after it is started?
 
 A10: Yes. On the CLI, just type ```cldalter ai_defaults dont_start_load_manager=true```. After this, any VApp deployed with ```aiattach (vapp type)``` will just be deployed, without generating any application load.
 
