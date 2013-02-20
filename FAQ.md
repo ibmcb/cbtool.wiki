@@ -1,4 +1,8 @@
-**Q1**: What do I need to start using CBTOOL?
+I figured out that you can do something like:
+
+[Q1 question 1](https://github.com/ibmcb/cbtool/wiki/FAQ#q1)
+
+**Q1**: <a name="q1"/>What do I need to start using CBTOOL?
 
 A1: Three things. a) Access to an IaaS (public or private) cloud (see the list of clouds supported [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds). b) One or more images that are prepared to be used with CBTOOL (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud). c) A VM or HOST (with network access to the cloud), were CBTOOL can be installed (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation).
 
