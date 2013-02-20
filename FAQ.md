@@ -178,7 +178,7 @@ On other hand, OSK_SSH_KEY_NAME is the name of the key used to login on a VM as 
 
 **Q13**: Can CBTOOL's OpenStack cloud adapter be used to instantiate VMs on RackSpace?
 
-A12: Yes. While installing the dependencies on the CBTOOL orchestrator node (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation), install the python novaclient with the Rackspace authentication with ```sudo pip install rackspace-novaclient``` (if you already installed the "regular" python-novaclient, just use ```sudo pip install --upgrade rackspace-novaclient```).
+A12: Yes. While installing the dependencies on the CBTOOL orchestrator node (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation), install the python novaclient with the Rackspace authentication extensions with ```sudo pip install rackspace-novaclient``` (if you already installed the "regular" python-novaclient, just use ```sudo pip install --upgrade rackspace-novaclient```).
 
 The OpenStack (OSK) section of your configuration file should look like this:
 
