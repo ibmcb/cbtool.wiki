@@ -173,3 +173,23 @@ Please note the "shared" attribute means that CBTOOL will stop controlling the S
 A12: Let's use OpenStack (OSK) as an example. The OSK_KEY_NAME is the name of the (public) key that will be "injected" on an image before it is booted. For instance, in OpenStack, the key is normally injected in ```/root/.ssh/authorized_keys```, allowing a user to login on a VM after the boot as root. This attribute refers to a key that is managed directly by the OpenStack cloud.
 
 On other hand, OSK_SSH_KEY_NAME is the name of the key used to login on a VM as the user (non-root) specified by OSK_LOGIN. This key will not (necessarily) be injected on the image. It is expected that the key and username specified by OSK_SSH_KEY_NAME and OSK_LOGIN are pre-defined on the VM. These attributes are not managed (or known at all) by the OpenStack cloud.
+
+***
+
+**Q13**: Can CBTOOL's OpenStack cloud adapter be used to instantiate VMs on RackSpace?
+
+A12: Yes. While installing the dependencies on the CBTOOL orchestrator node, install the python novaclient with the Rackspace authentication with ```sudo pip install rackspace-novaclient``` (if you already installed the "regular" python-novaclient, just use ```sudo pip install --upgrade rackspace-novaclient```).
+
+The OpenStack (OSK) section of your configuration file should look like this:
+
+[USER-DEFINED : CLOUDOPTION_TESTOPENSTACK ]
+OSK_ACCESS = https://identity.api.rackspacecloud.com/v2.0/
+OSK_CREDENTIALS = REPLACE_YOUR_RACKSPACE_USER-REPLACE_YOUR_RACKSPACE_API_KEY-REPLACE_YOUR_RACKSPACE_USER
+OSK_KEY_NAME = cloudbenchkey
+OSK_SECURITY_GROUPS = default
+OSK_INITIAL_VMCS = DFW:sut
+OSK_LOGIN = cbuser
+OSK_SSH_KEY_NAME = cb_id_rsa
+
+The possible values for the OSK_INITIAL_VMCS attribute are either "DFW:sut", "ORD:sut", or both.
+The "RACKSPACE_API_KEY" can be obtained from the "Rackspace Control Panel". Go to the upper right corner, and click on the drop-down menu where your user name is.
