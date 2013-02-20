@@ -183,12 +183,19 @@ A12: Yes. While installing the dependencies on the CBTOOL orchestrator node, ins
 The OpenStack (OSK) section of your configuration file should look like this:
 
 [USER-DEFINED : CLOUDOPTION_TESTOPENSTACK ]
+
 OSK_ACCESS = https://identity.api.rackspacecloud.com/v2.0/
+
 OSK_CREDENTIALS = REPLACE_YOUR_RACKSPACE_USER-REPLACE_YOUR_RACKSPACE_API_KEY-REPLACE_YOUR_RACKSPACE_USER
+
 OSK_KEY_NAME = cloudbenchkey
+
 OSK_SECURITY_GROUPS = default
+
 OSK_INITIAL_VMCS = DFW:sut
+
 OSK_LOGIN = cbuser
+
 OSK_SSH_KEY_NAME = cb_id_rsa
 
 The possible values for the OSK_INITIAL_VMCS attribute are either "DFW:sut", "ORD:sut", or both.
