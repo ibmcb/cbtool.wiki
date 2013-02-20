@@ -1,22 +1,13 @@
 # FAQ:
-
-[Q ](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q)
-
-[Q: What is the difference between ```--soft_reset``` and ```--hard_reset``` ?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q6)
-
-[Q: I understand that there are in fact **two** ways to alter an attribute on an _Object_: (a) by changing my private cloud configuration file or (b) by issuing ```cldalter```, ```rolealter```, ```typealter``` and ```patternalter``` commands on the CLI. That is a tiny bit confusing. Are there any guidelines on when to use (a) or (b)?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q7)
-
-[Q: I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q8)
-
-[Q: I know that the _Virtual Application Submitters_ can continuously deploy _Virtual Applications_ with a certain arrival rate. What I want is to deploy a bunch of _Virtual Applications_ **at once** (i.e., "bulk arrival"). Can I do that with CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q9)
-
-[Q: I have an external Redis/MongoDB node (or set of nodes) that I would like to use as _Object Store_/_Metric Store_ for CBTOOL. Which configurations do I need to change to "point" CBTOOL to these?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q10)
-
-[Q: Can I use CBTOOL to just deploy a _Virtual Application_, without generating load after it is started?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q11)
-
-[Q: In the configuration file, each cloud has two attributes relating to SSH keys (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME for OpenStack). This seems confusing. What exactly are these?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12)
-
-[Q: Can CBTOOL's OpenStack cloud adapter be used to instantiate VMs on RackSpace?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q13)
+1. [Q ](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q)
+2. [Q: What is the difference between ```--soft_reset``` and ```--hard_reset``` ?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q6)
+3. [Q: I understand that there are in fact **two** ways to alter an attribute on an _Object_: (a) by changing my private cloud configuration file or (b) by issuing ```cldalter```, ```rolealter```, ```typealter``` and ```patternalter``` commands on the CLI. That is a tiny bit confusing. Are there any guidelines on when to use (a) or (b)?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q7)
+4. [Q: I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q8)
+5. [Q: I know that the _Virtual Application Submitters_ can continuously deploy _Virtual Applications_ with a certain arrival rate. What I want is to deploy a bunch of _Virtual Applications_ **at once** (i.e., "bulk arrival"). Can I do that with CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q9)
+6. [Q: I have an external Redis/MongoDB node (or set of nodes) that I would like to use as _Object Store_/_Metric Store_ for CBTOOL. Which configurations do I need to change to "point" CBTOOL to these?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q10)
+7. [Q: Can I use CBTOOL to just deploy a _Virtual Application_, without generating load after it is started?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q11)
+8. [Q: In the configuration file, each cloud has two attributes relating to SSH keys (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME for OpenStack). This seems confusing. What exactly are these?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12)
+9. [Q: Can CBTOOL's OpenStack cloud adapter be used to instantiate VMs on RackSpace?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q13)
 
 
 **Q1**: <a name="q1"/>What do I need to start using CBTOOL?
