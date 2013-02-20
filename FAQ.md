@@ -1,8 +1,8 @@
 I figured out that you can do something like:
 
-[Q1 question 1](https://github.com/ibmcb/cbtool/wiki/FAQ#q1)
+[Q13 question 13](https://github.com/ibmcb/cbtool/wiki/FAQ#q13)
 
-**Q1**: <a name="q1"/>What do I need to start using CBTOOL?
+**Q1**: What do I need to start using CBTOOL?
 
 A1: Three things. a) Access to an IaaS (public or private) cloud (see the list of clouds supported [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds). b) One or more images that are prepared to be used with CBTOOL (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud). c) A VM or HOST (with network access to the cloud), were CBTOOL can be installed (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation).
 
@@ -180,7 +180,7 @@ On other hand, OSK_SSH_KEY_NAME is the name of the key used to login on a VM as 
 
 ***
 
-**Q13**: Can CBTOOL's OpenStack cloud adapter be used to instantiate VMs on RackSpace?
+**Q13**: <a name="q1"/>Can CBTOOL's OpenStack cloud adapter be used to instantiate VMs on RackSpace?
 
 A12: Yes. While installing the dependencies on the CBTOOL orchestrator node (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation), install the python novaclient with the Rackspace authentication extensions with ```sudo pip install rackspace-novaclient``` (if you already installed the "regular" python-novaclient, just use ```sudo pip install --upgrade rackspace-novaclient```).
 
