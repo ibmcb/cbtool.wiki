@@ -1,26 +1,43 @@
-I figured out that you can do something like:
+# FAQ:
 
-[Q13 question 13](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q13)
+[Q ](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q)
 
-**Q1**: What do I need to start using CBTOOL?
+[Q: What is the difference between ```--soft_reset``` and ```--hard_reset``` ?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q6)
+
+[Q: I understand that there are in fact **two** ways to alter an attribute on an _Object_: (a) by changing my private cloud configuration file or (b) by issuing ```cldalter```, ```rolealter```, ```typealter``` and ```patternalter``` commands on the CLI. That is a tiny bit confusing. Are there any guidelines on when to use (a) or (b)?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q7)
+
+[Q: I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q8)
+
+[Q: I know that the _Virtual Application Submitters_ can continuously deploy _Virtual Applications_ with a certain arrival rate. What I want is to deploy a bunch of _Virtual Applications_ **at once** (i.e., "bulk arrival"). Can I do that with CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q9)
+
+[Q: I have an external Redis/MongoDB node (or set of nodes) that I would like to use as _Object Store_/_Metric Store_ for CBTOOL. Which configurations do I need to change to "point" CBTOOL to these?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q10)
+
+[Q: Can I use CBTOOL to just deploy a _Virtual Application_, without generating load after it is started?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q11)
+
+[Q: In the configuration file, each cloud has two attributes relating to SSH keys (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME for OpenStack). This seems confusing. What exactly are these?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12)
+
+[Q: Can CBTOOL's OpenStack cloud adapter be used to instantiate VMs on RackSpace?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q13)
+
+
+**Q1**: <a name="q1"/>What do I need to start using CBTOOL?
 
 A1: Three things. a) Access to an IaaS (public or private) cloud (see the list of clouds supported [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds). b) One or more images that are prepared to be used with CBTOOL (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud). c) A VM or HOST (with network access to the cloud), were CBTOOL can be installed (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation).
 
 ***
 
-**Q2**: I see that CBTOOL can run a variety of different benchmarks/workloads. Will CBTOOL install these applications (e.g., Hadoop, MySQL, DB2, WebSphere) on the VMs automatically for me?
+**Q2**: <a name="q2"/>I see that CBTOOL can run a variety of different benchmarks/workloads. Will CBTOOL install these applications (e.g., Hadoop, MySQL, DB2, WebSphere) on the VMs automatically for me?
 
 A2: No. CBTOOL assumes that the application binaries are already installed on the image. It will configure and start the applications automatically (as explained [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)) but you will have to perform the initial install.
 
 ***
 
-**Q3**: What are the differences between a _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS)?
+**Q3**: <a name="q3"/>What are the differences between a _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS)?
 
 A3: You can deploy multiple instances of _Virtual Application_ (VApps) in "immediate" mode by typing the command ```aiattach (vapp type)``` on CBTOOL's CLI. It is useful if you want to deploy a fixed number _Virtual Applications_ and then collect data on the VApp's application performance. A VApp deployed explicitly will run until you remove it. _Virtual Application Submmiters_ (VAppS), on other side, keep deploying _Virtual Applications_, running it for a specified time, and then removing it. Please take a look at the [CBTOOL Key Concepts] (https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts)
 
 ***
 
-**Q4**: The documentation refers to _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS), but on CBTOOL's CLI, messages and commands keep referring to _Application Instance_ (AI) and _Application Instance Deployment Request Submitter_ (AIDRS).
+**Q4**: <a name="q4"/>The documentation refers to _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS), but on CBTOOL's CLI, messages and commands keep referring to _Application Instance_ (AI) and _Application Instance Deployment Request Submitter_ (AIDRS).
 
 A4: For "historical" reasons, the code still uses the "old" nomenclature (it will be changed someday). For now, just keep in mind:
 
@@ -30,19 +47,19 @@ _Virtual Application Submmiter_ (VAppS) = _Application Instance Deployment Reque
 
 ***
 
-**Q5**: What is my "private" cloud configuration file? Where is it located?
+**Q5**: <a name="q5"/>What is my "private" cloud configuration file? Where is it located?
 
 A5: Your "private" configuration file contains configuration changes made on CBTOOL when running on your environment, as explained [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects). By the default, CBTOOL looks for a file called ```(your username)_cloud_definitions.txt``` in ```~/cbtool/configs```, but you can indicate any other file by just running the tool's CLI with the ```--config``` option (e.g. ```~/cbtool/cb --config <another cloud configuration file>.txt```).
 
 ***
 
-**Q6**: What is the difference between ```--soft_reset``` and ```--hard_reset``` ?
+**Q6**: <a name="q6"/>What is the difference between ```--soft_reset``` and ```--hard_reset``` ?
 
 A6: "Soft Reset" kill all running CBTOOL daemons (list of daemons [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)) and cleans up the _Object Store_. "Hard Reset" goes beyond that by also removing any old log files from the _Log Store_, and removes all the collected performance data from the _Metric Store_. The cleanup of the _Metric Store_ is kind of a big deal. **If you didn't extract all values from the _Metric Store_ to comma-separated value files using the command ```monextract```, you will lose experiment data permanently.**
 
 ***
 
-**Q7**: Reading [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects) and [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects), I understand that there are in fact **two** ways to alter an attribute on an _Object_: (a) by changing my private cloud configuration file or (b) by issuing ```cldalter```, ```rolealter```, ```typealter``` and ```patternalter``` commands on the CLI. That is a tiny bit confusing. Are there any guidelines on when to use (a) or (b).
+**Q7**: <a name="q7"/>Reading [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects) and [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects), I understand that there are in fact **two** ways to alter an attribute on an _Object_: (a) by changing my private cloud configuration file or (b) by issuing ```cldalter```, ```rolealter```, ```typealter``` and ```patternalter``` commands on the CLI. That is a tiny bit confusing. Are there any guidelines on when to use (a) or (b).
 
 A7: While **any** _Object_ could be changed by adding overriding attributes on your private cloud configuration file, we believe that it is a "best practice" to alter any parameters on the _Configuration (Global) Objects_ that refer to your particular environment in your private configuration file, but alter any parameter on objects that refer to any VM, VApp or VAppS directly on the CLI (i.e., directly on the _Object Store_). It means that any experiment trace file submitted to CBTOOL should explicitly include the command to alter these _Configuration Objects_, increasing the reproducibility of your experiment, should you send it to another person to be re-run. The following table summarizes it, with some examples:
 
@@ -129,25 +146,25 @@ A7: While **any** _Object_ could be changed by adding overriding attributes on y
 
 ***
 
-**Q8**: I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?
+**Q8**: <a name="q8"/>I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?
 
 A8: Yes. Just deploy one or more instances of the _Virtual Application_ (VApp) called _NullWorkload_. On the CLI, type ```aiattach nullworkload```
 
 ***
 
-**Q9**: I know that the _Virtual Application Submitters_ can continuously deploy _Virtual Applications_ with a certain arrival rate. What I want is to deploy a bunch of _Virtual Applications_ **at once** (i.e., "bulk arrival"). Can I do that with CBTOOL?
+**Q9**: <a name="q9"/>I know that the _Virtual Application Submitters_ can continuously deploy _Virtual Applications_ with a certain arrival rate. What I want is to deploy a bunch of _Virtual Applications_ **at once** (i.e., "bulk arrival"). Can I do that with CBTOOL?
 
 A9: Yes. On the CLI, just type ```aiattach (vapp type) async=N``` (where N is the number of Virtual Applications)
 
 ***
 
-**Q10**: Can I use CBTOOL to just deploy a _Virtual Application_, without generating load after it is started?
+**Q10**: <a name="q10"/>Can I use CBTOOL to just deploy a _Virtual Application_, without generating load after it is started?
 
 A10: Yes. On the CLI, just type ```cldalter ai_defaults dont_start_load_manager=true```. After this, any VApp deployed with ```aiattach (vapp type)``` will just be deployed, without generating any application load.
 
 ***
 
-**Q11**: I have an external Redis/MongoDB node (or set of nodes) that I would like to use as _Object Store_/_Metric Store_ for CBTOOL. Which configurations do I need to change to "point" CBTOOL to these?
+**Q11**: <a name="q11"/>I have an external Redis/MongoDB node (or set of nodes) that I would like to use as _Object Store_/_Metric Store_ for CBTOOL. Which configurations do I need to change to "point" CBTOOL to these?
 
 A11: Assuming that the _Object and Metric Stores_ are reachable through IP address "ABC", add the following line to your "private" configuration file (more information on private configuration files can be found here): 
 
@@ -172,7 +189,7 @@ USAGE = shared
 Please note the "shared" attribute means that CBTOOL will stop controlling the Stores' state (i.e., it will stop trying to automatically start it every time the CLI is run). Also keep in mind that it is important for the network latency between the "Orchestration" node, this external node that houses the _Object Store_/_Metric Store_ and the instantiated VMs might play an important role, specially when performance data is being collected at a high frequency.
 ***
 
-**Q12**: In the [USER-DEFINED] section of many clouds (e.g., OpenStack, Amazon EC2) there are two attributes relating to SSH keys (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME for OpenStack). This seems confusing. What exactly are these?
+**Q12**: <a name="q12"/>In the [USER-DEFINED] section of many clouds (e.g., OpenStack, Amazon EC2) there are two attributes relating to SSH keys (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME for OpenStack). This seems confusing. What exactly are these?
 
 A12: Let's use OpenStack (OSK) as an example. The OSK_KEY_NAME is the name of the (public) key that will be "injected" on an image before it is booted. For instance, in OpenStack, the key is normally injected in ```/root/.ssh/authorized_keys```, allowing a user to login on a VM after the boot as root. This attribute refers to a key that is managed directly by the OpenStack cloud.
 
