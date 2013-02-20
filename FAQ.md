@@ -1,6 +1,6 @@
 I figured out that you can do something like:
 
-[Q13 question 13](https://github.com/ibmcb/cbtool/wiki/FAQ#q13)
+[Q13 question 13](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q13)
 
 **Q1**: What do I need to start using CBTOOL?
 
