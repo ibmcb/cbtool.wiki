@@ -186,7 +186,7 @@ The OpenStack (OSK) section of your configuration file should look like this:
 
 OSK_ACCESS = https://identity.api.rackspacecloud.com/v2.0/
 
-OSK_CREDENTIALS = YOUR_RACKSPACE_USER-YOUR_RACKSPACE_API_KEY-YOUR_RACKSPACE_USER
+OSK_CREDENTIALS = ```YOUR_RACKSPACE_USER```-```YOUR_RACKSPACE_API_KEY```-```YOUR_RACKSPACE_USER```
 
 OSK_KEY_NAME = cloudbenchkey
 
