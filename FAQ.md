@@ -1,10 +1,10 @@
 # FAQ:
-1. [](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q)
-2. [](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q)
-3. [](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q)
-4. [](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q)
-5. [](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q)
-[](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q)
+
+1. [What do I need to start using CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q1)
+2. [I see that CBTOOL can run a variety of different benchmarks/workloads. Will CBTOOL install these applications (e.g., Hadoop, MySQL, DB2, WebSphere) on the VMs automatically for me?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q2)
+3. [What are the differences between a _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS)?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q3)
+4. [The documentation refers to _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS), but on CBTOOL's CLI, messages and commands keep referring to _Application Instance_ (AI) and _Application Instance Deployment Request Submitter_ (AIDRS).](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q4)
+5. [What is my "private" cloud configuration file? Where is it located?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5)
 6. [What is the difference between ```--soft_reset``` and ```--hard_reset``` ?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q6)
 7. [I understand that there are in fact **two** ways to alter an attribute on an _Object_: (a) by changing my private cloud configuration file or (b) by issuing ```cldalter```, ```rolealter```, ```typealter``` and ```patternalter``` commands on the CLI. That is a tiny bit confusing. Are there any guidelines on when to use (a) or (b)?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q7)
 8. [I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q8)
@@ -20,7 +20,6 @@
 A1: Three things. a) Access to an IaaS (public or private) cloud (see the list of clouds supported [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds). b) One or more images that are prepared to be used with CBTOOL (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud). c) A VM or HOST (with network access to the cloud), were CBTOOL can be installed (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation).
 
 ***
-
 **Q2**: <a name="q2"/>I see that CBTOOL can run a variety of different benchmarks/workloads. Will CBTOOL install these applications (e.g., Hadoop, MySQL, DB2, WebSphere) on the VMs automatically for me?
 
 A2: No. CBTOOL assumes that the application binaries are already installed on the image. It will configure and start the applications automatically (as explained [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)) but you will have to perform the initial install.
