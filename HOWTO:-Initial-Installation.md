@@ -3,10 +3,10 @@ Here the steps to install the tool are shown. These were extracted from an actua
 ### STEP 0 - Before starting, make sure that some specific packages are installed
 RHEL
 * It is a good idea add the EPEL repository (e.g., sudo rpm -Uvh http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm) as an additional source of packages
-* sudo yum install git make gcc python-setuptools python-setuptools python-daemon python-twisted-web python-webob python-beaker nc screen ganglia-gmond R ganglia-gmond-python libvirt-python
+* sudo yum install git make gcc python-setuptools python-daemon python-twisted-web python-webob python-beaker nc screen ganglia-gmond R ganglia-gmond-python libvirt-python
 
 Ubuntu
-* sudo apt-get install git make gcc python-setuptools python-setuptools python-daemon python-twisted-web python-webob python-beaker netcat-openbsd screen ganglia-monitor r-base-core python-libvirt
+* sudo apt-get install git make gcc python-setuptools python-daemon python-twisted-web python-webob python-beaker netcat-openbsd screen ganglia-monitor r-base-core python-libvirt
 
 Please make sure that the user that you selected can perform passwordless sudo (if not please edit the sudoers file) and make sure that the line that says ```#Defaults    requiretty``` on the sudoers file is commented out.
 
