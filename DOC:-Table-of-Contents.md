@@ -24,4 +24,4 @@
 
 13. [Logging](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging)
 
-14. [API Description]
+14. [API Description](https://github.com/ibmcb/cbtool/wiki/DOC:-API-Description)
