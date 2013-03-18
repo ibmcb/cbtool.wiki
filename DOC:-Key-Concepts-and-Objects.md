@@ -17,8 +17,8 @@ _**Cloud**_: The Cloud object represents the cloud manager, and includes in its 
 
 _**Virtual Machine Container (VMC)**_: The smallest point of access or "place" where a VM is instantiated. 
 * Each VMC has a cloud-wide unique identifier
-* While the meaning of Region is invariant, its scope is very specific to each particular cloud. It can range from a single host (in a virtualized environment with the libvirt/KVM duo) to a whole geographic region with multiple “availability zones” (in the case of Amazon’s Elastic Compute Cloud). 
-* The definition of the Region as a distinct object is useful, allowing CBTOOL to exploit intra-cloud parallelism (e.g., in a geographically distributed cloud)
+* While the meaning of VMC is invariant, its scope is very specific to each particular cloud. It can range from a single host (in a virtualized environment with the libvirt/KVM duo) to a whole geographic region with multiple “availability zones” (in the case of Amazon’s Elastic Compute Cloud). 
+* The definition of the VMC as a distinct object is useful, allowing CBTOOL to exploit intra-cloud parallelism (e.g., in a geographically distributed cloud)
 
 _**Host**_: Individual _Hypervisors_ where VMs are effectively deployed.
 * Not all clouds allow Hosts to be discovered/monitored (e.g., Amazon EC2)
