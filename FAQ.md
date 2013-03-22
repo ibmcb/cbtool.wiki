@@ -13,7 +13,8 @@
 11. [Can I use CBTOOL to just deploy a _Virtual Application_, without generating load after it is started?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q11)
 12. [In the configuration file, each cloud has two attributes relating to SSH keys (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME for OpenStack). This seems confusing. What exactly are these?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12)
 13. [Can CBTOOL's OpenStack cloud adapter be used to instantiate VMs on RackSpace?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q13)
-
+14. [I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?]
+(https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q14)
 
 **Q1**: <a name="q1"/>What do I need to start using CBTOOL?
 
@@ -194,7 +195,7 @@ On other hand, OSK_SSH_KEY_NAME is the name of the key used to login on a VM as 
 
 **Q13**: <a name="q13"/>Can CBTOOL's OpenStack cloud adapter be used to instantiate VMs on RackSpace?
 
-A12: Yes. While installing the dependencies on the CBTOOL orchestrator node (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation), install the python novaclient with the Rackspace authentication extensions with ```sudo pip install rackspace-novaclient``` (if you already installed the "regular" python-novaclient, just use ```sudo pip install --upgrade rackspace-novaclient```).
+A13: Yes. While installing the dependencies on the CBTOOL orchestrator node (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation), install the python novaclient with the Rackspace authentication extensions with ```sudo pip install rackspace-novaclient``` (if you already installed the "regular" python-novaclient, just use ```sudo pip install --upgrade rackspace-novaclient```).
 
 The OpenStack (OSK) section of your configuration file should look like this:
 
@@ -216,3 +217,11 @@ OSK_SSH_KEY_NAME = cb_id_rsa
 
 The possible values for the OSK_INITIAL_VMCS attribute are either "DFW:sut", "ORD:sut", or both.
 The "RACKSPACE_API_KEY" can be obtained from the "Rackspace Control Panel". Go to the upper right corner, and click on the drop-down menu where your user name is.
+
+***
+
+**Q14**: <a name="q14"/>I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?
+
+A14: On the CLI, just type ```cldalter ai_defaults run_application_scripts=false``` and ```cldalter ai_defaults dont_start_load_manager=true```. After this, any VApp deployed with ```aiattach (vapp type)``` will just be create the VMs and run the generic configuration scripts. At this point, you can login on the VMs and run the scripts manually to check their correctness. Please don't forget to reset the aforementioned parameters to their default values when you are done with the debugging.
+
+During normal use, each script send messages at key points of their execution back to the _Log Store_. The messages can be read as they arrive by ```tail -f ~/cbtool/stores/logs/remotescripts.log```. 
