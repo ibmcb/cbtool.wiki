@@ -6,7 +6,11 @@ RHEL
 * sudo yum install git make gcc python-setuptools python-devel python-daemon python-twisted-web python-webob python-beaker nc screen ganglia-gmond R ganglia-gmond-python libvirt-python net-snmp-python ntp
 
 Ubuntu
-* sudo apt-get install git make gcc python-setuptools python-dev python-daemon python-twisted-web python-webob python-beaker netcat-openbsd screen ganglia-monitor r-base-core python-libvirt
+* sudo apt-get install git make gcc python-setuptools python-dev python-daemon python-twisted-web python-webob python-beaker netcat-openbsd screen ganglia-monitor r-base-core python-libvirt libsnmp-python ntp
+
+Common (both Ubuntu and RHEL)
+The package python-setuptools will install the easy_install tool. Use it to install some extra dependencies:
+easy_install redis pymongo boto setuptools-git python-novaclient
 
 Please make sure that the user that you selected can perform passwordless sudo (if not please edit the sudoers file) and make sure that the line that says ```#Defaults    requiretty``` on the sudoers file is commented out.
 
