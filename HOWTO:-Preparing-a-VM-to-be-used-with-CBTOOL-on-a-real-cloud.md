@@ -1,6 +1,6 @@
 ### STEP 0 (On the VM being prepared) - Follow steps 0 through 4 on the [Initial Installation](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation).
 
-Boot your VM image and make sure that you have a user created there other than root (the default user for the tool is ```cbuser```). The tool's code needs to be installed on each VM image that will be used by CBTOOL in the very same way it was installed on the Orchestrator node. Again, it is recommended to install everything directly on your home directory, being the code path then ```~/cbtool/```
+Boot your VM image and make sure that you have a user created there other than root (the default user for the tool is ```cbuser```). Create a SSH key for the selected user (e.g., ssh-keygen -t rsa as the selected user), add the public part for the file ~/.ssh/authorized_keys (don't forget to chmod 600 ~/.ssh/authorized_keys) and extract both the private and public part from the VM (copy it back to CBTOOL's Orchestrator Node to ```~/cbtool/credentials``` directory). The tool's code needs to be installed on each VM image that will be used by CBTOOL in the very same way it was installed on the Orchestrator node. Again, it is recommended to install everything directly on your home directory, being the code path then ```~/cbtool/```
 
 **Important: You don't need to run ```~/cbtool/cb``` on the VM!!! Just run ```~/cbtool/configure```, and make sure that it was executed without any errors.**
 
