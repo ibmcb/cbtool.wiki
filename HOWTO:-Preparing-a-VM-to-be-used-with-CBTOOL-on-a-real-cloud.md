@@ -3,11 +3,11 @@
 * Boot your VM image and make sure that: 
 
 1. You have a user created there other than root (the default user for the tool is ```cbuser```).
-2. The VM image gets a hostname assigned by the Cloud, instead of a hard-coded name already present on the image. Perform a quick test by booting two instances using the same image, and then check that the command ```hostname``` returns different names for each instance.
+2. The VM image gets a hostname assigned by the Cloud, instead of a hard-coded name already present on the image. Perform a quick test by booting two instances using the same image, and then check that the command ```hostname``` returns different names when executed on each instance.
 
 * Create a SSH key for the selected user (e.g., ssh-keygen -t rsa as the selected user), add the public part for the file ~/.ssh/authorized_keys (don't forget to chmod 600 ~/.ssh/authorized_keys) and copy (e.g., scp) both the private and public part from the VM to the CBTOOL's Orchestrator Node, on ```~/cbtool/credentials``` directory.
 
-**Important: In order to allow VMs to connect to each other using password-less SSH (it is required by Hadoop, among other applications), please add the lines ```StrictHostKeyChecking=no``` and ```UserKnownHostsFile=/dev/null``` to the file ```~/.ssh/config``` (create the file if it does not exist yet).
+* In order to allow VMs to connect to each other using password-less SSH (it is required by Hadoop, among other applications), please add the lines ```StrictHostKeyChecking=no``` and ```UserKnownHostsFile=/dev/null``` to the file ```~/.ssh/config``` (create the file if it does not exist yet).
 
 * The tool's code needs to be installed on each VM image that will be used by CBTOOL in the very same way it was installed on the Orchestrator node. Again, it is recommended to install everything directly on your home directory, being the code path then ```~/cbtool/```
 
