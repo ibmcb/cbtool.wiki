@@ -2,7 +2,7 @@
 
 * Boot your VM image and make sure that you have a user created there other than root (the default user for the tool is ```cbuser```).
 
-Make sure that the VM image gets a hostname assigned by the Cloud, instead of a hard-coded name already present on the image. Perform a quick test by booting two instances using the same image, and then check that the command ```hostname``` returns different names for each instance.
+**Important: Make sure that the VM image gets a hostname assigned by the Cloud, instead of a hard-coded name already present on the image. Perform a quick test by booting two instances using the same image, and then check that the command ```hostname``` returns different names for each instance.
 
 * Create a SSH key for the selected user (e.g., ssh-keygen -t rsa as the selected user), add the public part for the file ~/.ssh/authorized_keys (don't forget to chmod 600 ~/.ssh/authorized_keys) and copy (e.g., scp) both the private and public part from the VM to the CBTOOL's Orchestrator Node, on ```~/cbtool/credentials``` directory.
 
