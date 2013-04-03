@@ -1,12 +1,15 @@
 ### STEP 0 (On the VM being prepared) - Follow steps 0 through 4 on the [Initial Installation](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation).
 
 * Boot your VM image and make sure that you have a user created there other than root (the default user for the tool is ```cbuser```).
+
 **Important: Make sure that the VM image gets a hostname assigned by the Cloud, instead of a hard-coded name already present on the image. Perform a quick test by booting two instances using the same image, and then check that the command ```hostname``` returns different names for each instance.
 
 * Create a SSH key for the selected user (e.g., ssh-keygen -t rsa as the selected user), add the public part for the file ~/.ssh/authorized_keys (don't forget to chmod 600 ~/.ssh/authorized_keys) and copy (e.g., scp) both the private and public part from the VM to the CBTOOL's Orchestrator Node, on ```~/cbtool/credentials``` directory.
-** Important: In order to allow VMs to connect to each other using password-less SSH (it is required by Hadoop, among other applications), please add the lines ```StrictHostKeyChecking=no``` and ```UserKnownHostsFile=/dev/null``` to the file ```~/.ssh/config``` (create the file if it does not exist yet).
+
+**Important: In order to allow VMs to connect to each other using password-less SSH (it is required by Hadoop, among other applications), please add the lines ```StrictHostKeyChecking=no``` and ```UserKnownHostsFile=/dev/null``` to the file ```~/.ssh/config``` (create the file if it does not exist yet).
 
 * The tool's code needs to be installed on each VM image that will be used by CBTOOL in the very same way it was installed on the Orchestrator node. Again, it is recommended to install everything directly on your home directory, being the code path then ```~/cbtool/```
+
 **Important: You don't need to run ```~/cbtool/cb``` on the VM!!! Just run ```~/cbtool/configure```, and make sure that it was executed without any errors.**
 
 ### STEP 1 (Back to the CBTOOL's Orchestrator Node) - Edit your private configuration and execute some changes. 
