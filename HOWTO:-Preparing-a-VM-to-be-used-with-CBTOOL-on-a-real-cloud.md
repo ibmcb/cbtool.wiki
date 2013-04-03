@@ -1,6 +1,7 @@
 ### STEP 0 (On the VM being prepared) - Follow steps 0 through 4 on the [Initial Installation](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation).
 
 * Boot your VM image and make sure that: 
+
 1. You have a user created there other than root (the default user for the tool is ```cbuser```).
 2. The VM image gets a hostname assigned by the Cloud, instead of a hard-coded name already present on the image. Perform a quick test by booting two instances using the same image, and then check that the command ```hostname``` returns different names for each instance.
 
