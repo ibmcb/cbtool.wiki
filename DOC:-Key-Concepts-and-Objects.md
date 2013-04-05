@@ -24,7 +24,7 @@ _**Host**_: Individual _Hypervisors_ where VMs are effectively deployed.
 * Not all clouds allow Hosts to be discovered/monitored (e.g., Amazon EC2)
 
 _**Virtual Machine**_ (VM): Individual _Virtual Machine_ instances are the only element whose state (i.e., created, running, destroyed) are effectively know by a given cloud.
-* VMs are instantiated and terminated (the latter only in case of an AS with a variable number of instances) by the submission of the appropriate commands/operations/requests to the cloud by CBTOOL.
+* VMs are instantiated and terminated (the latter only in case of an VAppS, with a variable number of instances) by the submission of the appropriate commands/operations/requests to the cloud by CBTOOL.
 * In order to be properly created, a VM with a given ```role``` needs to be fully identified within the cloud, with some cloud-specific information, like _image id_, _instance size_ and/or _class_. This is designated a ```VM template```.
 
 ***
