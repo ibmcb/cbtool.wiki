@@ -5,7 +5,9 @@ Cloud Rapid Experimentation and Analysis Tool (aka CBTOOL) is a framework that a
 ## To get started:
 
 Subscribe to our mailing list:
+
 Users: https://groups.google.com/forum/#!forum/cbtool-users
+
 Development: https://groups.google.com/forum/#!forum/cbtool-devel
 
 1. [Learn more about the tool](https://github.com/ibmcb/cbtool/wiki/DOC:-Table-of-Contents)
