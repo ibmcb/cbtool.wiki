@@ -4,7 +4,13 @@ To extract the application performance samples, use ```monextract all```, which 
 
 1. ```VM_management_<experiment id>.csv```: contains information regarding the provisioning time, capture time, among others, all extracted directly from the cloud management system.
 
-Here is an example of the data plotted from this file (all graphs are auto-generated with ```~/cbtool/util/plot/cbplotgen.R```):
+The R script ```~/cbtool/util/plot/cbplotgen.R``` is quite experimental at this point. The dependencies for it are not part of the main CBTOOL installation at this point. They are basically:
+* pdftk (in Ubuntu, ```apt-get install pdftk``` is enough)
+* the following R libraries (it is recommended that you install these as root, from the R prompt): Here is an example of the data plotted from this file (all graphs are auto-generated with ```~/cbtool/util/plot/cbplotgen.R```, which is quite experimental at this point): install.packages("stringr"); install.packages("reshape2"); install.packages("ggplot2"); install.packages("data.table"); install.packages("xtable"); install.packages("sciplot")
+
+To use the tool (again, unlike the rest of CBTOOL, this tool is not part of any regular regression testing :-), just execute it with the appropriate parameters: ```~/cbtool/util/plot/cbplotgen.R -d ~/cbtool/data -e <experiment_name> -c -p -r -l```. The ```-p``` tells the tool to generate plots using provisioning performance data, the ```-r```, to generate plots using application performance data, and the ```-l```, to overlay provisioning events on the same time axis as the application performance data (useful to show the effect of provisioning on application performance). Check the full range of options by running the tool with the ```--help``` command line option. 
+
+Here are some example graphs generated with this tool: 
 
 This first plot was generated as part of the [Experiment 4](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
 
