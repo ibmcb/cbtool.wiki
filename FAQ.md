@@ -15,6 +15,8 @@
 13. [Can CBTOOL's OpenStack cloud adapter be used to instantiate VMs on RackSpace?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q13)
 14. [I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?]
 (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q14)
+14. [Do you have any sizing guidelines for the CBTOOL orchestrator node?]
+(https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q15)
 
 **Q1**: <a name="q1"/>What do I need to start using CBTOOL?
 
@@ -182,7 +184,7 @@ USAGE = shared
 
 ....
 
-Please note the "shared" attribute means that CBTOOL will stop controlling the Stores' state (i.e., it will stop trying to automatically start it every time the CLI is run). Also keep in mind that it is important for the network latency between the "Orchestration" node, this external node that houses the _Object Store_/_Metric Store_ and the instantiated VMs might play an important role, specially when performance data is being collected at a high frequency.
+Please note the "shared" attribute means that CBTOOL will stop controlling the Stores' state (i.e., it will stop trying to automatically start it every time the CLI is run). Also keep in mind that it is important for the network latency between the CBTOOL orchestrator node, this external node that houses the _Object Store_/_Metric Store_ and the instantiated VMs might play an important role, specially when performance data is being collected at a high frequency.
 ***
 
 **Q12**: <a name="q12"/>In the [USER-DEFINED] section of many clouds (e.g., OpenStack, Amazon EC2) there are two attributes relating to SSH keys (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME for OpenStack). This seems confusing. What exactly are these?
@@ -224,4 +226,10 @@ The "RACKSPACE_API_KEY" can be obtained from the "Rackspace Control Panel". Go t
 
 A14: On the CLI, just type ```cldalter ai_defaults run_application_scripts=false``` and ```cldalter ai_defaults dont_start_load_manager=true```. After this, any VApp deployed with ```aiattach (vapp type)``` will just result in VMs being created and generic configuration scripts being run on each of these, but without any actual application configuration startup and/or load generation. At this point, you can login on the VMs and run the scripts manually to check their correctness. Please don't forget to reset the aforementioned parameters to their default values when you are done with the debugging.
 
-During normal use, each script send messages at key points of their execution back to the _Log Store_. The messages can be read as they arrive by ```tail -f ~/cbtool/stores/logs/remotescripts.log```. 
+During normal use, each script send messages at key points of their execution back to the _Log Store_. The messages can be read as they arrive by ```tail -f ~/cbtool/stores/logs/remotescripts.log```.
+
+***
+
+**Q15**: <a name="q15"/>Do you have any sizing guidelines for the CBTOOL orchestrator node?
+
+A15: The CBTOOL code is being constantly optimized, so expect these guidelines to change frequently. The sizing of the orchestrator node is closely related to the size of the experiment (in numbers of simultaneously active VMs) to be executed. A good rule of thumb for processing power sizing is two cores for all CBTOOL daemons (list of daemons [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)), plus 1 core for every 50 VMs (again, simultaneously active VMs). For memory, the rule of thumb is 2 GB of RAM for all daemons, plus 5 MB for every VM.
