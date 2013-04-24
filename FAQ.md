@@ -2,8 +2,8 @@
 
 1. [What do I need to start using CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q1)
 2. [I see that CBTOOL can run a variety of different benchmarks/workloads. Will CBTOOL install these applications (e.g., Hadoop, MySQL, DB2, WebSphere) on the VMs automatically for me?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q2)
-3. [What are the differences between a _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS)?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q3)
-4. [The documentation refers to _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS), but on CBTOOL's CLI, messages and commands keep referring to _Application Instance_ (AI) and _Application Instance Deployment Request Submitter_ (AIDRS).](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q4)
+3. [What are the differences between a _Virtual Application_ (VApp) and a _Virtual Application Submitter_ (VAppS)?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q3)
+4. [The documentation refers to _Virtual Application_ (VApp) and a _Virtual Application Submitter_ (VAppS), but on CBTOOL's CLI, messages and commands keep referring to _Application Instance_ (AI) and _Application Instance Deployment Request Submitter_ (AIDRS).](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q4)
 5. [What is my "private" cloud configuration file? Where is it located?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5)
 6. [What is the difference between ```--soft_reset``` and ```--hard_reset``` ?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q6)
 7. [I understand that there are in fact **two** ways to alter an attribute on an _Object_: (a) by changing my private cloud configuration file or (b) by issuing ```cldalter```, ```rolealter```, ```typealter``` and ```patternalter``` commands on the CLI. That is a tiny bit confusing. Are there any guidelines on when to use (a) or (b)?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q7)
@@ -29,19 +29,19 @@ A2: No. CBTOOL assumes that the application binaries are already installed on th
 
 ***
 
-**Q3**: <a name="q3"/>What are the differences between a _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS)?
+**Q3**: <a name="q3"/>What are the differences between a _Virtual Application_ (VApp) and a _Virtual Application Submitter_ (VAppS)?
 
-A3: You can deploy multiple instances of _Virtual Application_ (VApps) in "immediate" mode by typing the command ```aiattach (vapp type)``` on CBTOOL's CLI. It is useful if you want to deploy a fixed number _Virtual Applications_ and then collect data on the VApp's application performance. A VApp deployed explicitly will run until you remove it. _Virtual Application Submmiters_ (VAppS), on other side, keep deploying _Virtual Applications_, running it for a specified time, and then removing it. Please take a look at the [CBTOOL Key Concepts] (https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts)
+A3: You can deploy multiple instances of _Virtual Application_ (VApps) in "immediate" mode by typing the command ```aiattach (vapp type)``` on CBTOOL's CLI. It is useful if you want to deploy a fixed number _Virtual Applications_ and then collect data on the VApp's application performance. A VApp deployed explicitly will run until you remove it. _Virtual Application Submitters_ (VAppS), on other side, keep deploying _Virtual Applications_, running it for a specified time, and then removing it. Please take a look at the [CBTOOL Key Concepts] (https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts)
 
 ***
 
-**Q4**: <a name="q4"/>The documentation refers to _Virtual Application_ (VApp) and a _Virtual Application Submmiter_ (VAppS), but on CBTOOL's CLI, messages and commands keep referring to _Application Instance_ (AI) and _Application Instance Deployment Request Submitter_ (AIDRS).
+**Q4**: <a name="q4"/>The documentation refers to _Virtual Application_ (VApp) and a _Virtual Application Submitter_ (VAppS), but on CBTOOL's CLI, messages and commands keep referring to _Application Instance_ (AI) and _Application Instance Deployment Request Submitter_ (AIDRS).
 
 A4: For "historical" reasons, the code still uses the "old" nomenclature (it will be changed someday). For now, just keep in mind:
 
 _Virtual Application_ (VApp) = _Application Instance_ (AI)
 
-_Virtual Application Submmiter_ (VAppS) = _Application Instance Deployment Request Submitter_ (AIDRS)
+_Virtual Application Submitter_ (VAppS) = _Application Instance Deployment Request Submitter_ (AIDRS)
 
 ***
 
@@ -232,4 +232,8 @@ During normal use, each script send messages at key points of their execution ba
 
 **Q15**: <a name="q15"/>Do you have any sizing guidelines for the CBTOOL orchestrator node?
 
-A15: The CBTOOL code is being constantly optimized, so expect these guidelines to change frequently. The sizing of the orchestrator node is closely related to the size of the experiment (in numbers of simultaneously active VMs) to be executed. A good rule of thumb for processing power sizing is two cores for all CBTOOL daemons (list of daemons [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)), plus 1 core for every 50 VMs (again, simultaneously active VMs). For memory, the rule of thumb is 2 GB of RAM for all daemons, plus 5 MB for every VM.
+A15: The CBTOOL code is being constantly optimized, so expect these guidelines to change frequently. The sizing of the orchestrator node is closely related to the size of the experiment (in numbers of simultaneously active VMs) to be executed. In CBTOOL the primary source of resources consumption is the _Object Store_ and _Metric Store_. The resource amount consumed by this source is closely related to the number of running VMs, since each VM keeps updating/accessing both stores continuously. A second source of resource consumption are the _Virtual Application Submitters_. Since each VAppS is managed by a pair of python daemons running on the orchestrator node, the resource amount is directly related to the number of simultaneously running VAppS on a given experiment.
+
+A good rule of thumb for processing power sizing is two cores for all CBTOOL daemons (list of daemons [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)), plus 1 core for every 50 VMs (again, simultaneously active VMs), plus 1 core for every 20 VAppS. For memory, the rule of thumb is 2 GB of RAM for all daemons, plus 5 MB for every VM, plus 100 MB for every VAppS.
+
+An alternative deployment architecture, where an external Redis server is used as the _Object Store_ and an external MongoDB is used as the _Metric Store_, is recommended in order to make CBTOOL much more scalable (both Redis and MongoDB can be scaled-out). Details on how to configure CBTOOL to use external servers are present in [Q9](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q9). Evidently, in this particular case, the CBTOOL orchestration node sizing requirements can be greatly reduced.
