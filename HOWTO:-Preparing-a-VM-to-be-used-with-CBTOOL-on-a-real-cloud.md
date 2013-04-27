@@ -2,7 +2,7 @@
 
 * Boot least two VMs (instances) on your cloud (from the image id that will be used as the base for the creation of the CBTOOL image), and make sure that: make sure that: 
 
-1. Each VM gets a *unique* name assigned by the cloud, and this name is exactly the same that is returned by the command ```hostname``` on the VM. For instance, in OpenStack, the VM name displayed by the execution of the command ```nova show <instance id>``` on the CBTOOL Orchestration Node and by the execution of ```hostname``` on the VM should be the same.
+* 1. Each VM gets a *unique* name assigned by the cloud, and this name is exactly the same that is returned by the command ```hostname``` on the VM. For instance, in OpenStack, the VM name displayed by the execution of the command ```nova show <instance id>``` on the CBTOOL Orchestration Node and by the execution of ```hostname``` on the VM should be the same.
 2. You have a user created there other than root (the default user for the tool is ```cbuser```). At this point, CBTOOL uses a single username to connect to the VMs, requiring the same username to be created on all different base images that will be prepared.
 3. Make sure that VM can access the _Object Store_, _Log Store_ and _Metric Store_ (normally running on the CBTOOL Orchestrator Node). The actual port numbers used by each store are printed out at the beginning of the execution of the CLI. Being CBONIP the IP of the CBTOOL Orchestration Node, and OSP, LSP and MSP the ports of the three stores, execute (on the VM obviously), execute ```nc -z CBONIP OSP; echo $?; nc -z CBONIP LSP; echo $?; nc -z CBONIP MSP```
 
