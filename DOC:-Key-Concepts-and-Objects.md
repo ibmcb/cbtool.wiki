@@ -33,8 +33,8 @@ _**Abstract Objects**_ are of two flavors: _Virtual Applications_ and _Virtual A
 
 _**Virtual Application Submitter**_ (VAppS): A collection of Application Instances of a given Application Type. 
 * Due to "historical" reasons, this abstraction is also called _Application Instance Deployment Request Submitter_ (AIDRS).
-* Every _Virtual Application_ instance has an inter-arrival time, and a lifetime, governed by two AS-wide random distributions.
-* Every _Virtual Application_ instance on an VAppS has an individual time-varying load intensity and duration attributed to it, according to two AS-wide random distributions. 
+* Every _Virtual Application_ instance has an inter-arrival time, and a lifetime, governed by two VAppS-wide random distributions.
+* Every _Virtual Application_ instance on an VAppS has an individual time-varying load intensity and duration attributed to it, according to two VAppS-wide random distributions. 
 
 _**Virtual Application**_ (VApp): A collection of VMs that run cooperatively to effectively execute a given application type.
 * Due to "historical" reasons, this abstraction is also called _Application Instance_ (AI)
