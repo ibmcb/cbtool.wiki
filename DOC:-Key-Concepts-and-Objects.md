@@ -43,11 +43,11 @@ _**Virtual Application**_ (VApp): A collection of VMs that run cooperatively to 
 * Each VApp has an “ _Virtual Application_ template ”, containing a list of VM ```roles``` and its topology.
 
 _**Virtual Machine Capture Request Submitter**_ (VAppS): a long running process that randomly selects VMs (within a scope) and then sends a request to the cloud manager to capture them. 
-* Obviously, it can only be used if the cloud supports the "capture" operations (in some clouds, this is termed "save instance" or "snapshot instance".
+* Obviously, this can only be used if the cloud supports the "capture" operations (in some clouds, this is termed "save instance" or "snapshot instance").
 * Every _Virtual Machine Capture Request Submitter_ instance has the following parameters :
 
-1. scope: only VMs belonging to a VApp of a certain type, or all VMs belonging to a certain cloudbench user are candidates to capture
-2. Inter-arrival time: VMCRS-wide random distributions.
-3. Maximum simultaneous capture requests: since the capture operation can take a long time, we can determine that the VMCRS has to wait after a certain number of concurrent capture operations is reached before continuing to issue new ones (i.e., it takes precedence over the inter-arrival time).
+1. Scope: only VMs belonging to a VApp of a certain type, or all VMs belonging to a certain cloudbench user are candidates to capture
+2. Inter-arrival time: VMCRS-wide random distributions, very similar to the inter-arrival time of the _VAppS_
+3. Maximum simultaneous capture requests: since a capture operation can take a long time, we can determine that the VMCRS has to wait after a certain number of concurrent capture operations is reached before continuing to issue new ones (this takes precedence over the inter-arrival time).
 4. Maximum number of total capture requests: in order to not starve the cloud of VMs (a capture operation is always preceded by an instance shutdown, and succeeded by an instance removal), the VMCRS can be instructed to stop after a certain number of capture operations was issued.
-5. Minimum capture age: in order to be meaningful, the capture operation has to be issued against a VM whose amount of data generated differs significantly from the base image from where it was booted. Since the data generated is proportional to the execution time of the application (typically), it is important that the VMs selected to be captured should execute for at least a minimum amount of time before being captured.
+5. Minimum capture age: in order to be meaningful, the capture operation has to be issued against a VM whose amount of data generated differs significantly from the base image template from where it was booted. Since the data generated is proportional to the execution time of the application (typically), it is important that the VMs selected to be captured should execute for at least a minimum amount of time before being captured.
