@@ -29,7 +29,7 @@ _**Virtual Machine**_ (VM): Individual _Virtual Machine_ instances are the only 
 
 ***
 
-_**Abstract Objects**_ are of two flavors: _Virtual Applications_ and _Virtual Application Submitters_
+_**Abstract Objects**_ are of four flavors: _Virtual Applications_, _Virtual Application Submitters_, _Virtual Machine Capture Request Submitters_, and _Fault Injection Request Submitters_.
 
 _**Virtual Application Submitter**_ (VAppS): A collection of Application Instances of a given Application Type. 
 * Due to "historical" reasons, this abstraction is also called _Application Instance Deployment Request Submitter_ (AIDRS).
@@ -41,3 +41,12 @@ _**Virtual Application**_ (VApp): A collection of VMs that run cooperatively to 
 * Every VM has a “role” within the VApp.
 * One of the VMs has to have the roles load manager and metrics aggregator. This VM will: (1) manage the load applied to the rest of the AI and (2) collect performance data from the VApp.
 * Each VApp has an “ _Virtual Application_ template ”, containing a list of VM ```roles``` and its topology.
+
+_**Virtual Machine Capture Request Submitter**_ (VAppS): a long running process that randomly selects VMs (within a scope) and then sends a request to the cloud manager to capture them. 
+* Obviously, it can only be used if the cloud supports the "capture" operations (in some clouds, this is termed "save instance" or "snapshot instance".
+* Every _Virtual Machine Capture Request Submitter_ instance has the following parameters :
+1. scope: only VMs belonging to a VApp of a certain type, or all VMs belonging to a certain cloudbench user are candidates to capture
+2. Inter-arrival time: VMCRS-wide random distributions.
+3. Maximum simultaneous capture requests: since the capture operation can take a long time, we can determine that the VMCRS has to wait after a certain number of concurrent capture operations is reached before continuing to issue new ones (i.e., it takes precedence over the inter-arrival time).
+4. Maximum number of total capture requests: in order to not starve the cloud of VMs (a capture operation is always preceded by an instance shutdown, and succeeded by an instance removal), the VMCRS can be instructed to stop after a certain number of capture operations was issued.
+5. Minimum capture age: in order to be meaningful, the capture operation has to be issued against a VM whose amount of data generated differs significantly from the base image from where it was booted. Since the data generated is proportional to the execution time of the application (typically), it is important that the VMs selected to be captured should execute for at least a minimum amount of time before being captured.
