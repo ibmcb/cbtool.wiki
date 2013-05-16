@@ -45,6 +45,7 @@ _**Virtual Application**_ (VApp): A collection of VMs that run cooperatively to 
 _**Virtual Machine Capture Request Submitter**_ (VAppS): a long running process that randomly selects VMs (within a scope) and then sends a request to the cloud manager to capture them. 
 * Obviously, it can only be used if the cloud supports the "capture" operations (in some clouds, this is termed "save instance" or "snapshot instance".
 * Every _Virtual Machine Capture Request Submitter_ instance has the following parameters :
+
 1. scope: only VMs belonging to a VApp of a certain type, or all VMs belonging to a certain cloudbench user are candidates to capture
 2. Inter-arrival time: VMCRS-wide random distributions.
 3. Maximum simultaneous capture requests: since the capture operation can take a long time, we can determine that the VMCRS has to wait after a certain number of concurrent capture operations is reached before continuing to issue new ones (i.e., it takes precedence over the inter-arrival time).
