@@ -10,10 +10,12 @@ The metrics collected by CloudBench can be divided in three broad categories:
 * To collect these metrics, The CBTOOL Orchestrator obtains this data directly from the cloud manager - this usually requires constant polling in order to know the instances' current "state" or "status" -, and then  writes it directly to the Metric Store.
 
 2. **Application performance metrics** 
+
 * These are metrics relevant for Cloud providers and consumers. They indicate what is the actual service capacity of an application deployed on a given Cloud.
 * The metrics in this case are always (some form of) application latency/response time and application throughput.
 * One *extremely important* experimental use case for Cloud providers is to establish how _management operations_ (e.g., VM provision, VM capture) can affect the application performance on running VMs, when such VMs are co-located with VMs undergoing one these operations. 
- The _Load Manager_ process send application performance data directly to the Metric Store, at the end of each load duration.
+* The _Load Manager_ process send application performance data directly to the Metric Store, at the end of each load duration.
+
 3. **OS resource usage metrics** (processor, memory, disk, network):
 *Each _Virtual Application_ has a VM that is designated _Metric Aggregator_.
 *Each VM on a VApp has its own set of “probes” (represented by the “gmond” process), collecting data continuously.
