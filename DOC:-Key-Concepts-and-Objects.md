@@ -43,7 +43,8 @@ _**Virtual Application**_ (VApp): A collection of VMs that run cooperatively to 
 * Each VApp has an “ _Virtual Application_ template ”, containing a list of VM ```roles``` and its topology.
 
 _**Virtual Machine Capture Request Submitter**_ (VAppS): a long running process that randomly selects VMs (within a scope) and then sends a request to the cloud manager to capture them. 
-* Obviously, this can only be used if the cloud supports the "capture" operations (in some clouds, this is termed "save instance" or "snapshot instance").
+* It is almost unnecessary to point out that this _Abstract Object_ can only be used if the cloud supports the "capture" operations (in some clouds, this is termed "save instance" or "snapshot instance").
+* A _Virtual Machine Capture Request Submitter_ operates independently of any other _Abstract Object_, but requires a set of previously created _Virtual Applications_ (these can be either explicitly created, or implicitly, by a VAppS). 
 * Every _Virtual Machine Capture Request Submitter_ instance has the following parameters :
 
 1. Scope: only VMs belonging to a VApp of a certain type, or all VMs belonging to a certain cloudbench user are candidates to capture
