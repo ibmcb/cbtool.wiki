@@ -1,26 +1,23 @@
 The metrics collected by CloudBench can be divided in three broad categories:
 
-1 **Management performance metrics**
+** 1 Management performance metrics**
 
-* These are metrics high relevant for a Cloud provider. They indicate how fast an instance "management" operation can be completed, and thus how fast the user who originated the request for the operation (or is at the very least affected by it), can see its completion.
-*  One example of management metric is the provisioning latency, indicating how much time elapses between the arrival of a request to create a new VM and the availability of such VM for use. Another example metric is the provisioning throughput, indicating how many simultaneous provisioning requests can the cloud handle. 
+* These are metrics high relevant for a Cloud provider. They indicate how fast an instance _management operation_ can be completed, and thus how fast the user who originated the request for the operation (or is at the very least affected by it), can see its completion.
+*  One example of management metric is the provisioning latency, indicating how much time elapses between the arrival of a request to create a new instance (VM) and the availability of such VM for use. Another example metric is the provisioning throughput, indicating how many simultaneous provisioning requests can the cloud handle. 
 * For instance, having experimentally established values for provisioning latency and provisioning throughput allows the Cloud provider to create a consumption model that permits customers to deal appropriately with application horizontal elasticity. If it takes "too long" to provision/de-provision new VMs, then Cloud customers will tend to over-provision the number of VMs required to support his/her applications, and the consumption model set by the provider should take in account differentiated prices for busy/idle VMs.
-*  Given that a customer spends significant time tailoring instances to support they specific application requirements, the need for the preservation of these changes as new base images to deployed further is a constant. Being able to understand how quickly can a running instance be "captured", or "saved" (different Clouds have different names for this operation) is of crucial importance for the cloud provider. Again, in this case is important to understand the capture latency and capture throughput.
+*  Given that a customer spends significant time tailoring instances to support their specific application requirements, the need for the preservation of these changes as new base images to be deployed further is a fact of life for a provider. Being able to understand how quickly can a running instance be "captured", or "saved" (different Clouds have different names for this operation) is of crucial importance. Examples metrics in this case would be capture latency and capture throughput.
 * An additional management operation that, while not usually exposed to Cloud customers, greatly affects them is the instance migration (i.e., the ability to briefly suspend the VM execution on one host and resumes on another host). This is a particularly important operation in case of "host evacuation" for maintenance, or continuous workload consolidation on the cloud (e.g., in order to minimize the number of host powered on at any given time). 
-* To collect these metrics, The CBTOOL Orchestrator obtains this data directly from the cloud manager - this usually requires constant polling in order to know the instances' current "state" or "status" -, and then  writes it directly to the Metric Store.
+* To collect these metrics, The CBTOOL Orchestrator obtains this data directly from the cloud manager - this usually requires constant polling in order to know the instances' current "state" or "status" -, and then writes it directly to the Metric Store.
 
-2 **Application performance metrics** 
+** 2 Application performance metrics** 
 
-* These are metrics relevant for Cloud providers and consumers. They indicate what is the actual service capacity of an application deployed on a given Cloud.
+* These are metrics relevant for Cloud providers and customers. They indicate what is the actual service capacity of an application deployed on a given Cloud.
 * The metrics in this case are always (some form of) application latency/response time and application throughput.
-* One *extremely important* experimental use case for Cloud providers is to establish how _management operations_ (e.g., VM provision, VM capture) can affect the application performance on running VMs, when such VMs are co-located with VMs undergoing one these operations. 
-* The _Load Manager_ process send application performance data directly to the Metric Store, at the end of each load duration.
+* One *extremely important* experimental use case for Cloud providers is to establish how _management operations_ (e.g., VM provision, VM capture) can affect the application performance on running VMs, when such VMs are co-located (i.e., in the same host) with VMs undergoing one these operations. 
+* The _Load Manager_ process sends application performance data directly to the Metric Store, at the end of each load duration.
 
-3 **OS resource usage metrics** (processor, memory, disk, network):
+** 3 OS resource usage metrics** (processor, memory, disk, network):
 * Relevant to correlate certain cloud operation patterns, either certain _management operations_ or application execution at a certain load level, to specific OS resource usage patterns. 
 * Each _Virtual Application_ has a VM that is designated _Metric Aggregator_.
 * Each VM on a VApp has its own set of “probes” (represented by the “gmond” process), collecting data continuously.
 *The data is then sent to the _Metric Aggregator_, which in turn writes it to the metric store.
-
-
-![Vapp Deployment](https://raw.github.com/ibmcb/cbtool/master/docs/figures/metrics_collection.png)
