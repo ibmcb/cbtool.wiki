@@ -1,6 +1,6 @@
 The metrics collected by CloudBench can be divided in three broad categories:
 
-** 1 Management performance metrics**
+**1 Management performance metrics**
 
 * These are metrics high relevant for a Cloud provider. They indicate how fast an instance _management operation_ can be completed, and thus how fast the user who originated the request for the operation (or is at the very least affected by it), can see its completion.
 *  One example of management metric is the provisioning latency, indicating how much time elapses between the arrival of a request to create a new instance (VM) and the availability of such VM for use. Another example metric is the provisioning throughput, indicating how many simultaneous provisioning requests can the cloud handle. 
