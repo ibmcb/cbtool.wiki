@@ -42,7 +42,7 @@ _**Virtual Application**_ (VApp): A collection of VMs that run cooperatively to 
 * One of the VMs has to have the roles load manager and metrics aggregator. This VM will: (1) manage the load applied to the rest of the AI and (2) collect performance data from the VApp.
 * Each VApp has an “ _Virtual Application_ template ”, containing a list of VM ```roles``` and its topology.
 
-_**Virtual Machine Capture Request Submitter**_ (VAppS): a long running process that randomly selects VMs (within a scope) and then sends a request to the cloud manager to capture them. 
+_**Virtual Machine Capture Request Submitter**_ (VMCRS): a long running process that randomly selects VMs (within a scope) and then sends a request to the cloud manager to capture them. 
 * It is almost unnecessary to point out that this _Abstract Object_ can only be used if the cloud supports the "capture" operations (in some clouds, this is termed "save instance" or "snapshot instance").
 * A _Virtual Machine Capture Request Submitter_ operates independently of any other _Abstract Object_, but requires a set of previously created _Virtual Applications_ (these can be either explicitly created, or implicitly, by a VAppS). 
 * Every _Virtual Machine Capture Request Submitter_ instance has the following parameters :
