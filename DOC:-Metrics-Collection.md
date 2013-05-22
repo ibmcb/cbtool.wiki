@@ -1,6 +1,6 @@
 The metrics collected by CloudBench can be divided in three broad categories:
 
-1. **Management performance metrics**
+1 **Management performance metrics**
 
 * These are metrics high relevant for a Cloud provider. They indicate how fast an instance "management" operation can be completed, and thus how fast the user who originated the request for the operation (or is at the very least affected by it), can see its completion.
 *  One example of management metric is the provisioning latency, indicating how much time elapses between the arrival of a request to create a new VM and the availability of such VM for use. Another example metric is the provisioning throughput, indicating how many simultaneous provisioning requests can the cloud handle. 
@@ -9,7 +9,7 @@ The metrics collected by CloudBench can be divided in three broad categories:
 * An additional management operation that, while not usually exposed to Cloud customers, greatly affects them is the instance migration (i.e., the ability to briefly suspend the VM execution on one host and resumes on another host). This is a particularly important operation in case of "host evacuation" for maintenance, or continuous workload consolidation on the cloud (e.g., in order to minimize the number of host powered on at any given time). 
 * To collect these metrics, The CBTOOL Orchestrator obtains this data directly from the cloud manager - this usually requires constant polling in order to know the instances' current "state" or "status" -, and then  writes it directly to the Metric Store.
 
-2. **Application performance metrics** 
+2 **Application performance metrics** 
 
 * These are metrics relevant for Cloud providers and consumers. They indicate what is the actual service capacity of an application deployed on a given Cloud.
 * The metrics in this case are always (some form of) application latency/response time and application throughput.
