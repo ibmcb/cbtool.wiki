@@ -21,3 +21,5 @@ The metrics collected by CloudBench can be divided in three broad categories:
 * Each _Virtual Application_ has a VM that is designated _Metric Aggregator_.
 * Each VM on a VApp has its own set of “probes” (represented by the “gmond” process), collecting data continuously.
 *The data is then sent to the _Metric Aggregator_, which in turn writes it to the metric store.
+
+![Vapp Deployment](https://raw.github.com/ibmcb/cbtool/master/docs/figures/metrics_collection.png)
