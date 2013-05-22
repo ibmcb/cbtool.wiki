@@ -17,8 +17,9 @@ The metrics collected by CloudBench can be divided in three broad categories:
 * The _Load Manager_ process send application performance data directly to the Metric Store, at the end of each load duration.
 
 3 **OS resource usage metrics** (processor, memory, disk, network):
-*Each _Virtual Application_ has a VM that is designated _Metric Aggregator_.
-*Each VM on a VApp has its own set of “probes” (represented by the “gmond” process), collecting data continuously.
+* Relevant to correlate certain cloud operation patterns, either certain _management operations_ or application execution at a certain load level, to specific OS resource usage patterns. 
+* Each _Virtual Application_ has a VM that is designated _Metric Aggregator_.
+* Each VM on a VApp has its own set of “probes” (represented by the “gmond” process), collecting data continuously.
 *The data is then sent to the _Metric Aggregator_, which in turn writes it to the metric store.
 
 
