@@ -40,8 +40,8 @@
 1. Disable the automated script execution (```cldalter vm_defaults run_generic_scripts=False```) and then Deploy a single VM to this cloud.
 ![First OpenStack VM attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_openstack_vm_attach.png)
 
-2. Login on the VM, and run the ```~/cbtool/scripts/common/cb_post_boot.sh```. If this returns without any errors, then the image is ready to be used.
-
+2. Login on the VM, and run ```cd ~; ~/cbtool/scripts/common/cb_post_boot.sh```. If this returns without any errors, then the image is ready to be used.
+cf
 ![First cb_post_boot execution](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_cb_post_boot_run.png)
 
 If you see the "OK" at the end of the execution, then this image is ready to be used by CBTOOL. 
