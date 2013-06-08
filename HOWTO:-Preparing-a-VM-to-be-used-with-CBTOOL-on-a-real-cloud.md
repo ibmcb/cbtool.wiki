@@ -4,13 +4,15 @@
 
    1. Each VM gets a *unique* name assigned by the cloud, and this name is exactly the same that is returned by the command ```hostname``` on the VM. For instance, in OpenStack, the VM name displayed by the execution of the command ```nova show <instance id>``` on the CBTOOL Orchestration Node and by the execution of ```hostname``` on the VM should be the same.
    2. You have a user created there other than root (the default user for the tool is ```cbuser```). At this point, CBTOOL uses a single username to connect to the VMs, requiring the same username to be created on all different base images that will be prepared.
-   3. Make sure that the VM can access the _Object Store_, _Log Store_ and _Metric Store_ (normally running on the CBTOOL Orchestrator Node). The actual port numbers used by each store are printed out at the beginning of the execution of the CLI. Being CBONIP the IP of the CBTOOL Orchestration Node, and OSP, LSP and MSP the ports of the three stores, execute (on the VM obviously), execute ```nc -z CBONIP OSP; echo $?; nc -z -u CBONIP LSP; echo $?; nc -z CBONIP MSP```
+   3. The VMs can access the _Object Store_, _Log Store_ and _Metric Store_ (normally running on the CBTOOL Orchestrator Node). The actual port numbers used by each store are printed out at the beginning of the execution of the CLI. Being CBONIP the IP of the CBTOOL Orchestration Node, and OSP, LSP and MSP the ports of the three stores, execute (on the VM obviously), execute ```nc -z CBONIP OSP; echo $?; nc -z -u CBONIP LSP; echo $?; nc -z CBONIP MSP```
 
 * Create a SSH key for the selected user (e.g., ssh-keygen -t rsa as the selected user), add the public part for the file ~/.ssh/authorized_keys (don't forget to chmod 600 ~/.ssh/authorized_keys) and copy (e.g., scp) both the private and public part from the VM to the CBTOOL's Orchestrator Node, on ```~/cbtool/credentials``` directory.
 
 * In order to allow VMs to connect to each other using password-less SSH (required by Hadoop/HiBench, among other _Virtual Application_ types), please add the lines ```StrictHostKeyChecking=no``` and ```UserKnownHostsFile=/dev/null``` to the file ```~/.ssh/config``` (create the file if it does not exist yet).
 
 * The tool's code needs to be installed on each VM image that will be used by CBTOOL in the very same way it was installed on the Orchestrator node. Again, it is recommended to install everything directly on your home directory, being the code path then ```~/cbtool/```
+
+* Import or capture the image on your Cloud.
 
 **Important: You don't need to run ```~/cbtool/cb``` on the VM!!! Just run ```~/cbtool/configure```, and make sure that it was executed without any errors.**
 
