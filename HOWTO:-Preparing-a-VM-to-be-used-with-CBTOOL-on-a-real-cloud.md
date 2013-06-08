@@ -21,7 +21,7 @@
 
 2. Alter the appropriate section corresponding to the cloud model that intend to use. For instance, to use CBTOOL with an OpenStack cloud, alter these configuration parameters:
 
-```# OpenStack (OSK) requires the following parameters (replace everything between <>)```
+```# OpenStack (OSK) requires the following parameters (replace everything between <>, including the symbols)```
 
 ```[USER-DEFINED : CLOUDOPTION_MYOPENSTACK]```
 ```OSK_ACCESS = http://<address>:5000/v2.0/                   # Address of controlled node (where nova-api runs)```
