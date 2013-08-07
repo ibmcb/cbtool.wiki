@@ -11,6 +11,8 @@ On the command line, you'll see a printout, like this:
 
 Take that GUI port (9090 in my case) and put it in a browser: http://ip_address:9090/
 
+**Click 'Connect'**
+
 ### After clicking "Wizard" on the front page, read the initial instructions on the page:
 Take a quick read here, as it explains startup information about the toolkit.
 
