@@ -1,3 +1,16 @@
+### Start the tool with a simulated cloud, first:
+
+$ ./cb   # using the default configuration file that comes when you downloaded the tool
+
+This should start the tool using the default "simcloud" Cloud, which is just a fake cloud.
+On the command line, you'll see a printout, like this:
+  
+  $ Checking for a running API service daemon.....API Service daemon was successfully started. The process id is 26756. Port 7070.
+  
+  $ Checking for a running GUI service daemon.....GUI Service daemon was successfully started. The process id is 26805. Port 9090.
+
+Take that GUI port (9090 in my case) and put it in a browser: http://ip_address:9090/
+
 ### After clicking "Wizard" on the front page, read the initial instructions on the page:
 Take a quick read here, as it explains startup information about the toolkit.
 
