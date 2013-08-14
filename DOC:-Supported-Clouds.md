@@ -17,15 +17,29 @@
     <td>Amazon Elastic Compute Cloud<sup>2</sup></td>
     <td>ec2</td>
     <td>Native python client (<a href=https://github.com/boto/boto">boto</a>)</td>
-    <td><p>VM suspend/resume</p><p>VM capture</p></td>
+    <td><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p></td>
     <td><p>Marcio Silva</p><p>Michael Hines</p></td>
   </tr>
   <tr>
     <td>OpenStack<sup>3</sup></td>
     <td>osk</td>
     <td>Native python client (<a href=https://github.com/openstack/python-novaclient">novaclient</a>)</td>
-    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p></td>
+    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p></td>
     <td>Marcio Silva</td>
+  </tr>
+  <tr>
+    <td>VMware vCloud Director<sup>3</sup></td>
+    <td>osk</td>
+    <td>3rd-party python client (<a href=https://github.com/apache/libcloud">libcloud</a>)</td>
+    <td><p>VM suspend/resume</p><p>VM capture</p></td>
+    <td>Daniel Bowers</td>
+  </tr>
+  <tr>
+    <td>CloudStack<sup>3</sup></td>
+    <td>osk</td>
+    <td>Native python client(<a href=https://github.com/jasonhancock/cloudstack-python-client">cloudstack-python-client</a>)</td>
+    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p></td>
+    <td>Daniel Bowers</td>
   </tr>
   <tr>
     <td>IBM Smart Cloud Provisioning<sup>4</sup></td>
@@ -38,7 +52,7 @@
     <td>Simulated Cloud<sup>5</sup></td>
     <td>sim</td>
     <td>None</td>
-    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p></td>
+    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p></td>
     <td>Marcio Silva</td>
   </tr>
 </table>
