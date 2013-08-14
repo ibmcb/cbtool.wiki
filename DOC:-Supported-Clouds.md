@@ -37,9 +37,9 @@
   <tr>
     <td>CloudStack<sup>3</sup></td>
     <td>osk</td>
-    <td>Native python client(<a href=https://github.com/jasonhancock/cloudstack-python-client">cloudstack-python-client</a>)</td>
+    <td>Native python client (<a href=https://github.com/jasonhancock/cloudstack-python-client">cloudstack-python-client</a>)</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p></td>
-    <td>Daniel Bowers</td>
+    <td><p>YongHun Jeon</p><p>JaeHoon Jung</p></td>
   </tr>
   <tr>
     <td>IBM Smart Cloud Provisioning<sup>4</sup></td>
