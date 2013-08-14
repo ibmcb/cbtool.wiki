@@ -31,7 +31,7 @@
     <td>Marcio Silva, Scott Trent</td>
   </tr>
   <tr>
-    <td>LOST (DEPRECATED) <sup>3</sup></td>
+    <td>LOST<sup>3</sup> (DEPRECATED) </td>
     <td align="center"><p>1Xclient_lost</p> <p>V</p> <p>1xlostfront</p> <p>V</p> <p>1Xlostback</p></td>
     <td>single ("default")</td>
     <td>Generated for each new load level</td>
@@ -41,7 +41,7 @@
     <td>Michael Hines</td>
   </tr>
   <tr>
-    <td>SPECWeb (DEPRECATED) <sup>4</sup></td>
+    <td>SPECWeb<sup>4</sup>  (DEPRECATED) </td>
     <td align="center"><p>1Xclient_specweb</p> <p>V</p> <p>1xspecwebfront</p> <p>V</p> <p>1Xspecwebback</p></td>
     <td>single ("default")</td>
     <td>Pre-generated</td>
