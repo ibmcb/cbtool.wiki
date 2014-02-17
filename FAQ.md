@@ -15,8 +15,14 @@
 13. [Can CBTOOL's OpenStack cloud adapter be used to instantiate VMs on RackSpace?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q13)
 14. [I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?]
 (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q14)
-14. [Do you have any sizing guidelines for the CBTOOL orchestrator node?]
+15. [Do you have any sizing guidelines for the CBTOOL orchestrator node?]
 (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q15)
+16. [I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! Please make sure that the network "private" can be found VMC NNNN**](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q16)
+17. [I have tried to attach an OpenStack Cloud to an experiment and got the following error: ** status: ERROR! None of the image ids used by any VM "role" were detected in this OpenStack cloud. Please register at least one of the following images: ...**](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q17)
+
+***
+***
+***
 
 **Q1**: <a name="q1"/>What do I need to start using CBTOOL?
 
@@ -237,3 +243,20 @@ A15: The CBTOOL code is being constantly optimized, so expect these guidelines t
 A good rule of thumb for processing power sizing is two cores for all CBTOOL daemons (list of daemons [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)), plus 1 core for every 50 VMs (again, simultaneously active VMs), plus 1 core for every 20 VAppS. For memory, the rule of thumb is 2 GB of RAM for all daemons, plus 5 MB for every VM, plus 100 MB for every VAppS.
 
 An alternative deployment architecture, where an external Redis server is used as the _Object Store_ and an external MongoDB is used as the _Metric Store_, is recommended in order to make CBTOOL much more scalable (both Redis and MongoDB can be scaled-out). Details on how to configure CBTOOL to use external servers are present in [Q9](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q9). Evidently, in this particular case, the CBTOOL orchestration node sizing requirements can be greatly reduced.
+
+***
+
+**Q16**: <a name="q16"/> I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! Please make sure that the network "private" can be found VMC NNNN**
+
+A16: When CBTOOL is deploying new VMs, it has to contact and then login on each individual VM, as explained in detail [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps). In case of OpenStack, CBTOOL has to instantiate VMs by indicating (among other parameters), the name of an already existing virtual network that they will be connected to. The list of already existing virtual networks in OpenStack can be obtained by running a (novaclient) command like ```nova network-list```. By default CBTOOL assumes that the OpenStack virtual network that will be used to connect all VMs is named "private". If this is not the case, there are two possible options: a) use the OpenStack CLI (novaclient) or GUI to create a new network and call it "private" (remember, the CBTOOL orchestrator node is supposed to have access to this network) or b) change the network name by adding the following excerpt to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
+
+[VM_DEFAULTS : OSK_CLOUDCONFIG]
+
+RUN_NETNAME = Name of the OpenStack Network
+
+PROV_NETNAME = Name of the OpenStack Network
+
+***
+**Q17**: <a name="q17"/> I have tried to attach an OpenStack Cloud to an experiment and got the following error: ** status: ERROR! None of the image ids used by any VM "role" were detected in this OpenStack cloud. Please register at least one of the following images: ...**
+
+A17: One of the main attributes of a VM role, as explained the [CBTOOL Key Concepts] (https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts) is its mapping to a cloud-specific image identifier (imageid). For instance, the VM with the role "DB2" is mapped to a particular imageid in OpenStack. The default role-to-imageid mapping is done ```~/cbtool/configs/templates/_openstack```, in the [VM_TEMPLATES : OSK_CLOUDCONFIG] section (please note that this mapping is always cloud-specific). You need to have at least one of the image identifiers listed there already present in your OpenStack cloud (a novaclient command like ```nova image-list``` will show the list of the already present image identifiers). If you wish to change the image identifiers (i.e., you want to point any VM role to a different image identifier), you can do so by adding a [VM_TEMPLATES : OSK_CLOUDCONFIG] section to your own [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) .
