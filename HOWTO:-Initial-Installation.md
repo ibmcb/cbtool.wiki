@@ -6,7 +6,7 @@ RHEL
 * sudo yum install git make gcc python-setuptools python-devel python-daemon python-pip python-twisted-web python-webob python-beaker nc screen ganglia-gmond R ganglia-gmond-python libvirt-python net-snmp-python ntp
 
 Ubuntu
-* sudo apt-get install git make gcc python-setuptools python-dev python-daemon python pip python-twisted-web python-webob python-beaker netcat-openbsd screen ganglia-monitor r-base-core python-libvirt libsnmp-python ntp
+* sudo apt-get install git make gcc python-setuptools python-dev python-daemon python-pip python-twisted-web python-webob python-beaker netcat-openbsd screen ganglia-monitor r-base-core python-libvirt libsnmp-python ntp
 
 Common (both Ubuntu and RHEL)
 * sudo pip install setuptools-git pbr requests
