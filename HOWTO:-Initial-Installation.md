@@ -1,3 +1,18 @@
+## Option A: Automated installer. 
+- Tested on Ubuntu 12.04.1, Ubuntu 12.04.3, RHEL 6.4, RHEL 6.5 and CentOS 6.5:
+
+### STEP 1 - Clone the git repository (any user other than root):
+```git clone https://github.com/ibmcb/cbtool.git``` 
+
+### STEP 2 - Run the CBTOOL's automated installer and just follow the instructions there:
+```~/cbtool/install ``` 
+
+Proceed to the section [Run the tool for the first time] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Running-the-tool-for-the-first-time)
+
+## Option B: Manual installation
+
+- Before starting, make sure that some specific packages are installed
+
 Here the steps to install the tool are shown. These were extracted from an actual installation done on an Ubuntu VM on Amazon EC2. Please make sure that you execute *all* the steps:
 
 ### STEP 0 - Before starting, make sure that some specific packages are installed
