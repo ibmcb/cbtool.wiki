@@ -1,0 +1,64 @@
+### Openstack
+* The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the nova API endpoints and to the instantiated VMs (once created), through their fixed IP addresses. This means that the ON can be either a VM inside OpenStack, or can run on OpenStack's controller node.
+
+* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5):
+
+   a) IP address for the nova API endpoint (OSK_ACCESS)
+
+   b) API username, password and tenant name (OSK_CREDENTIALS)
+
+   c) Create a new SSH key with the command ```nova keypair-add cbkey``` and add the output to a file in ~/cbtool/credentials/cbkey, taking care of setting the file permissions with chmod 600 (OSK_KEY_NAME)
+
+   d) The name of an already existing security group, obtained with ```nova secgroup-list``` (OSK_SECURITY_GROUPS)
+
+   e) The name of an already existing Region (usually, just "RegionOne" OSK_INITIAL_VMCS
+
+   f) The name of user already existing on the VM images that CBTOOL will use to login on these (OSK_LOGIN)
+
+   g) Just repeat the key name from item c). It is complicated :-) (OSK_SSH_KEY_NAME)
+
+   h) The name of an already existing network, obtained with the command ```nova network-list```. **If the network name is other than "private"**, please add the following entries to your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
+
+   [VM_DEFAULTS : OSK_CLOUDCONFIG]
+
+   RUN_NETNAME = OPENSTACK NETWORK NAME 
+
+   PROV_NETNAME = OPENSTACK NETWORK NAME
+
+### Amazon EC2
+* The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the EC2 API and to the instantiated VMs (once created), through their **private** IP addresses. This means that the ON has to be a VM running on EC2.
+
+* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
+   a) AWS access key (EC2_ACCESS)
+
+   b) EC2 security group (EC2_SECURITY_GROUPS)
+
+   c) AWS secret key (EC2_CREDENTIALS)
+   
+   d) Create a new key pair on EC2 (e.g., cbkey) and download the private key file to ~/cbtool/credentials/ (don't forget to chmod 600) (EC2_KEY_NAME)
+   
+   e) EC2 Region, being the default us-east-1 (EC2_INITIAL_VMCS)
+
+   f) The name of user already existing on the VM images that CBTOOL will use to login on these (EC2_LOGIN)
+
+   g) Just repeat the key name from item c). It is complicated :-) (EC2_SSH_KEY_NAME)
+
+### CloudStack
+
+TBD
+
+### VMware vCloud Director
+
+TBD
+
+### Parallel Libvirt Manager
+
+TBD
+
+#### IBM SCP
+
+TBD
+
+### SoftLayer
+
+TBD
