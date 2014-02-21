@@ -55,6 +55,4 @@ ubuntu@ip-10-245-25-28:~$ cd /home/ubuntu/cbtool//3rd_party; git clone https://g
 
 cp ~/cbtool/configs/cloud_definitions.txt ~/cbtool/configs/${LOGNAME}_cloud_definitions.txt
 
-### STEP 6 - Copy the private key file used to access the VMs through passwordless SSH to the appropriate directory:
-
-cp ~/id_rsa ~/cbtool/credentials
+Proceed to the section [Run the tool for the first time] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Running-the-tool-for-the-first-time)
