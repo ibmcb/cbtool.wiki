@@ -7,9 +7,11 @@
    3. You can perform passwordless ssh logins on the newly created VM from CBTOOL Orchestrator Node, with the private ssh key setup during the [cloud preparation] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL). For instance, the a command like ```ssh -i ~/cbtool/credentials/cbkey cbuser@<VM IP ADDRESS> ls``` should return with exit status 0.
    4. The VMs can access the _Object Store_, _Log Store_ and _Metric Store_ (normally running on the CBTOOL Orchestrator Node). The actual port numbers used by each store are printed out at the beginning of the execution of the CLI. Being CBONIP the IP of the CBTOOL Orchestration Node, and OSP, LSP and MSP the ports of the three stores, execute (on the VM obviously), execute ```export CBONIP=<IP ADDRESS HERE>; nc -z $CBONIP OSP && nc -z -u $CBONIP LSP && nc -z $CBONIP MSP; echo$?```
 
-* **OPTIONAL, just for Clouds that do not support SSH key injection (e.g., IBM SCP)**. Create a SSH key for the selected user (e.g., ssh-keygen -t rsa as the selected user), add the public part for the file ~/.ssh/authorized_keys (don't forget to chmod 600 ~/.ssh/authorized_keys) and copy (e.g., scp) both the private and public part from the VM to the CBTOOL's Orchestrator Node, on ```~/cbtool/credentials``` directory.
+* **OPTIONAL, just for Clouds that do not support SSH key injection (e.g., IBM older SCP versions)**. Create a SSH key for the selected user (e.g., ssh-keygen -t rsa as the selected user), add the public part for the file ~/.ssh/authorized_keys (don't forget to chmod 600 ~/.ssh/authorized_keys) and copy (e.g., scp) both the private and public part from the VM to the CBTOOL's Orchestrator Node, on ```~/cbtool/credentials``` directory.
 
-### STEP 1 Select one of the running VMs to be used as a base image for CBTOOL workloads :
+### STEP 2 Select one of the running VMs to be used as a base image for CBTOOL workloads :
+**Important: If you installed the CBTOOL Orchestrator Node on a VM, you will need one additional image for CBTOOL _Virtual Applications_. You cannot use the same image for both the Orchestrator Node and _Virtual Applications_. Evidently, you can use the Orchestrator Node image as the base for _Virtual Applications_ images**
+
 * The procedure is very similar to the one used to install the code for the CBTOOL Orchestrator Node. The tool's code needs to be installed on each VM image that will be used by CBTOOL. As non-root (e.g., _cbuser_) clone the code repository on the VM with 
 ```git clone https://github.com/ibmcb/cbtool.git``` 
 
