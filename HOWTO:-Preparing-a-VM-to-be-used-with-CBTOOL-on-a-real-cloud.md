@@ -3,17 +3,17 @@
 * Boot least two VMs (instances) on your cloud (from the image id that will be used as the base for the creation of the CBTOOL image), and make sure that:
 
    1. Each VM gets a *unique* name assigned by the cloud, and this name is exactly the same that is returned by the command ```hostname``` on the VM. For instance, in OpenStack, the VM name displayed by the execution of the command ```nova show <instance id>``` on the CBTOOL Orchestration Node and by the execution of ```hostname``` on the VM should be the same.
-   2. You have a user created there other than root (the default user for the tool is ```cbuser```). At this point, CBTOOL uses a single username to connect to the VMs, requiring the same username to be created on all different base images that will be prepared.
-   3. You can perform passwordless ssh logins on the newly created VM from CBTOOL Orchestrator Node, with the private ssh key setup during the [cloud preparation] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL). For instance, the a command like ```ssh -i ~/cbtool/credentials/cbkey causer@<VM IP ADDRESS> ls``` should return with exit status 0.
-   4. The VMs can access the _Object Store_, _Log Store_ and _Metric Store_ (normally running on the CBTOOL Orchestrator Node). The actual port numbers used by each store are printed out at the beginning of the execution of the CLI. Being CBONIP the IP of the CBTOOL Orchestration Node, and OSP, LSP and MSP the ports of the three stores, execute (on the VM obviously), execute ```nc -z CBONIP OSP && echo $? && nc -z -u CBONIP LSP && echo $? && nc -z CBONIP MSP```
+   2. You have a user created there other than root (the default user for the tool is _cbuser_). At this point, CBTOOL uses a single username to connect to the VMs, requiring the same username to be created on all different base images that will be prepared.
+   3. You can perform passwordless ssh logins on the newly created VM from CBTOOL Orchestrator Node, with the private ssh key setup during the [cloud preparation] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL). For instance, the a command like ```ssh -i ~/cbtool/credentials/cbkey cbuser@<VM IP ADDRESS> ls``` should return with exit status 0.
+   4. The VMs can access the _Object Store_, _Log Store_ and _Metric Store_ (normally running on the CBTOOL Orchestrator Node). The actual port numbers used by each store are printed out at the beginning of the execution of the CLI. Being CBONIP the IP of the CBTOOL Orchestration Node, and OSP, LSP and MSP the ports of the three stores, execute (on the VM obviously), execute ```export CBONIP=<IP ADDRESS HERE>; nc -z $CBONIP OSP && nc -z -u $CBONIP LSP && nc -z $CBONIP MSP; echo$?```
 
 * **OPTIONAL, just for Clouds that do not support SSH key injection (e.g., IBM SCP)**. Create a SSH key for the selected user (e.g., ssh-keygen -t rsa as the selected user), add the public part for the file ~/.ssh/authorized_keys (don't forget to chmod 600 ~/.ssh/authorized_keys) and copy (e.g., scp) both the private and public part from the VM to the CBTOOL's Orchestrator Node, on ```~/cbtool/credentials``` directory.
 
 ### STEP 1 Select one of the running VMs to be used as a base image for CBTOOL workloads :
+* The procedure is very similar to the one used to install the code for the CBTOOL Orchestrator Node. The tool's code needs to be installed on each VM image that will be used by CBTOOL. As non-root (e.g., _cbuser_) clone the code repository on the VM with 
+```git clone https://github.com/ibmcb/cbtool.git``` 
 
-* In order to allow VMs to connect to each other using password-less SSH (required by Hadoop/HiBench, among other _Virtual Application_ types), please add the lines ```StrictHostKeyChecking=no``` and ```UserKnownHostsFile=/dev/null``` to the file ```~/.ssh/config``` (create the file if it does not exist yet).
-
-* The tool's code needs to be installed on each VM image that will be used by CBTOOL in the very same way it was installed on the Orchestrator node. Again, it is recommended to install everything directly on your home directory, being the code path then ```~/cbtool/```
+* After that, run the automated installer, but this time adding an additional parameter to indicate which _[Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications)_ (i.e., workloads) should this VM execute. For now, let's just configure this VM to run the "null workload", the simplest of the supported [Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications) with ```~/cbtool/install --wks nullworkload ```
 
 * Import or capture the image on your Cloud.
 
@@ -27,13 +27,19 @@
 ```# OpenStack (OSK) requires the following parameters (replace everything between <>, including the symbols)```
 
 ```[USER-DEFINED : CLOUDOPTION_MYOPENSTACK]```
+
 ```OSK_ACCESS = http://<address>:5000/v2.0/                   # Address of controlled node (where nova-api runs)```
+
 ```OSK_CREDENTIALS =  <user>-<password>-<tenant>```
 
 ```OSK_KEY_NAME = <key name>                                  # Create the key on OpenStack first```
+
 ```OSK_SECURITY_GROUPS = default	                           # Make sure that this group exists first```
+
 ```OSK_INITIAL_VMCS = RegionOne:sut                           # Change "RegionOne" accordingly```
+
 ```OSK_SSH_KEY_NAME = priv_key_filename                       # Name of the private key used to login on the VMs```
+
 ```OSK_LOGIN = cbuser                                         # The username that logins on the VMs```
 
 ### STEP 2 - Execute the CLI forcing a re-read of the configuration file ```cb --soft_reset``` (--hard_reset could also be used).
