@@ -25,7 +25,7 @@
 * Capture the VM. Name the capture image after the VM role. For instance, mynewvmrole.
 
 ### STEP 1 (Back to the CBTOOL's Orchestrator Node) - Edit your private configuration and execute some changes. 
-1. Comment out the line ```STARTUP_CLOUD = TESTCLOUD``` (we don't want the simulated cloud "TESTCLOUD" to be automatically attached to the experiment whenever we run the CLI)
+1. Comment out the line ```STARTUP_CLOUD = MYSIMCLOUD``` (we don't want the simulated cloud "TESTCLOUD" to be automatically attached to the experiment whenever we run the CLI). Then remove the comments from the line ```STARTUP_CLOUD = MYOPENSTACK```
 
 2. Alter the appropriate section corresponding to the cloud model that intend to use. For instance, to use CBTOOL with an OpenStack cloud, alter these configuration parameters:
 
