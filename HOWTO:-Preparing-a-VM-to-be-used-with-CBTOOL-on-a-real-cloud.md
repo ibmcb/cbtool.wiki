@@ -47,6 +47,10 @@
 
 ```OSK_LOGIN = cbuser                                         # The username that logins on the VMs```
 
+```[VM_TEMPLATES : OSK_CLOUDCONFIG]```
+
+```MYNEWVMROLE = size:m1.large, imageid1:mynewvmrole```
+
 ### STEP 2 - Execute the CLI forcing a re-read of the configuration file ```cb --soft_reset``` (--hard_reset could also be used).
 
 ![First OpenStack cloud attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_openstack_cloud_attach.png)
