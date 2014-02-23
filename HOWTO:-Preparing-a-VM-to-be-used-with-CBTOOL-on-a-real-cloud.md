@@ -18,9 +18,11 @@
 
 * After that, run the automated installer, but this time adding an additional parameter to indicate which _[Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications)_ (i.e., workloads) should this VM execute. For now, let's just configure this VM to run the "null workload", the simplest of the supported [Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications) with ```~/cbtool/install --wks nullworkload ```
 
-* Import or capture the image on your Cloud.
+* To test the installation, start (just this once) the Orchestration Node processes on this VM, with ```~/cbtool/cb --hard_reset exit && echo $? ```
 
-**Important: You don't need to run ```~/cbtool/cb``` on the VM!!! Just run ```~/cbtool/configure```, and make sure that it was executed without any errors.**
+* Cleanup the VM image before capturing ```~/cbtool/scripts/common/cb_cleanup.sh ```
+
+* Capture the VM. Name the capture image after the VM role. For instance, mynewvmrole.
 
 ### STEP 1 (Back to the CBTOOL's Orchestrator Node) - Edit your private configuration and execute some changes. 
 1. Comment out the line ```STARTUP_CLOUD = TESTCLOUD``` (we don't want the simulated cloud "TESTCLOUD" to be automatically attached to the experiment whenever we run the CLI)
