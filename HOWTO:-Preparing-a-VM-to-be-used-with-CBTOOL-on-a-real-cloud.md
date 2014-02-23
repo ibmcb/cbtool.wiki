@@ -57,7 +57,7 @@
 
 ### STEP 3 - Attach a VM and manually check if it was properly configured. For this, we will temporarily disable the automatic script execution on the VM, login and run it manually to make sure that there are no execution errors.
 
-1. Disable the automated script execution (```cldalter vm_defaults run_generic_scripts=False```) and then Deploy a single VM to this cloud.
+1. Disable the automated script execution (```cldalter vm_defaults run_generic_scripts=False```) and then Deploy a single VM to this cloud. For instance, ```vmattach mynewvmrole```.
 ![First OpenStack VM attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_openstack_vm_attach.png)
 
 2. Login on the VM, and run ```cd ~; ~/cbtool/scripts/common/cb_post_boot.sh```. If this returns without any errors, then the image is ready to be used.
