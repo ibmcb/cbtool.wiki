@@ -19,11 +19,15 @@
 
    h) The name of an already existing network, obtained with the command ```nova network-list```. **If the network name is other than "private"**, please add the following entries to your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
 
-   [VM_DEFAULTS : OSK_CLOUDCONFIG]
+   ```[USER-DEFINED : CLOUDOPTION_MYOPENSTACK]```
 
-   RUN_NETNAME = OPENSTACK NETWORK NAME 
+   ```OSK_NETID = OPENSTACK NETWORK NAME``` 
 
-   PROV_NETNAME = OPENSTACK NETWORK NAME
+   ```[VM_DEFAULTS : OSK_CLOUDCONFIG]```
+
+   ```RUN_NETNAME = OPENSTACK NETWORK NAME``` 
+
+   ```PROV_NETNAME = OPENSTACK NETWORK NAME```
 
 ### Amazon EC2
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the EC2 API and to the instantiated VMs (once created), through their **private** IP addresses. This means that the ON has to be a VM running on EC2.
