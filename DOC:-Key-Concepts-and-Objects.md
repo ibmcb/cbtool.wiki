@@ -31,7 +31,7 @@ _**Virtual Machine**_<a name="vm"/> (VM): Individual _Virtual Machine_ instances
 
 _**Abstract Objects**_ are of four flavors: _Virtual Applications_, _Virtual Application Submitters_, _Virtual Machine Capture Request Submitters_, and _Fault Injection Request Submitters_.
 
-_**Virtual Application Submitter**_<a name="vapps"/> (VAppS): A collection of Application Instances of a given Application Type. 
+_**Virtual Application Submitter**_<a name="vas"/> (VAppS): A collection of Application Instances of a given Application Type. 
 * Due to "historical" reasons, this abstraction is also called _Application Instance Deployment Request Submitter_ (AIDRS).
 * Every _Virtual Application_ instance has an inter-arrival time, and a lifetime, governed by two VAppS-wide random distributions.
 * Every _Virtual Application_ instance on an VAppS has an individual time-varying load intensity and duration attributed to it, according to two VAppS-wide random distributions. 
