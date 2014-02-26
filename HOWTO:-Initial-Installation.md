@@ -7,7 +7,9 @@
 ### STEP 2 - Run the CBTOOL's automated installer and just follow the instructions there:
 ```~/cbtool/install ``` 
 
-After the install is executed successfully (i.e., the message ```All dependencies are in place``` is displayed). Proceed to the section [Run the tool for the first time] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Running-the-tool-for-the-first-time)
+After the install is executed successfully (i.e., the message ```All dependencies are in place``` is displayed). 
+
+#### NEXT STEP: Proceed to the section [Run the tool for the first time] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Running-the-tool-for-the-first-time)
 
 ## Option B: Manual installation
 
