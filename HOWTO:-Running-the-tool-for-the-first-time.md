@@ -30,3 +30,5 @@ To exit, use the exit command. You can exit and restart the tool at any moment; 
 
 After this, you will see an empty prompt, ```()```, indicating that there is no
 cloud attached to this experiment.
+
+#### NEXT STEP: Proceed to the section [Preparing your cloud to be driven by CBTOOL] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL)
