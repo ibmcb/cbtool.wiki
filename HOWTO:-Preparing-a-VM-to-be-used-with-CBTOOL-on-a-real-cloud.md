@@ -70,3 +70,5 @@ At this point, please go back to the tool's CLI and check if the VM is reporting
 ![First OpenStack monlist VM](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/\first_openstack_monlist.png)
 
 If the metrics ages are small and positive, then the VM and the Tool's Orchestrator node are synchronized through NTP. Any negative or big age (thousands of seconds) indicates that they are out of sync. It is very important for the booted VM and the tool's Orchestration node to be time-synchronized (through NTP), since it will be *very* important for the appropriate data collection later.
+
+#### NEXT STEP: Proceed to the section [Run simple experiments] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
