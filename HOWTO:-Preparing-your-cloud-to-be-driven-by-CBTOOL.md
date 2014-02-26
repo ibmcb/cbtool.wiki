@@ -1,7 +1,7 @@
 ### Openstack
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the nova API endpoints and to the instantiated VMs (once created), through their fixed IP addresses. This means that the ON can be either a VM inside OpenStack, or can run on OpenStack's controller node.
 
-* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5):
+* Pieces of information needed for your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5):
 
    a) IP address for the nova API endpoint (OSK_ACCESS)
 
@@ -15,7 +15,7 @@
 
    f) The name of user already existing on the VM images that CBTOOL will use to login on these (OSK_LOGIN)
 
-   g) Just repeat the key name from item c). It is complicated :-) (OSK_SSH_KEY_NAME)
+   g) Just repeat the key name from item c). [It is complicated :-)](https://github.com/ibmcb/cbtool/wiki/FAQ) (OSK_SSH_KEY_NAME)
 
    h) The name of an already existing network, obtained with the command ```nova network-list```. **If the network name is other than "private"**, please add the following entries to your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
 
@@ -28,6 +28,8 @@
    ```RUN_NETNAME = OPENSTACK NETWORK NAME``` 
 
    ```PROV_NETNAME = OPENSTACK NETWORK NAME```
+
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ### Amazon EC2
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the EC2 API and to the instantiated VMs (once created), through their **private** IP addresses. This means that the ON has to be a VM running on EC2.
@@ -47,22 +49,34 @@
 
    g) Just repeat the key name from item c). It is complicated :-) (EC2_SSH_KEY_NAME)
 
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+
 ### CloudStack
 
 TBD
+
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ### VMware vCloud Director
 
 TBD
 
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+
 ### Parallel Libvirt Manager
 
 TBD
+
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 #### IBM SCP
 
 TBD
 
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+
 ### SoftLayer
 
 TBD
+
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
