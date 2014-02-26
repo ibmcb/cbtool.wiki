@@ -19,6 +19,7 @@
 
    h) The name of an already existing network, obtained with the command ```nova network-list```. **If the network name is other than "private"**, please add the following entries to your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
 
+***
    ```[USER-DEFINED : CLOUDOPTION_MYOPENSTACK]```
 
    ```OSK_NETID = OPENSTACK NETWORK NAME``` 
@@ -28,6 +29,7 @@
    ```RUN_NETNAME = OPENSTACK NETWORK NAME``` 
 
    ```PROV_NETNAME = OPENSTACK NETWORK NAME```
+***
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
