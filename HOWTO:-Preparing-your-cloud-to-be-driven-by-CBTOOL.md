@@ -20,7 +20,7 @@
    h) The name of an already existing network, obtained with the command ```nova network-list```. **If the network name is other than "private"**, please add the following entries to your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
 
 ***
-       ```_[USER-DEFINED : CLOUDOPTION_MYOPENSTACK]_```
+       _```[USER-DEFINED : CLOUDOPTION_MYOPENSTACK]```_
 
        ```OSK_NETID = OPENSTACK NETWORK NAME``` 
 
