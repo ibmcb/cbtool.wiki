@@ -19,7 +19,7 @@
 (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q15)
 16. [I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! Please make sure that the network "private" can be found VMC NNNN**](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q16)
 17. [I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! None of the image ids used by any VM "role" were detected in this OpenStack cloud. Please register at least one of the following images:...**](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q17)
-
+18. [Can I use CBTOOL with OpenStack's "Nova Fake Driver"?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q17)  
 ***
 ***
 ***
@@ -259,4 +259,17 @@ PROV_NETNAME = Name of the OpenStack Network
 ***
 **Q17**: <a name="q17"/> I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! None of the image ids used by any VM "role" were detected in this OpenStack cloud. Please register at least one of the following images:...**
 
-A17: One of the main attributes of a VM role, as explained the [CBTOOL Key Concepts] (https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts) is its mapping to a cloud-specific image identifier (imageid). For instance, the VM with the role "DB2" is mapped to a particular imageid in OpenStack. The default role-to-imageid mapping is done ```~/cbtool/configs/templates/_openstack```, in the [VM_TEMPLATES : OSK_CLOUDCONFIG] section (please note that this mapping is always cloud-specific). You need to have at least one of the image identifiers listed there already present in your OpenStack cloud (a novaclient command like ```nova image-list``` will show the list of the already present image identifiers). If you wish to change the image identifiers (i.e., you want to point any VM role to a different image identifier), you can do so by adding a [VM_TEMPLATES : OSK_CLOUDCONFIG] section to your own [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) .
+A17: One of the main attributes of a VM role, as explained the [CBTOOL Key Concepts] (https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts) is its mapping to a cloud-specific image identifier (imageid). For instance, the VM with the role "DB2" is mapped to a particular imageid in OpenStack. The default role-to-imageid mapping is done ```~/cbtool/configs/templates/_openstack```, in the [VM_TEMPLATES : OSK_CLOUDCONFIG] section (please note that this mapping is always cloud-specific). You need to have at least one of the image identifiers listed there already present in your OpenStack cloud (a novaclient command like ```nova image-list``` will show the list of the already present image identifiers). If you wish to change the image identifiers (i.e., you want to point any VM role to a different image identifier), you can do so by adding a [VM_TEMPLATES : OSK_CLOUDCONFIG] section to your own [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5).
+
+***
+**Q18**: <a name="q18"/> Can I use CBTOOL with OpenStack's "Nova Fake Driver"?**
+
+A18: Yes. When using the OpenStack Nova Fake Driver, CBTOOL needs to be instructed to forfeit the execution of any steps beyond the number 5 (as shown in the [Deployment Detailed Timeline](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps)). After all, there will be no actual VM to connect to, and thus the checking of the boot ending, the upload of a copy of the code, and the generic and application startup processes cannot be performed. To this end, execute the following commands:
+
+```cldalter vm_defaults check_boot_complete wait_for_0```
+
+```cldalter vm_defaults transfer_files False```
+
+```cldalter vm_defaults run_generic_scripts False```
+
+With these commands in place, CBTOOL will basically issue a provisioning request to nova-api, wait until the instance state is "ACTIVE", and the consider the provisioning done.
