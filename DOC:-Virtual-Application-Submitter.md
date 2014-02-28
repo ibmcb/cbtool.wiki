@@ -1,4 +1,4 @@
-* Virtual Application Submitter (VAS or “Submitter”) deployments are carried out by "Virtual Application Submitter Daemons", spawned by the CBTOOL API server. More details can be found [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps).
+* **_Virtual Application Submitter**_ deployments are carried out by "Virtual Application Submitter Daemons", spawned by the CBTOOL API server. More details can be found [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps).
 
 * CBTOOL decides which VApps to create, based on a **_Virtual Application Submitter template_** ( _Configuration Object_ [AIDRS_TEMPLATES]), and spawns a new "Virtual Application Daemon" to each new VApp. The list of template attributes can be inspected with the command ```patternshow (vas pattern)```.
 
