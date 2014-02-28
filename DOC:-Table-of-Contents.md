@@ -4,23 +4,25 @@
 
 3. [Configuration (Global) Objects](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects)
 
-4. [Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)
+4. [Virtual Machines](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)
 
-5. [Virtual Application Submitters](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Submitter)
+5. [Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)
 
-6. [Experimental Capabilities](https://github.com/ibmcb/cbtool/wiki/DOC:-Experimental-Capabilities)
+6. [Virtual Application Submitters](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Submitter)
 
-7. [Architecture Layers](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-Layers)
+7. [Experimental Capabilities](https://github.com/ibmcb/cbtool/wiki/DOC:-Experimental-Capabilities)
 
-8. [Supported Clouds](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds)
+8. [Architecture Layers](https://github.com/ibmcb/cbtool/wiki/DOC:-Architecture-Layers)
 
-9. [Supported Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications)
+9. [Supported Clouds](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds)
 
-10. [Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)
+10. [Supported Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications)
 
-11. [VApp Deployment Detailed Timeline](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps)
+11. [Detailed Architecture](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)
 
-12. [Performance Metrics Collection](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection)
+12. [VApp Deployment Detailed Timeline](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps)
+
+13. [Performance Metrics Collection](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection)
 
 13. [Logging](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging)
 
