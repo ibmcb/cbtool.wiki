@@ -1,29 +1,43 @@
-* **_Virtual Application_** (VApp) deployments are carried out by "Virtual Application Daemons", spawned by the CBTOOL API server. More details can be found [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps).
+* **_Virtual Machine_** (VM) deployments can be carried by one of the following components: the main CBTOOL Orchestration Node (in case of VMs deployed explicitly by the CLI, in synchronous/blocking mode), by a "Virtual Machine daemon" (in case of VMs deployed explicitly by the CLI, but in asynchronous/non-blocking mode) or by _Virtual Application Daemons_ or _Virtual Application Submitter daemons_ (always explicitly). 
 
-* CBTOOL decides which VMs to create, based on a **_Virtual Application template_** ( _Configuration Object_ [AI_TEMPLATE]), and instructs the cloud to carry out the creation. The list of template attributes can be inspected with the command ```typeshow (vapp type)```.
+* CBTOOL decides which parameters need to be sent to the cloud based on a **_Virtual Machine template_** ([_Configuration Object_](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects) [VM_TEMPLATES]). The list of template attributes can be inspected with the command ```roleshow (role type)```.
 
-* ![example typeshow](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/typeshow.png)
+* **_Virtual Machine templates_** are defined by supplying at least three key attributes on a “template” file (more optional attributes can be added).
 
-* **_Virtual Application templates_** are defined by supplying at least nine key attributes on a “template” file (more optional attributes can be added).
+1. A VM ```role```, typically a function performed by the VM within the _Virtual Application_. The VM role is an internal abstraction used extensively by CBTOOL, and has to be mapped to a set of (subsequent) cloud-specific attributes.
 
-1. A list of VM ```roles``` within the VApp, including the number of VMs per ```role```. The list of role attributes can be inspected with the command ```roleshow (vm role)```.
-![example roleshow](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/roleshow.png).
+2. An image identifier (```imageid1```). This parameter used by CBTOOL to decide, upon the instantiation of a new VM with a certain role, which cloud-specific VM image identifier should be supplied to the cloud.
 
-2. Identification of the VM ```role``` running the load generating process used by the actual benchmark the VApp is associated to.
-3. Identification of the VM ```role``` running the _Load Manager_.
-4. Identification of the VM ```role``` running the _Metrics Collector_.
-5. A list of scripts to be run at the VApp’s deployment.
-6. A list of scripts to be run at the beginning of each new _Load Duration_ period (with a new _Load Level_).
-7. The name of the script to be run to start the load generating process.
-8. A random distribution for the _Load Level_. Possible distributions (in addition to fixed values, evidently) are: "exponential" (e.g., exponentialI50IXI10I1000), "uniform" (e.g., uniformIXIXI100I200), "gamma" (e.g.,gammaI50I20I10I1000) and "normal" (e.g., normalI50I20I10I1000).
-9. A random distribution for the _Load Duration_. Same as above.
+3. An instance ```size```, a cloud-specific identifier to a certain amount of hypervisor resources that the defined VM image will get upon instantiation.
 
-* After the VMs are booted, CBTOOL logins on each VM through SSH, configures the applications and starts a _Load Manager_ daemon in one of the VMs (one of the VMs in a VApp is designated to be the "Load Manager" for the whole VApp). At this point, _management metrics_ (e.g., image creation time, boot time) are collected directly from the cloud management platform.
+* CBTOOL and SSH KEYS
 
-![Vapp Deployment](https://raw.github.com/ibmcb/cbtool/master/docs/figures/vapp_deployment.png)
+1. After CBTOOL determines a VM is fully booted, it has to login on each VM through SSH, in order to configures the basic VM Operating System resource data collection and (in case of VMs that are part of a _Virtual Application_) and applications.
 
-* During the whole VApp lifecycle, application (e.g. latency, throughput) performance and OS resource usage (e.g., CPU and Memory usage, disk throughput, network bandwidth) - grouped under the moniker _runtime metrics_ - are collected and stored. If the cloud allows direct access to the hosts, their OS resource usage metrics are also collected.
+2. To perform the SSH login, CBTOOL uses the username (it has to be a user other than root) defined by the parameters ```login``` and a private SSH key defined in ```ssh_key_name```. You can check the current value of these parameters with the command ```cldshow vm_defaults```. Despite being part of the [_Configuration Object_](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects)  [VM_DEFAULTS], these values are read from the section [USER-DEFINED : CLOUDOPTION_XYZ ] on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5).
 
-![Vapp Execution](https://raw.github.com/ibmcb/cbtool/master/docs/figures/vapp_execution.png)
+3. This means that the public part of the SSH key has to be injected on the VM, inside the file /home/USERNAME EQUALS VALUE OF THE LOGIN PARAMETER DEFINED IN THE CBTOOL CONFIGURATION FILE/.ssh/authorized_keys. The SSH key injection capabilities vary wildly from cloud to cloud, and while [preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud), there are 3 possible courses of action:
+    
+    a) Your cloud takes care of injecting the appropriate public SSH into your VM during the boot process,
+       taking care of writing the key to appropriate ```authorized_keys``` file belonging to the defined user.
+       This is a very rare scenario, since it typically requires full support for cloud-init and the editing of
+       /etc/cloud/cloud.cfg file to indicate which user should receive the injected key. If your cloud is in
+       this category, the values of the parameters *_KEY_NAME and *_SSH_KEY_NAME (e.g., OSK_KEY_NAME and 
+       OSK_SSH_KEY_NAME) should be the same.
 
-* A VApp can be removed automatically or explicitly.
+    b) Your cloud takes care of injecting the appropriate public SSH into your VM during the boot process, but
+       only does that for the root user. If that is the case, then boot a VM, let the key defined in *_KEY_NAME
+       (e.g., OSK_KEY_NAME) get injected for the root user, and then manually copy the contents of the keys file
+       (/root/.ssh/authorized_keys) to /home/USERNAME EQUALS VALUE OF THE LOGIN PARAMETER DEFINED IN THE CBTOOL
+       CONFIGURATION FILE/.ssh/authorized_keys. When the script ```~/cbtool/scripts/common/cb_cleanup.sh``` 
+       is run, before capturing the VM, this action (copying the contents of the root's key file) is done
+       automatically. If your cloud is in this category, then the values of the parameters *_KEY_NAME and
+      *_SSH_KEY_NAME (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME) can be the same.
+
+     c) Your cloud does not support any kind of key injection. If that is the case, then boot a VM, manually 
+        scp the key file to the appropriate directory (/home/USERNAME EQUALS VALUE OF THE LOGIN PARAMETER
+        DEFINED IN THE CBTOOL CONFIGURATION FILE/.ssh/authorized_keys), perform all other steps described in
+        [preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud) and just capture the VM. If your cloud in this category
+        then ** the value of the parameter *_KEY_NAME (e.g., OSK_KEY_NAME) simply does not matter **. CBTOOL
+        will just use the private key file name defined in *_SSH_KEY_NAME (e.g., OSK_SSH_KEY_NAME) to login
+        on the VMs.
