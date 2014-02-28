@@ -15,7 +15,7 @@
 5. A list of scripts to be run at the VApp’s deployment.
 6. A list of scripts to be run at the beginning of each new _Load Duration_ period (with a new _Load Level_).
 7. The name of the script to be run to start the load generating process.
-8. A random distribution for the _Load Level_.
+8. A random distribution for the _Load Level_. Possible distributions (in addition to fixed values, evidently) are: "exponential"(mean), "uniform"(min, max), "gamma"(mean,stdev) and "normal"(mean, stdev)
 9. A random distribution for the _Load Duration_.
 
 * After the VMs are booted, CBTOOL logins on each VM through SSH, configures the applications and starts a _Load Manager_ daemon in one of the VMs (one of the VMs in a VApp is designated to be the "Load Manager" for the whole VApp). At this point, _management metrics_ (e.g., image creation time, boot time) are collected directly from the cloud management platform.
