@@ -4,9 +4,9 @@
 
 * **_Virtual Machine templates_** are defined by supplying at least three key attributes on a “template” file (more optional attributes can be added).
 
-1. A VM ```role```, typically a function performed by the VM within the _Virtual Application_. The VM role is an internal abstraction used extensively by CBTOOL, and has to be mapped to a set of (subsequent) cloud-specific attributes.
+1. A VM ```role```, typically a function performed by the VM within a given _Virtual Application_ type. The VM role is an internal abstraction used extensively by CBTOOL, and has to be mapped to a set of (subsequent) cloud-specific attributes.
 
-2. An image identifier (```imageid1```). This parameter used by CBTOOL to decide, upon the instantiation of a new VM with a certain role, which cloud-specific VM image identifier should be supplied to the cloud.
+2. An image identifier (```imageid1```). This parameter is used by CBTOOL to decide, upon the instantiation of a new VM with a certain role, which cloud-specific VM image identifier should be supplied to the cloud.
 
 3. An instance ```size```, a cloud-specific identifier to a certain amount of hypervisor resources that the defined VM image will get upon instantiation.
 
