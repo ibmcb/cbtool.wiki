@@ -23,7 +23,7 @@
 
 * Cleanup the VM image before capturing ```~/cbtool/scripts/common/cb_cleanup.sh ```
 
-* Capture the VM. Name the capture image after [one or more VM roles](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines). For instance, we will use this image to override the default image identifier for the role ```tinyvm``` and will use the same image identifier to define a new role ```mynewvmrole```.
+* Capture the VM. Give the image name a name that we will use later on the specification of [one or more VM roles](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines). For instance, we will use this image to override the default image identifier for the role ```tinyvm``` and will use the same image identifier to define a new role ```mynewvmrole```.
 
 ### STEP 2 (Back to the CBTOOL's Orchestrator Node) - Edit your private configuration and execute some changes. 
 1. Comment out the line ```STARTUP_CLOUD = MYSIMCLOUD``` (we don't want the simulated cloud "TESTCLOUD" to be automatically attached to the experiment whenever we run the CLI). Then remove the comments from the line ```STARTUP_CLOUD = MYOPENSTACK```
