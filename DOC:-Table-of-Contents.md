@@ -4,7 +4,7 @@
 
 3. [Configuration (Global) Objects](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects)
 
-4. [Virtual Machines](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)
+4. [Virtual Machines](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines)
 
 5. [Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)
 
