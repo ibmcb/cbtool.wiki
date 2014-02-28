@@ -19,9 +19,13 @@ The metrics collected by CloudBench can be divided in three broad categories:
 **3 OS resource usage metrics** (processor, memory, disk, network):
 * Relevant to correlate certain cloud operation patterns, either certain _management operations_ or application execution at a certain load level, to specific OS resource usage patterns. 
 * Each _Virtual Application_ has a VM that is designated _Metric Aggregator_.
-* Each VM on a VApp has its own set of “probes” (represented by the “gmond” process), collecting data continuously.
-* The data is then sent to the _Metric Aggregator_, which in turn writes it to the metric store.
+* The collection is done leveraging heavily the [Ganglia Monitoring System](http://ganglia.sourceforge.net).
+* Each VM on a _Virtual Application_ has its own set of “probes” (represented by the “gmond” process, configured with one [send channel](http://sourceforge.net/apps/trac/ganglia/wiki/ganglia_quick_start)), collecting data continuously.
+* One of the VMs on _Virtual Application_, the one with designated as _Metric Aggregator_ in the [_Virtual Application_ template_](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment), runs two daemons. One is Ganglia's gmond, configured with one [receive channel] ((http://sourceforge.net/apps/trac/ganglia/wiki/ganglia_quick_start)), working effectively as an aggregator for the OS metrics produced by all VMs on the _Virtual Application_). The second is a python-based Ganglia gmetad, which has a plugin for MongoDB, that periodically writes the data in the CBTOOL's _Metric Store_.
 
 ![Vapp Deployment](https://raw.github.com/ibmcb/cbtool/master/docs/figures/metrics_collection.png)
 
-Host OS Metrics collection
+## Host OS Metrics collection
+* This is evidently only possible for clouds where an external user has visibility of the compute nodes. For instance, OpenStack and CloudStack clouds would allow collection from the Host OS resource usage.
+* The Ganglia configuration has to be similar to the one described above for the VMs within a _Virtual Application_: one gmond per Compute Node wit one [send channel](http://sourceforge.net/apps/trac/ganglia/wiki/ganglia_quick_start)), plus one gmond on one of the node (e.g., the Controller Node), with one send and one receive channel. This node will be HOST OS usage metrics aggregator. 
+* The CBTOOL orchestration node needs to be able to establish a network connection to the HOST OS usage metrics aggregator.
