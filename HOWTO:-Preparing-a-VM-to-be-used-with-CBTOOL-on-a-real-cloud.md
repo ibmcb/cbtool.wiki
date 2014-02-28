@@ -9,7 +9,7 @@
    5. The VMs can access the _Object Store_, _Log Store_ and _Metric Store_ (normally running on the CBTOOL Orchestrator Node). The actual port numbers used by each store are printed out at the beginning of the execution of the CLI. Being CBONIP the IP of the CBTOOL Orchestration Node, and OSP, LSP and MSP the ports of the three stores, execute (on the VM obviously), execute ```export CBONIP=<IP ADDRESS HERE>; export OSP=6379; export LSP=5114; export MSP=27017``` 
 ```nc -z $CBONIP $OSP && nc -z -u $CBONIP $LSP && nc -z $CBONIP MSP; echo $? ```
 
-* **PLEASE DONT FORGET TO READ THE SECTION [CBTOOL and SSH KEYS](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh).
+* **PLEASE DONT FORGET TO READ THE SECTION [CBTOOL and SSH KEYS](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh).**
 
 ### STEP 1 Select one of the running VMs to be used as a base image for CBTOOL workloads :
 **Important: If you installed the CBTOOL Orchestrator Node on a VM, you will need ate least one additional image for to hold the binaries required by the multiple VM [roles](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects#wiki-vapp) for each of the supported [_Virtual Applications_](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications) . You cannot use the same image for both the Orchestrator Node and _Virtual Applications_. Evidently, you can use the Orchestrator Node image as the base for _Virtual Applications_ images**
