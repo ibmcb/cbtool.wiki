@@ -2,7 +2,7 @@
 To run an experiment, just create a text file named after experiment in ```~/cbtool/traces```, containing the list of commands just as the ones described here. 
 Then, execute the CLI with the ```--trace``` option (e.g., ```~/cbtool/cb --soft_reset --trace traces/exp1.txt```)
 
-### EXPERIMENT 1 - Just deploy single VMs (without any application running).
+### EXPERIMENT 1 - Just deploy single [VMs](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines) (without any application running).
 
 The following experiment file will create three VMs on an OpenStack cloud, without generating any application load on it. It is highly useful to "unit test" a) VM deployment on the cloud, b) OS resource usage collection and c) VM termination on the cloud.
 
