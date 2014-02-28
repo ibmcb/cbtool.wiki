@@ -21,11 +21,26 @@ The metrics collected by CloudBench can be divided in three broad categories:
 * Each _Virtual Application_ has a VM that is designated _Metric Aggregator_.
 * The collection is done leveraging heavily the [Ganglia Monitoring System](http://ganglia.sourceforge.net).
 * Each VM on a _Virtual Application_ has its own set of “probes” (represented by the “gmond” process, configured with one [send channel](http://sourceforge.net/apps/trac/ganglia/wiki/ganglia_quick_start)), collecting data continuously.
-* One of the VMs on _Virtual Application_, the one with designated as _Metric Aggregator_ in the [_Virtual Application_ template_](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment), runs two daemons. One is Ganglia's gmond, configured with one [receive channel] ((http://sourceforge.net/apps/trac/ganglia/wiki/ganglia_quick_start)), working effectively as an aggregator for the OS metrics produced by all VMs on the _Virtual Application_). The second is a python-based Ganglia gmetad, which has a plugin for MongoDB, that periodically writes the data in the CBTOOL's _Metric Store_.
+* One of the VMs on _Virtual Application_, the one with designated as _Metric Aggregator_ in the [_Virtual Application_ template_](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment), runs two daemons. One is Ganglia's gmond, configured with one [receive channel] ((http://sourceforge.net/apps/trac/ganglia/wiki/ganglia_quick_start)) (in addition to the send channel), working effectively as an aggregator for the OS metrics produced by all VMs on the _Virtual Application_). The second is a python-based Ganglia gmetad, which has a plugin for MongoDB, that periodically writes the data in the CBTOOL's _Metric Store_.
 
-![Vapp Deployment](https://raw.github.com/ibmcb/cbtool/master/docs/figures/metrics_collection.png)
+![CBTOOL METRICS COLLECTION](https://raw.github.com/ibmcb/cbtool/master/docs/figures/metrics_collection.png)
 
 ## Host OS Metrics collection
 * This is evidently only possible for clouds where an external user has visibility of the compute nodes. For instance, OpenStack and CloudStack clouds would allow collection from the Host OS resource usage.
-* The Ganglia configuration has to be similar to the one described above for the VMs within a _Virtual Application_: one gmond per Compute Node wit one [send channel](http://sourceforge.net/apps/trac/ganglia/wiki/ganglia_quick_start)), plus one gmond on one of the node (e.g., the Controller Node), with one send and one receive channel. This node will be HOST OS usage metrics aggregator. 
+* The Ganglia configuration should be similar to the one described above for the VMs within a _Virtual Application_: one gmond per Compute Node with one [send channel](http://sourceforge.net/apps/trac/ganglia/wiki/ganglia_quick_start)), plus one gmond on one of the node (e.g., the Controller Node), with one send and one receive channel. This node will be HOST OS usage metrics aggregator. 
 * The CBTOOL orchestration node needs to be able to establish a network connection to the HOST OS usage metrics aggregator.
+![HOST OS METRICS COLLECTION](host_os_metrics_collection.png)
+
+For illustrative purposes, here follows an example using OpenStack.
+1. Make sure that you have the parameters ```DISCOVER_HOSTS = $True`` on the section [VMC_DEFAULTS : OSK_CLOUDCONFIG] on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5).
+2. Make sure that you your private configuration file has also the following parameters:
+```
+[MON_DEFAULTS : OSK_CLOUDCONFIG]
+HOSTNAME = IP ADDRESS OF THE HOST OS USAGE METRICS AGGREGATOR
+COLLECTOR_AGGREGATOR_HOST_ADDRESS = IP ADDRESS OF THE HOST OS USAGE METRICS AGGREGATOR
+COLLECT_FROM_HOST = $True
+ ```
+
+3. Make sure that the IP addresses reported by the command ```hostlist``` (run on CBTOOL CLI) and ```nc IP ADDRESS OF THE HOST OS USAGE METRICS AGGREGATOR 8649 | grep "HOST NAME"``` are the same. They need to be same, otherwise CBTOOL will not be able to correlate the reported metrics to the hosts that it discovered during the cloud initial attachment.
+
+4. If everything was configured correctly, then the command ```monlist HOST``` should report metric samples being collected. Alternative, you can look at the metrics on the "Dashboard" tab ("Host Performance" item) on the [GUI](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
