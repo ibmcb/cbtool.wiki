@@ -21,7 +21,7 @@ The following experiment file will create three VMs on an OpenStack cloud, witho
     exit
 
 ### EXPERIMENT 2 - Variable VM Arrival Rate
-Deploy a "nullworkload" (i.e., VApp with a single VM that does nothing) to test a *single* host's ability to instantiate VMs arriving with an increasing higher arrival rate. Rates used a 10, 20, 50, 100 and 200 VMs/h.
+Deploy a "nullworkload" (i.e., [VApp](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Submitter)  with a single VM that does nothing) to test a *single* host's ability to instantiate VMs arriving with an increasing higher arrival rate. Rates used a 10, 20, 50, 100 and 200 VMs/h.
 
     cldattach osk TESTOPENSTACK
     expid exp2
