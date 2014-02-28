@@ -7,8 +7,8 @@
 1. A _Virtual Application_ ```type```. The list of _Virtual Application_ types can be inspected with the command ```typeshow (vapp type)```.
 
 2. Maximum number of individual _Virtual Application_ instances that can be instantiated by a single instance of a _Virtual Application Submitter_ (```max_ais```).
-3. The time between the deployment of two _Virtual Application_ instances (```wait```).
-4. The time that deployed _Virtual Application_ instance is allowed to run before being automatically removed by the _Virtual Application Submitter_ (```wait```).
+3. The time between the deployment of two _Virtual Application_ instances (```iait```).
+4. The time that deployed _Virtual Application_ instance is allowed to run before being automatically removed by the _Virtual Application Submitter_ (```lifetime```).
 5. A random distribution for the _Load Level_. Possible distributions (in addition to fixed values, evidently) are: "exponential"(mean), "uniform"(min, max), "gamma"(mean,stdev) and "normal"(mean, stdev)
 6. A random distribution for the _Load Duration_.
 
