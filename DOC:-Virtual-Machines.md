@@ -18,7 +18,7 @@
 
 3. This means that the public part of the SSH key has to be injected on the VM, inside the file /home/USERNAME EQUALS VALUE OF THE LOGIN PARAMETER DEFINED IN THE CBTOOL CONFIGURATION FILE/.ssh/authorized_keys. The SSH key injection capabilities vary wildly from cloud to cloud, and while [preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud), there are 3 possible courses of action:
     
-    a) Your cloud takes care of injecting the appropriate public SSH into your VM during the boot process,
+    a) Your cloud is able of injecting the appropriate public SSH into your VM during the boot process,
        taking care of writing the key to appropriate ```authorized_keys``` file belonging to the defined user.
        This is a very rare scenario, since it typically requires full support for cloud-init and the editing of
        /etc/cloud/cloud.cfg file to indicate which user should receive the injected key. If your cloud is in
