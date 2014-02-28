@@ -38,6 +38,6 @@
         scp the key file to the appropriate directory (/home/USERNAME EQUALS VALUE OF THE LOGIN PARAMETER
         DEFINED IN THE CBTOOL CONFIGURATION FILE/.ssh/authorized_keys), perform all other steps described in
         [preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud) and just capture the VM. If your cloud in this category
-        then ** the value of the parameter X_KEY_NAME (e.g., OSK_KEY_NAME) simply does not matter **. CBTOOL
+        then **the value of the parameter X_KEY_NAME (e.g., OSK_KEY_NAME) simply does not matter**. CBTOOL
         will just use the private key file name defined in X_SSH_KEY_NAME (e.g., OSK_SSH_KEY_NAME) to login
         on the VMs.
