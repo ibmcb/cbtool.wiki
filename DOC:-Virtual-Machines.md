@@ -22,7 +22,7 @@
        taking care of writing the key to appropriate ```authorized_keys``` file belonging to the defined user.
        This is a very rare scenario, since it typically requires full support for cloud-init and the editing of
        /etc/cloud/cloud.cfg file to indicate which user should receive the injected key. If your cloud is in
-       this category, the values of the parameters _KEY_NAME and _SSH_KEY_NAME (e.g., OSK_KEY_NAME and 
+       this category, the values of the parameters X_KEY_NAME and X_SSH_KEY_NAME (e.g., OSK_KEY_NAME and 
        OSK_SSH_KEY_NAME) [**MUST** be the same](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12).
 
     b) Your cloud takes care of injecting the appropriate public SSH into your VM during the boot process, but
@@ -31,13 +31,13 @@
        (/root/.ssh/authorized_keys) to /home/USERNAME EQUALS VALUE OF THE LOGIN PARAMETER DEFINED IN THE CBTOOL
        CONFIGURATION FILE/.ssh/authorized_keys. When the script ```~/cbtool/scripts/common/cb_cleanup.sh``` 
        is run, before capturing the VM, this action (copying the contents of the root's key file) is done
-       automatically. If your cloud is in this category, then the values of the parameters *_KEY_NAME and
-      *_SSH_KEY_NAME (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME) [**CAN** be the same](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12).
+       automatically. If your cloud is in this category, then the values of the parameters X_KEY_NAME and
+      X_SSH_KEY_NAME (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME) [**CAN** be the same](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12).
 
      c) Your cloud does not support any kind of key injection. If that is the case, then boot a VM, manually 
         scp the key file to the appropriate directory (/home/USERNAME EQUALS VALUE OF THE LOGIN PARAMETER
         DEFINED IN THE CBTOOL CONFIGURATION FILE/.ssh/authorized_keys), perform all other steps described in
         [preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud) and just capture the VM. If your cloud in this category
-        then ** the value of the parameter *_KEY_NAME (e.g., OSK_KEY_NAME) simply does not matter **. CBTOOL
-        will just use the private key file name defined in *_SSH_KEY_NAME (e.g., OSK_SSH_KEY_NAME) to login
+        then ** the value of the parameter X_KEY_NAME (e.g., OSK_KEY_NAME) simply does not matter **. CBTOOL
+        will just use the private key file name defined in X_SSH_KEY_NAME (e.g., OSK_SSH_KEY_NAME) to login
         on the VMs.
