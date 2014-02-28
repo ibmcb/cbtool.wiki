@@ -26,7 +26,7 @@
        OSK_SSH_KEY_NAME) [**MUST** be the same](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12).
 
     b) Your cloud takes care of injecting the appropriate public SSH into your VM during the boot process, but
-       only does that for the root user. If that is the case, then boot a VM, let the key defined in *_KEY_NAME
+       only does that for the root user. If that is the case, then boot a VM, let the key defined in X_KEY_NAME
        (e.g., OSK_KEY_NAME) get injected for the root user, and then manually copy the contents of the keys file
        (/root/.ssh/authorized_keys) to /home/USERNAME EQUALS VALUE OF THE LOGIN PARAMETER DEFINED IN THE CBTOOL
        CONFIGURATION FILE/.ssh/authorized_keys. When the script ```~/cbtool/scripts/common/cb_cleanup.sh``` 
