@@ -11,7 +11,7 @@
 
 * **OPTIONAL, just for Clouds that do not support SSH key injection (e.g., IBM older SCP versions)**. Create a SSH key for the selected user (e.g., ssh-keygen -t rsa as the selected user), add the public part for the file ~/.ssh/authorized_keys (don't forget to chmod 600 ~/.ssh/authorized_keys) and copy (e.g., scp) both the private and public part from the VM to the CBTOOL's Orchestrator Node, on ```~/cbtool/credentials``` directory.
 
-### STEP 2 Select one of the running VMs to be used as a base image for CBTOOL workloads :
+### STEP 1 Select one of the running VMs to be used as a base image for CBTOOL workloads :
 **Important: If you installed the CBTOOL Orchestrator Node on a VM, you will need ate least one additional image for to hold the binaries required by the multiple VM [roles](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects#wiki-vapp) for each of the supported [_Virtual Applications_](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications) . You cannot use the same image for both the Orchestrator Node and _Virtual Applications_. Evidently, you can use the Orchestrator Node image as the base for _Virtual Applications_ images**
 
 * The procedure is very similar to the one used to install the code for the CBTOOL Orchestrator Node. The tool's code needs to be installed on each VM image that will be used by CBTOOL. As non-root (e.g., _cbuser_) clone the code repository on the VM with 
@@ -25,7 +25,7 @@
 
 * Capture the VM. Name the capture image after the VM role. For instance, mynewvmrole.
 
-### STEP 1 (Back to the CBTOOL's Orchestrator Node) - Edit your private configuration and execute some changes. 
+### STEP 2 (Back to the CBTOOL's Orchestrator Node) - Edit your private configuration and execute some changes. 
 1. Comment out the line ```STARTUP_CLOUD = MYSIMCLOUD``` (we don't want the simulated cloud "TESTCLOUD" to be automatically attached to the experiment whenever we run the CLI). Then remove the comments from the line ```STARTUP_CLOUD = MYOPENSTACK```
 
 2. Alter the appropriate section corresponding to the cloud model that intend to use. For instance, to use CBTOOL with an OpenStack cloud, alter these configuration parameters (replace everything between <>, including the symbols):
@@ -45,7 +45,7 @@
 
 ***
 
-### STEP 2 - Execute the CLI forcing a re-read of the configuration file ```cb --soft_reset``` (--hard_reset could also be used).
+### STEP 3 - Execute the CLI forcing a re-read of the configuration file ```cb --soft_reset``` (--hard_reset could also be used).
 
 ![First OpenStack cloud attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_openstack_cloud_attach.png)
 
