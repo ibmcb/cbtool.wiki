@@ -15,7 +15,7 @@
 
    f) The name of user already existing on the VM images that CBTOOL will use to login on these (OSK_LOGIN)
 
-   g) Just repeat the key name from item c). [It is complicated :-)](https://github.com/ibmcb/cbtool/wiki/FAQ) (OSK_SSH_KEY_NAME)
+   g) Just repeat the key name from item c). [It is complicated :-)](https://github.com/ibmcb/cbtool/wiki/FAQ) (OSK_SSH_KEY_NAME). [It can be really complicated :-)](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines)
 
    h) The name of an already existing network, obtained with the command ```nova network-list```. **If the network name is other than "private"**, please add the following entries to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
 
