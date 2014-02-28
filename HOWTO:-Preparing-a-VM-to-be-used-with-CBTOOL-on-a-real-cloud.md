@@ -41,6 +41,7 @@
     OSK_LOGIN = cbuser                                         # The username that logins on the VMs
 
     [VM_TEMPLATES : OSK_CLOUDCONFIG]
+    TINYVM = size:m1.small, imageid1:mynewvmrole
     MYNEWVMROLE = size:m1.large, imageid1:mynewvmrole
 
 ***
