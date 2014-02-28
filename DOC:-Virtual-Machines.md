@@ -10,7 +10,7 @@
 
 3. An instance ```size```, a cloud-specific identifier to a certain amount of hypervisor resources that the defined VM image will get upon instantiation.
 
-* <a name="ssh"/>## **CBTOOL and SSH KEYS**
+* ## **<a name="ssh"/>CBTOOL and SSH KEYS**
 
 1. After CBTOOL determines that a VM is fully booted, it has to login on each VM through SSH, in order to configure the basic VM Operating System resource data collection and (in case of VMs that are part of a _Virtual Application_) applications.
 
