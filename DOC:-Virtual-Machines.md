@@ -12,7 +12,7 @@
 
 * ## **CBTOOL and SSH KEYS**
 
-1. After CBTOOL determines that a VM is fully booted, it has to login on each VM through SSH, in order to configures the basic VM Operating System resource data collection and (in case of VMs that are part of a _Virtual Application_) and applications.
+1. After CBTOOL determines that a VM is fully booted, it has to login on each VM through SSH, in order to configure the basic VM Operating System resource data collection and (in case of VMs that are part of a _Virtual Application_) applications.
 
 2. To perform the SSH login, CBTOOL uses the username (it has to be a user other than root) defined by the parameters ```login``` and a private SSH key defined in ```ssh_key_name```. You can check the current value of these parameters with the command ```cldshow vm_defaults```. Despite being part of the [_Configuration Object_](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects)  [VM_DEFAULTS], these values are read from the section [USER-DEFINED : CLOUDOPTION_XYZ ] on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5).
 
