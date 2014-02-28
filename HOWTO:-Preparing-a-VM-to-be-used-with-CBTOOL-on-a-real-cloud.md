@@ -44,7 +44,7 @@
     TINYVM = size:m1.small, imageid1:CAPTURED IMAGE NAME
     MYNEWVMROLE = size:m1.large, imageid1:CAPTURED IMAGE NAME
 
-Confused by the fact we have the same image identifier for two different roles? Don't be, it will become more clear when describing _Virtual Applications_.
+Confused by the fact we have the same image identifier for two different roles? Don't be, it will become more clear when describing [_Virtual Applications_](https://github.com/ibmcb/cbtool/wiki/DOC%3A-Virtual-Application-Deployment/).
 ***
 
 ### STEP 3 - Execute the CLI forcing a re-read of the configuration file ```cb --soft_reset``` (--hard_reset could also be used).
