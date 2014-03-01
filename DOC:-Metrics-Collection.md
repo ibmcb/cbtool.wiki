@@ -43,4 +43,4 @@ COLLECT_FROM_HOST = $True
 
 3. Make sure that the IP addresses reported by the command ```hostlist``` (run on CBTOOL CLI) and ```nc IP ADDRESS OF THE HOST OS USAGE METRICS AGGREGATOR 8649 | grep "HOST NAME"``` (run on the Host OS usage metrics aggregator) are the same. They need to be same, otherwise CBTOOL will not be able to correlate the reported metrics to the hosts that it discovered during the cloud initial attachment.
 
-4. If everything was configured correctly, then the command ```monlist HOST``` should report metric samples being collected. Alternative, you can look at the metrics on the "Dashboard" tab ("Host Performance" item) on the [GUI](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
+4. If everything was configured correctly, then the command ```monlist HOST``` should report metric samples being collected. Alternative, you can look at the metrics on the ["Dashboard" tab] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Monitoring-with-the-Graphical-Environment)
