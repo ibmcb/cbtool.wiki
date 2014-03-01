@@ -29,7 +29,7 @@ The metrics collected by CloudBench can be divided in three broad categories:
 * This is evidently only possible for clouds where an external user has visibility of the compute nodes. For instance, OpenStack and CloudStack clouds would allow collection from the Host OS resource usage.
 * The Ganglia configuration should be similar to the one described above for the VMs within a _Virtual Application_: one gmond per Compute Node with one [send channel](http://sourceforge.net/apps/trac/ganglia/wiki/ganglia_quick_start)), plus one gmond on one of the node (e.g., the Controller Node), with one send and one receive channel. This node will be HOST OS usage metrics aggregator. 
 * The CBTOOL orchestration node needs to be able to establish a network connection to the HOST OS usage metrics aggregator.
-![HOST OS METRICS COLLECTION](host_os_metrics_collection.png)
+![HOST OS METRICS COLLECTION](https://raw.github.com/ibmcb/cbtool/master/docs/figures/host_os_metrics_collection.png)
 
 For illustrative purposes, here follows an example using OpenStack.
 1. Make sure that you have the parameters ```DISCOVER_HOSTS = $True`` on the section [VMC_DEFAULTS : OSK_CLOUDCONFIG] on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5).
