@@ -76,9 +76,9 @@ This second experiment will deploy a single DayTrader VApp on an OpenStack Cloud
     expid exp3
     vmcattach all
     vmclist
-    typealter daytrader load_level=uniformIXIXI1I20
-    typealter daytrader load_duration=90
-    aiattach daytrader
+    typealter ibm_daytrader load_level=uniformIXIXI1I20
+    typealter ibm_daytrader load_duration=90
+    aiattach ibm_daytrader
     waitfor 5h
     aidetach all
     monextract all
@@ -92,15 +92,15 @@ In this experiment, we deploy a DayTrader VApp with fixed load on a single host,
     expid exp4
     vmcattach all
     vmclist
-    typealter daytrader load_level=25
-    typealter daytrader client_daytrader_pref_host=<put the hostname here>
-    typealter daytrader db2_pref_host=<put the hostname here>
-    typealter daytrader was_pref_host=<put the hostname here>
-    aiattach daytrader
+    typealter ibm_daytrader load_level=25
+    typealter ibm_daytrader client_daytrader_pref_host=<put the hostname here>
+    typealter ibm_daytrader db2_pref_host=<put the hostname here>
+    typealter ibm_daytrader was_pref_host=<put the hostname here>
+    aiattach ibm_daytrader
     waitfor 10m
-    aiattach daytrader
+    aiattach ibm_daytrader
     waitfor 10m
-    aiattach daytrader
+    aiattach ibm_daytrader
     waitfor 10m
     aidetach all
     monextract all
