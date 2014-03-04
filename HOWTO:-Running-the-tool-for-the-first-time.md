@@ -16,7 +16,7 @@ At this point you can create some simple simulated VMs with the command vmattach
 
 ![First VM attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_vm_attach.png)
 
-Now try to attach some "Virtual Applications" (VApps). The VApps are internally designated "Application Instances". For instance, here two VApps are added, one "daytrader" and one "hadoop".
+Now try to attach some "Virtual Applications" (VApps). The VApps are internally designated "Application Instances". For instance, here two VApps are added, one "ibm_daytrader" and one "hadoop".
 
 ![First AI attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_ai_attach.png)
 
