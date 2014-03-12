@@ -17,8 +17,6 @@
 
 * After that, run the automated installer, but this time adding an additional parameter to indicate which _[Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications)_ (i.e., workloads) should this VM execute. For now, let's just configure this VM to run the "null workload", the simplest of the supported [Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications) with ```~/cbtool/install --wks nullworkload ```
 
-* To test the installation, start (just this once) the Orchestration Node processes on this VM, with ```~/cbtool/cb --hard_reset exit && echo $? ```
-
 * Cleanup the VM image before capturing ```~/cbtool/scripts/common/cb_prepare_for_capture.sh```. This script will perform, among other activities, a check on the connectivity between this VM and the Orchestration Node.
 
 * Capture the VM. Give the captured image a name that we will use later on the specification of [one or more VM roles](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines). For instance, we will use this image name to override the default image identifier for the role ```tinyvm``` and will use the same image identifier to define a new role ```mynewvmrole```.
