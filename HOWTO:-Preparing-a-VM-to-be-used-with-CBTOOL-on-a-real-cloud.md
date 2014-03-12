@@ -6,8 +6,6 @@
    2. You have a user created there other than root (the default user for the tool is _cbuser_). At this point, CBTOOL uses a single username to connect to the VMs, requiring the same username to be created on all different base images that will be prepared. Make sure that you can perform passwordless sudo with this username within the VM. For instance, ```sudo ls``` should return without any error.
    3. You can perform passwordless ssh logins on the newly created VM from CBTOOL Orchestrator Node, with the private ssh key setup during the [cloud preparation] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL). For instance, a command like ```ssh -i ~/cbtool/credentials/cbkey cbuser@<VM IP ADDRESS> ls``` should return with exit status 0.
    4. The VMs have at least 3 GB of root disk space.
-   5. The VMs can access the _Object Store_, _Log Store_ and _Metric Store_ (normally running on the CBTOOL Orchestrator Node). The actual port numbers used by each store are printed out at the beginning of the execution of the CLI. Being CBONIP the IP of the CBTOOL Orchestration Node, and OSP, LSP and MSP the ports of the three stores, execute (on the VM obviously), execute ```export CBONIP=<IP ADDRESS HERE>; export OSP=6379; export LSP=5114; export MSP=27017``` 
-```nc -z $CBONIP $OSP && nc -z -u $CBONIP $LSP && nc -z $CBONIP $MSP; echo $? ```
 
 * **PLEASE DONT FORGET TO READ THE SECTION [CBTOOL and SSH KEYS](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh).**
 
@@ -21,7 +19,7 @@
 
 * To test the installation, start (just this once) the Orchestration Node processes on this VM, with ```~/cbtool/cb --hard_reset exit && echo $? ```
 
-* Cleanup the VM image before capturing ```~/cbtool/scripts/common/cb_cleanup.sh ```
+* Cleanup the VM image before capturing ```~/cbtool/scripts/common/cb_prepare_for_capture.sh```. This script will perform, among other activities, a check on the connectivity between this VM and the Orchestration Node.
 
 * Capture the VM. Give the captured image a name that we will use later on the specification of [one or more VM roles](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines). For instance, we will use this image name to override the default image identifier for the role ```tinyvm``` and will use the same image identifier to define a new role ```mynewvmrole```.
 
