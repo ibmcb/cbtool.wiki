@@ -53,7 +53,6 @@ Confused by the fact we have the same image identifier for two different roles? 
 ![First OpenStack VM attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_openstack_vm_attach.png)
 
 2. Login on the VM, and run ```cd ~; ~/cbtool/scripts/common/cb_post_boot.sh```. If this returns without any errors, then the image is ready to be used.
-cf
 ![First cb_post_boot execution](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_cb_post_boot_run.png)
 
 If you see the "OK" at the end of the execution, then this image is ready to be used by CBTOOL. 
