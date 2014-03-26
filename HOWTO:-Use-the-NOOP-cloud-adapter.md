@@ -2,7 +2,7 @@
 
 * Taking the [detailed deployment timeline](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps) as a reference, a _Virtual Application_ deployment by CBTOOL with NOOP cloud adapter will just start after step 5.
 
-* Since the VMs are not really instantiated by CBTOOL, the management metrics will contain mock numbers (mostly, 1 second).
+* Since the VMs are not really instantiated by CBTOOL, the [management metrics](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection) will contain mock numbers (mostly, 1 second).
 
 * The NOOP adapter is useful in different situations: a) when testing the scripts for a new Virtual Application being developed, b) when deploying a Virtual Application on bare-metal hosts or c) when deploying a Virtual Application in a cloud that does not have an API that can be called by CBTOOL.
 
