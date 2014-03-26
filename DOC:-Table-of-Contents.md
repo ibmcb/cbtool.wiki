@@ -27,3 +27,5 @@
 13. [Logging](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging)
 
 14. [API Description](https://github.com/ibmcb/cbtool/wiki/DOC:-API-Description)
+
+15. [How to use the "NO OPeration" (NOOP) cloud adapter](https://github.com/ibmcb/cbtool/wiki/DOC:-NOOP-Cloud)
