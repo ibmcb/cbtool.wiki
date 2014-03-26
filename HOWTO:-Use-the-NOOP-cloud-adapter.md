@@ -10,7 +10,7 @@
 
 * Here follows a simple example on how to use CBTOOL with the NOOP cloud adapter to deploy a netperf _Virtual Application_ instance.
 
-   1 Add the following lines to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5).  
+1 Add the following lines to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5).  
 
 ```
    CLOUDOPTION_TESTNOPCLOUD = cldattach nop, vmcattach all
