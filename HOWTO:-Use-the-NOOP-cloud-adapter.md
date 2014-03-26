@@ -23,12 +23,7 @@
    NOP_LOGIN = A USER ALREADY CREATED ON THE VMs/HOSTs WHERE THE APPLICATION WILL BE RUN
 ```
 
-
-
-
-
-
-    2 Manually create/prepare two VMs/Hosts. The CBTOOL automated installer can be helpful in this preparation (for instance, you can run ```~/cbtool/install --wks netperf``` on both VMs/Hosts). Take note of the IPs for the VMs/Hosts.
+2 Manually create/prepare two VMs/Hosts. The CBTOOL automated installer can be helpful in this preparation (for instance, you can run ```~/cbtool/install --wks netperf``` on both VMs/Hosts). Take note of the IPs for the VMs/Hosts.
 
    3 Start CBTOOL (e.g., ```~/cbtool/cb --soft_reset```)
 
