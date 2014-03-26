@@ -12,6 +12,7 @@
 
 1. Add the following lines to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5).  
 
+```
    CLOUDOPTION_TESTNOPCLOUD = cldattach nop, vmcattach all
 
    STARTUP_CLOUD = TESTNOPCLOUD
@@ -23,6 +24,7 @@
    NOP_SSH_KEY_NAME = A KEY ALREADY PRESENT ON THE VMs/HOSTs WHERE THE APPLICATION WILL BE RUN
 
    NOP_LOGIN = A USER ALREADY CREATED ON THE VMs/HOSTs WHERE THE APPLICATION WILL BE RUN
+```
 
 2. Manually create/prepare two VMs/Hosts. The CBTOOL automated installer can be helpful in this preparation (for instance, you can run ```~/cbtool/install --wks netperf``` on both VMs/Hosts). Take note of the IPs for the VMs/Hosts.
 
