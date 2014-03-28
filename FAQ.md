@@ -19,8 +19,8 @@
 (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q15)
 16. [I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! Please make sure that the network "private" can be found VMC NNNN**](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q16)
 17. [I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! None of the image ids used by any VM "role" were detected in this OpenStack cloud. Please register at least one of the following images:...**](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q17)
-18. [Can I use CBTOOL with OpenStack's "Nova Fake Driver"?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q17)  
-
+18. [Can I use CBTOOL with OpenStack's "Nova Fake Driver"?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q18)  
+19. [Can I use CBTOOL to deploy and run _Virtual Applications_ on bare-metal nodes, or even pre-deployed, already running VMs?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q19)  
 ***
 ***
 ***
@@ -274,3 +274,8 @@ A18: Yes. When using the OpenStack Nova Fake Driver, CBTOOL needs to be instruct
 ```cldalter vm_defaults run_generic_scripts False```
 
 With these commands in place, CBTOOL will basically issue a provisioning request to nova-api, wait until the instance state is "ACTIVE", and the consider the provisioning done.
+
+***
+**Q19**: <a name="q19"/> Can I use CBTOOL with OpenStack's "Nova Fake Driver"?**
+
+A19: Yes, in a limited fashion. Please take a look at the [NO Operation cloud adapter](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Use-the-NOOP-cloud-adapter).
