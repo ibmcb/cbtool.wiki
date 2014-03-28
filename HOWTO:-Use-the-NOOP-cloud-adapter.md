@@ -23,12 +23,10 @@
    NOP_LOGIN = A USER ALREADY CREATED ON THE VMs/HOSTs WHERE THE APPLICATION WILL BE RUN
 ```
 
-2 Manually create/prepare two VMs/Hosts. The CBTOOL automated installer can be helpful in this preparation (for instance, you can run ```~/cbtool/install --wks netperf``` on both VMs/Hosts). Take note of the IPs for the VMs/Hosts.
+2 Manually create/prepare two VMs/Hosts. The CBTOOL automated installer can be helpful in this preparation (for instance, you can run ```~/cbtool/install --wks netperf``` on both VMs/Hosts). Take note of the IPs for the VMs/Hosts (e.g., 10.10.0.8 for the VM with the "netserver" _role_ and 10.10.0.7 for the VM with the "netclient" _role_).
 
    3 Start CBTOOL (e.g., ```~/cbtool/cb --soft_reset```)
 
-   4 In CBTOOL cli, add the IPs for the VMs/Hosts into the netperf _Virtual Application_ definition. For instance, a pair of commands like ``typealter netperf netserver_cloud_ips=10.10.0.4``` and ```typealter netperf netclient_cloud_ips=10.10.0.2``` should be used to inform CBTOOL about which IPs it should try to connect to.
-
-   5 At this point, just instantiate a new netperf _Virtual Application_ as you would normally do ```aiattach netperf```
+   4 Supply the IPs for the VMs/Hosts during the new netperf _Virtual Application_ instantiation by adding additional parameters to the command line: ```aiattach netperf netserver_cloud_ips=10.10.0.8,netclient_cloud_ips=10.10.0.7```
 
 * Please not that, before each new ```attach netperf```, a pair of ```typealter``` commands have to be added, in order to have each individual _Virtual Application_ instance being deployed on a different set of IPs.
