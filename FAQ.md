@@ -277,6 +277,6 @@ A18: Yes. When using the OpenStack Nova Fake Driver, CBTOOL needs to be instruct
 With these commands in place, CBTOOL will basically issue a provisioning request to nova-api, wait until the instance state is "ACTIVE", and the consider the provisioning done.
 
 ***
-**Q19**: <a name="q19"/> Can I use CBTOOL with OpenStack's "Nova Fake Driver"?**
+**Q19**: <a name="q19"/> Can I use CBTOOL to deploy and run _Virtual Applications_ on bare-metal nodes, or even pre-deployed, already running VMs?**
 
 A19: Yes, in a limited fashion. Please take a look at the [NO Operation cloud adapter](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Use-the-NOOP-cloud-adapter).
