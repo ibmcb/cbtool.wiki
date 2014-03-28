@@ -32,4 +32,4 @@
 * Please keep in mind that, after an ```aidetach``` in a NOOP cloud, there will be quite a bit of stateful application information left over on the VMs/Hosts. CBTOOL will kill and remove its own processes, but it will
 not remove files/directories/volumes.
 
-* WARNING: Do not attempt to use _Virtual Application Submitter_ (VAppS) with the NOOP cloud. It will evidently  fail, since each new individual _Virtual Application_ (VApp) attachment requires a set of IPs supplied by the user.
+* WARNING: Do not attempt to deploy _Virtual Application Submitter_ (VAppS) on a NOOP cloud. It will evidently  fail, since each new individual _Virtual Application_ (VApp) instantiation requires a set of IPs supplied by the user.
