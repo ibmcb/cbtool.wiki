@@ -55,6 +55,13 @@
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p></td>
     <td>Marcio Silva</td>
   </tr>
+  <tr>
+    <td>NO Operation Cloud<sup>8</sup></td>
+    <td>nop</td>
+    <td>None</td>
+    <td></td>
+    <td>Marcio Silva</td>
+  </tr>
 </table>
 
 Comments:
