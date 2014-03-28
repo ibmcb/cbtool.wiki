@@ -20,7 +20,8 @@
 16. [I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! Please make sure that the network "private" can be found VMC NNNN**](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q16)
 17. [I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! None of the image ids used by any VM "role" were detected in this OpenStack cloud. Please register at least one of the following images:...**](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q17)
 18. [Can I use CBTOOL with OpenStack's "Nova Fake Driver"?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q18)  
-19. [Can I use CBTOOL to deploy and run _Virtual Applications_ on bare-metal nodes, or even pre-deployed, already running VMs?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q19)  
+19. [Can I use CBTOOL to deploy and run _Virtual Applications_ on bare-metal nodes, or even pre-deployed, already running VMs?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q19)
+
 ***
 ***
 ***
