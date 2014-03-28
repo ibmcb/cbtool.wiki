@@ -1,4 +1,4 @@
-* While using the "NO Operation" (NOOP) cloud adapter, CBTOOL's basic mode of operation is to bypass actual VM creation altogether, just deploying and running applications on pre-created VMs instead.
+* While using the "NO Operation" (NOOP) [cloud adapter](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds), CBTOOL's basic mode of operation is to bypass actual VM creation altogether, just deploying and running applications on pre-created VMs instead.
 
 * Taking the [detailed deployment timeline](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps) as a reference, a _Virtual Application_ deployment by CBTOOL with NOOP cloud adapter will just start after step 5.
 
