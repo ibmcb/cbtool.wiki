@@ -42,7 +42,7 @@ Please note that the name formation rule for each collection is **PREFIX**____**
 
 * Finally, by suffixing the collections with the **USERNAME**, multiple CBTOOL users can share the same MongoDB database.
 
-The important collections, containing the actual data that can be extract and analyzed are then the ones that do not have a prefix. It is important to keep in mind that, each individual collection holds data pertaining multiple experiments (that is why is so important to set an _experiment id_ early in your experiment file through the command ```expid```).
+The important collections, containing the actual data that can be extract and analyzed are then the ones that do not have a prefix (i.e. prefix is an empty string). It is important to keep in mind that, each individual collection holds data pertaining multiple experiments (that is why is so important to set an _experiment id_ early in your experiment file through the command ```expid```).
 
 Collection have internal arrangements that vary according to its category. For instance, the collection management_VM_msilva contains *one document per VM* (i.e. each VM produces a single "sample"), containing all the information regarding the VM provisioning/deprovisioning timing. An illustrative example:
 
