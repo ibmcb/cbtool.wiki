@@ -2,7 +2,7 @@ As discussed [elsewhere](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Colle
 
 The data structure of the Metric Store is the following:
 
-```> show dbs```
+```> show dbs
 
 local (empty)
 
@@ -29,6 +29,6 @@ runtime_app_VM_msilva
 runtime_os_HOST_msilva
 runtime_os_VM_msilva
 system.indexes
-trace_msilva
+trace_msilva```
 
 Pleas
