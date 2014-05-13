@@ -44,7 +44,7 @@ Please note that the name formation rule for each collection is **PREFIX**____**
 
 The important collections, containing the actual data that can be extract and analyzed are then the ones that do not have a prefix (i.e. prefix is an empty string). It is important to keep in mind that, each individual collection holds data pertaining multiple experiments (that is why is so important to set an _experiment id_ early in your experiment file through the command ```expid```).
 
-Collection have internal arrangements that vary according to its category. For instance, the collection management_VM_msilva contains *one document per VM* (i.e. each VM produces a single "sample"), containing all the information regarding the VM provisioning/deprovisioning timing. An illustrative example:
+Collection have internal arrangements that vary according to its category. For instance, the collection management_VM_msilva contains **one document per VM** (i.e. each VM produces a single "sample"), containing all the information regarding the VM provisioning/deprovisioning timing. An illustrative example:
 
 ```
 > db.management_VM_msilva.find({"expid" : "mynewexperiment"})
@@ -54,7 +54,7 @@ Collection have internal arrangements that vary according to its category. For i
 { "_id" : "666CC54B-329F-5946-BCA7-DACF17EB495B", "imageid1" : "cb_netperf", "expid" : "mynewexperiment", "host_cloud_ip" : "9.2.223.20", "last_known_state" : "ACTIVE with ip assigned", "ai" : "DDD497F0-A9D2-5532-B97B-B6DAF03E3D72", "mgt_001_provisioning_request_originated" : "1400018004", "vmc_name" : "RegionOne", "size" : "m1.tiny", "obj_type" : "VM", "uuid" : "666CC54B-329F-5946-BCA7-DACF17EB495B", "pattern" : "none", "mgt_002_provisioning_request_sent" : "1", "cloud_ip" : "10.10.0.6", "state" : "attached", "role" : "netserver", "mgt_004_network_acessible" : "10", "cloud_hostname" : "cb-msilva-TESTOPENSTACK-vm3-netserver", "type" : "netperf", "ai_name" : "ai_2", "mgt_003_provisioning_request_completed" : "11", "aidrs" : "none", "cloud_name" : "TESTOPENSTACK", "mgt_006_application_start" : "0", "aidrs_name" : "none", "name" : "vm_3", "vmc_cloud_ip" : "10.10.0.3", "mgt_005_file_transfer" : "2", "host_name" : "ngp-c1-virt-9", "model" : "osk" }
 ```
 
-On other hand, the collection runtime_app_VM_msilva contains *multiple documents per VM* (i.e. each VM produces multiple "samples"), with each document containing the performance reported by an application for a single execution with a certain LOAD_LEVEL for a certain LOAD_DURATION (i.e., a LOAD_ID as shown in the leftmost part of the bottom figure [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)). Another illustrative example:
+On other hand, the collection runtime_app_VM_msilva contains **multiple documents per VM** (i.e. each VM produces multiple "samples"), with each document containing the performance reported by the _Virtual Application's_ _Load Manager_ for a single execution with a certain LOAD_LEVEL for a certain LOAD_DURATION (i.e., a LOAD_ID as shown in the leftmost part of the bottom figure [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)). Another illustrative example:
 
 ```
 > db.runtime_app_VM_msilva.find({"expid" : "mynewexperiment"})
