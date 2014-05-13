@@ -1,4 +1,4 @@
-As discussed [elsewhere](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection), the metrics collected by CBTOOL can be grouped in three categories: Management performance metrics (**management**), Application performance metrics (**runtime_app**), and OS resource usage metrics (**runtime_os**). Unsurprisingly the data is stored in the Metric Store (a MongoDB data store) in collections whose names are prefixed by _management_, _runtime_app_ or _runtime_os_.
+As discussed [elsewhere](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection), the metrics collected by CBTOOL can be grouped in three categories: Management performance metrics (**management**), Application performance metrics (**runtime_app**), and OS resource usage metrics (**runtime_os**). Unsurprisingly the data is stored in the Metric Store (a MongoDB data store) in collections whose names contain the _management_, _runtime_app_ or _runtime_os_ string.
 
 The data structure of the Metric Store is the following:
 
@@ -9,6 +9,7 @@ local (empty)
 metrics 5.951171875GB
 test (empty)
 ```
+
 ```> use metrics```
 
 ```switched to db metrics```
@@ -30,4 +31,5 @@ runtime_os_VM_msilva
 system.indexes
 trace_msilva```
 
-Pleas
+
+Please not that each usual name formation rule for each collection is **PREFIX**_CATEGORY_OBJECT_USERNAME. collection category (i.e.,  _management_, _runtime_app_ or _runtime_os_) is prefixed by either _reported_, _latest_ or nothing. The _reported_ and _latest_ are used only by the CloudBench GUI, and shouldn't be directly accessed by a CBTOOL user. The important collections, containing the actual data that can be extract and analyzed are then the ones that do not have a prefix. The usual naming formation rule for each collection is 
