@@ -44,34 +44,4 @@ These plots were generated as part of the [Experiment 3] (https://github.com/ibm
 
 Again, the small script located in ```~/cbtool/util/plot/cbplogen.R```, written in the R language, can be used to quickly and automatically produce plots using the data supplied by the csv files. In order to use it, you need a relative recent version of R (2.X) with the following libraries installed: stringr, reshape2, ggplot2, data.table, optparse, hash. To see the script's help, just run it with "--help" option.
 
-These commands (```monextract```)  and the script (```cbplotgen.R```) are provided just for convenience. The same performance data can be accessed directly from the "Metric Store" (MongoDB), through a native client/driver. The data structure of the Metric Store is the following:
-
-> show dbs
-
-local (empty)
-
-metrics 5.951171875GB
-
-test (empty)
- 
-> use metrics
-
-switched to db metrics
- 
-> show collections
-
-latest_management_HOST_msilva
-
-latest_management_VM_msilva
-
-management_HOST_msilva
-
-management_VM_msilva
-
-runtime_app_VM_msilva
-
-runtime_os_HOST_msilva
-
-runtime_os_VM_msilva
-
-system.indexes
+These commands (```monextract```)  and the script (```cbplotgen.R```) are provided just for convenience. The same performance data can be accessed directly from the "Metric Store" (MongoDB), through a native client/driver.
