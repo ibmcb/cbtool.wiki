@@ -29,7 +29,7 @@ runtime_app_VM_msilva
 runtime_os_HOST_msilva
 runtime_os_VM_msilva
 system.indexes
-trace_msilva```
+trace_msilva
 
 ```
 Please note that the name formation rule for each collection is **PREFIX**___**CATEGORY**__**OBJECT**__**USERNAME**. 
