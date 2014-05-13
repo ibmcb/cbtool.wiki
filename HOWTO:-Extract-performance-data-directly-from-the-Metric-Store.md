@@ -4,9 +4,6 @@ The data structure of the Metric Store is the following:
 
 ```> show dbs```
 
-```latest_management_HOST_msilva
-trace_msilva```
-
 ```local (empty)
 metrics 5.951171875GB
 test (empty)```
