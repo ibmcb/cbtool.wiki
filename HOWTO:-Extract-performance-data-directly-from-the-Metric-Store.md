@@ -34,7 +34,7 @@ trace_msilva
 
 Please note that the name formation rule for each collection is **PREFIX**____**CATEGORY**_____**OBJECT**__**USERNAME**. 
 
-* Possible values for **PREFIX** can be either _reported_, _latest_ or nothing. Collections prefixed by _reported_ and _latest_ are used only by the CloudBench GUI, and can be safely ignored by CBTOOL users. 
+* Possible values for **PREFIX** can be either **_reported_**, **_latest_** or nothing. Collections prefixed by _reported_ and _latest_ are used only by the CloudBench GUI, and can be safely ignored by CBTOOL users. 
 
 * Possible values for **CATEGORY** are (as discussed), _management_, _runtime_app_ or _runtime_os_.
 
