@@ -4,7 +4,9 @@ The data structure of the Metric Store is the following:
 
 ```> show dbs```
 
-```local (empty) metrics 5.951171875GB test (empty)````
+```local (empty) 
+metrics 5.951171875GB 
+test (empty)```
  
 ```> use metrics```
 
