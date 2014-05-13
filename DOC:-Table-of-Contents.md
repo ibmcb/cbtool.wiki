@@ -29,3 +29,5 @@
 14. [API Description](https://github.com/ibmcb/cbtool/wiki/DOC:-API-Description)
 
 15. [How to use the "NO OPeration" (NOOP) cloud adapter](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Use-the-NOOP-cloud-adapter)
+
+16. [How to extract performance data directly from the Metric Store](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Extract-performance-data-directly-from-the-Metric-Store)
