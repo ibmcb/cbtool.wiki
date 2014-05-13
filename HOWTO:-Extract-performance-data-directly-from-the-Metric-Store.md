@@ -2,15 +2,15 @@ As discussed [elsewhere](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Colle
 
 The data structure of the Metric Store is the following:
 
-```> show dbs
+```> show dbs```
 
-local (empty)
+```local (empty)```
 
-metrics 5.951171875GB
+```metrics 5.951171875GB```
 
-test (empty)
+````test (empty)````
  
-> use metrics
+```> use metrics```
 
 switched to db metrics
  
