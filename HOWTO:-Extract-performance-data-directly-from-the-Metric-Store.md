@@ -5,18 +5,6 @@ The data structure of the Metric Store is the following:
 ```> show dbs```
 
 ```latest_management_HOST_msilva
-latest_management_VM_msilva
-latest_runtime_os_HOST_msilva
-management_HOST_msilva
-management_VM_msilva
-reported_management_VM_metric_names_msilva
-reported_runtime_app_VM_metric_names_msilva
-reported_runtime_os_HOST_metric_names_msilva
-reported_runtime_os_VM_metric_names_msilva
-runtime_app_VM_msilva
-runtime_os_HOST_msilva
-runtime_os_VM_msilva
-system.indexes
 trace_msilva```
 
 ```local (empty)
