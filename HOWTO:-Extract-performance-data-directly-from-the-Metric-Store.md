@@ -32,7 +32,7 @@ system.indexes
 trace_msilva
 ```
 
-Please note that the name formation rule for each collection is **PREFIX**___**CATEGORY**_____**OBJECT**__**USERNAME**. 
+Please note that the name formation rule for each collection is **PREFIX**____**CATEGORY**_____**OBJECT**__**USERNAME**. 
 
 * Possible values for **PREFIX** can be either _reported_, _latest_ or nothing. Collections prefixed by _reported_ and _latest_ are used only by the CloudBench GUI, and can be safely ignored by CBTOOL users. 
 
