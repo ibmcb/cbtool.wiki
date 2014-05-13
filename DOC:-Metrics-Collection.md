@@ -1,4 +1,4 @@
-The metrics collected by CloudBench can be divided in three broad categories:
+The metrics collected by CBTOOL can be divided in three broad categories:
 
 **1 Management performance metrics**
 
