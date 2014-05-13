@@ -32,4 +32,4 @@ system.indexes
 trace_msilva```
 
 ```
-Please note that the name formation rule for each collection is **PREFIX**__**CATEGORY**__**OBJECT**__**USERNAME**. The **PREFIX** can be either _reported_, _latest_ or nothing. _runtime_app_ or _runtime_os_) is prefixed by either _reported_, _latest_ or nothing. The _reported_ and _latest_ are used only by the CloudBench GUI, and shouldn't be directly accessed by a CBTOOL user. The important collections, containing the actual data that can be extract and analyzed are then the ones that do not have a prefix. The usual naming formation rule for each collection is 
+Please note that the name formation rule for each collection is **PREFIX**___**CATEGORY**__**OBJECT**__**USERNAME**. The **PREFIX** can be either _reported_, _latest_ or nothing. _runtime_app_ or _runtime_os_) is prefixed by either _reported_, _latest_ or nothing. The _reported_ and _latest_ are used only by the CloudBench GUI, and shouldn't be directly accessed by a CBTOOL user. The important collections, containing the actual data that can be extract and analyzed are then the ones that do not have a prefix. The usual naming formation rule for each collection is 
