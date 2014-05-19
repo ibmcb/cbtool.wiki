@@ -24,6 +24,7 @@
 20. [How can I quickly check the number of VMs failed/deployed?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q20)
 21. [I have a VM image that was configured to run a certain application with a username different than the username that is indicated on the VM role template. Is there a way for me to specify a per-_Virtual Application_-type login for each VM "role"?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q21)
 22. [Can I extract collected performance data directly from the _Metric Store_?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q22)
+23. [How can I experiment with VM image capture on a cloud?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q23)
 
 ***
 ***
@@ -300,3 +301,8 @@ For instance, suppose that the VM with role "db2" has to be accessed using the u
 **Q22**: <a name="q22"/> Can I extract collected performance data directly from the _Metric Store_?
 
 A22: Yes. Take a look at this [how to](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Extract-performance-data-directly-from-the-Metric-Store)
+
+***
+**Q23**: <a name="q23"/> How can I experiment with VM image capture on a cloud?
+
+A23: Assuming that your cloud supports the "capture" operation from within CBTOOL - the support is clearly specified in the [support clouds list] (https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds) - individual _Virtual Machines_ (i.e. VMs that do not belong to any _VApp_) can be captured with the command ```vmcapture VM_NAME```, while _Virtual Applications_ can be captured with the command ```aicapture AI_NAME```. Please note that in the case of the _Virtual Applications_, CBTOOL will capture only one of the VMs that are part of the _VApp_, just destroying all others in the process.
