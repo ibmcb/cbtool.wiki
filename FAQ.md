@@ -309,7 +309,7 @@ A22: Yes. Take a look at this [how to](https://github.com/ibmcb/cbtool/wiki/HOWT
 A23: Assuming that your cloud supports the "capture" operation from within CBTOOL - the support is clearly specified in the [supported clouds list] (https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds) - individual _Virtual Machines_ (i.e. VMs that do not belong to any _VApp_) can be captured with the command ```vmcapture VM_NAME```, while _Virtual Applications_ can be captured with the command ```aicapture AI_NAME```. Please note that in the case of the _Virtual Applications_, CBTOOL will capture only one of the VMs that are part of the _VApp_, just destroying all others in the process.
 
 ***
-**Q24**: <a name="q24"/> I know that CBTOOL keeps polling the cloud in order to determine when VMs become "active" (i.e., the instance started the booting process. How can I control the polling frequency?
+**Q24**: <a name="q24"/> I know that CBTOOL keeps polling the cloud in order to determine when VMs become "active" (i.e., the instance started the booting process). How can I control the polling frequency?
 
 A24: Add the following entry to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5), under the section USER-DEFINED:
 
