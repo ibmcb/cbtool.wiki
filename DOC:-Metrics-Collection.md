@@ -36,7 +36,6 @@ For illustrative purposes, here follows an example using OpenStack.
 2. Make sure that you your private configuration file has also the following parameters:
 ```
 [MON_DEFAULTS : OSK_CLOUDCONFIG]
-HOSTNAME = IP ADDRESS OF THE HOST OS USAGE METRICS AGGREGATOR
 COLLECTOR_AGGREGATOR_HOST_ADDRESS = IP ADDRESS OF THE HOST OS USAGE METRICS AGGREGATOR
 COLLECT_FROM_HOST = $True
  ```
