@@ -311,7 +311,9 @@ A23: Assuming that your cloud supports the "capture" operation from within CBTOO
 ***
 **Q24**: <a name="q24"/> I know that CBTOOL keeps polling the cloud in order to determine when VMs become "active" (i.e., the instance started the booting process). How can I control the polling frequency?
 
-A24: Both the number of polling attempts (for each VM creation) and the interval between attempts are controlled by the ```UPDATE_FREQUENCY``` and ```UPDATE_ATTEMPTS``` attributes on the [configuration object](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects) ```VM_DEFAULTS```. If you want to change these, just add the following entry to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5), under the section VM_DEFAULTS:
+A24: Both the number of polling attempts (for each VM creation) and the interval between attempts are controlled by the ```UPDATE_FREQUENCY``` and ```UPDATE_ATTEMPTS``` attributes on the [configuration object](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects) ```VM_DEFAULTS```. If you want to change these, just add the following entry to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5): 
+
+```[VM_DEFAULTS]```
 
 ```UPDATE_FREQUENCY = SECONDS BETWEEN STATUS REQUESTS FROM THE CLOUD```
 
