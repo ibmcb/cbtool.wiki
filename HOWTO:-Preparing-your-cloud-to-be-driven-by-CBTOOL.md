@@ -7,17 +7,19 @@
 
    b) API username, password and tenant name (OSK_CREDENTIALS)
 
-   c) Create a new SSH key with the command ```nova keypair-add cbkey``` and add the output to a file in ~/cbtool/credentials/cbkey, taking care of setting the file permissions with chmod 600 (OSK_KEY_NAME)
+   c) The name of an already existing security group, obtained with ```nova secgroup-list``` (OSK_SECURITY_GROUPS)
 
-   d) The name of an already existing security group, obtained with ```nova secgroup-list``` (OSK_SECURITY_GROUPS)
+   d) The name of an already existing Region (usually, just "RegionOne" OSK_INITIAL_VMCS
 
-   e) The name of an already existing Region (usually, just "RegionOne" OSK_INITIAL_VMCS
+   e) The name of user already existing on the VM images that CBTOOL will use to login on these (OSK_LOGIN)
 
-   f) The name of user already existing on the VM images that CBTOOL will use to login on these (OSK_LOGIN)
+   f) The name of an already existing network, obtained with the command ```nova network-list```. **If the network name is other than "private"**, please add the following entries to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
 
-   g) Just repeat the key name from item c). [It is complicated :-)](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12) (OSK_SSH_KEY_NAME), [but it can be a lot more than really complicated :-)](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh) (it depends mostly on your cloud's capabilities and configurations).
+IMPORTANT: On the most current version of the code, SSH key pairs are automatically created and managed by CBTOOL. If you insist in using your own keys, then there are two additional parameters that will require changes:
 
-   h) The name of an already existing network, obtained with the command ```nova network-list```. **If the network name is other than "private"**, please add the following entries to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
+   I) Create a new SSH key with the command ```nova keypair-add cbkey``` and add the output to a file in ~/cbtool/credentials/cbkey, taking care of setting the file permissions with chmod 600 (OSK_KEY_NAME)
+
+   II) Just repeat the key name from item I). [It is complicated :-)](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12) (OSK_SSH_KEY_NAME), [but it can be a lot more than really complicated :-)](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh) (it depends mostly on your cloud's capabilities and configurations).
 
 ***
        [USER-DEFINED : CLOUDOPTION_MYOPENSTACK]
