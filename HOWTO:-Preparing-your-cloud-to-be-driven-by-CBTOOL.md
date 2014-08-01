@@ -21,18 +21,6 @@
 
    II) Just repeat the key name from item I). [It is complicated :-)](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12) (OSK_SSH_KEY_NAME), [but it can be a lot more than really complicated :-)](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh) (it depends mostly on your cloud's capabilities and configurations).
 
-***
-       [USER-DEFINED : CLOUDOPTION_MYOPENSTACK]
-
-       OSK_NETID = OPENSTACK NETWORK NAME 
-
-       [VM_DEFAULTS : OSK_CLOUDCONFIG]
-
-       RUN_NETNAME = OPENSTACK NETWORK NAME 
-
-       PROV_NETNAME = OPENSTACK NETWORK NAME
-***
-
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ### Amazon EC2
