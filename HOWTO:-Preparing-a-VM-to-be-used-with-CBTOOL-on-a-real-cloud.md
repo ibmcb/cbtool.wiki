@@ -10,7 +10,7 @@
 * **PLEASE DONT FORGET TO READ THE SECTION [CBTOOL and SSH KEYS](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh).**
 
 ### STEP 1 Select one of the running VMs to be used as a base image for CBTOOL workloads :
-**Important: If you installed the CBTOOL Orchestrator Node on a VM, you will need ate least one additional image for to hold the binaries required by the multiple VM [roles](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects#wiki-vapp) for each of the supported [_Virtual Applications_](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications) . You cannot use the same image for both the Orchestrator Node and _Virtual Applications_. Evidently, you can use the Orchestrator Node image as the base for _Virtual Applications_ images**
+**Important: If you installed the CBTOOL Orchestrator Node on a VM, you will need at least one additional image for to hold the binaries required by the multiple VM [roles](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects#wiki-vapp) for each of the supported [_Virtual Applications_](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications) . You cannot use the same image for both the Orchestrator Node and _Virtual Applications_. Evidently, you can use the Orchestrator Node image as the base for _Virtual Applications_ images**
 
 * The procedure is very similar to the one used to install the code for the CBTOOL Orchestrator Node. The tool's code needs to be installed on each VM image that will be used by CBTOOL. As non-root (e.g., _cbuser_) clone the code repository on the VM with 
 ```git clone https://github.com/ibmcb/cbtool.git``` 
