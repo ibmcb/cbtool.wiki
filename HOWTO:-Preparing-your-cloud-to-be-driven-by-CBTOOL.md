@@ -5,7 +5,7 @@
 
    a) IP address for the nova API endpoint (OSK_ACCESS)
 
-   b) API username, password and tenant name (OSK_CREDENTIALS) **If HTTPS access is required**, then use <user>-<password>-<tenant>-<cacert> instead of <user>-<password>-<tenant>.
+   b) API username, password and tenant name (OSK_CREDENTIALS) **If HTTPS access is required**, then create the string user-password-tenant-cacert (path to certificate) instead of simply user-password-tenant.
 
    c) The name of an already existing security group, obtained with ```nova secgroup-list``` (OSK_SECURITY_GROUPS)
 
