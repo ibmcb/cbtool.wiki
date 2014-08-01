@@ -1,5 +1,5 @@
 ### Openstack
-* The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the nova API endpoints and to the instantiated VMs (once created), through their fixed IP addresses. This means that the ON can be either a VM inside OpenStack, or can run on OpenStack's controller node.
+* The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the nova API endpoints and to the instantiated VMs (once created), through their fixed IP addresses.
 
 * Pieces of information needed for your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5):
 
@@ -24,24 +24,20 @@
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ### Amazon EC2
-* The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the EC2 API and to the instantiated VMs (once created), through their **private** IP addresses. This means that the ON has to be a VM running on EC2.
+* The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the EC2 API and to the instantiated VMs (once created), through their **private** IP addresses.
 
 * Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
-   a) AWS access key (EC2_ACCESS)
-
-   b) EC2 security group (EC2_SECURITY_GROUPS)
-
-   c) AWS secret key (EC2_CREDENTIALS)
+   a) Username and API key (SLR_CREDENTIALS)
       
-   d) EC2 Region, being the default us-east-1 (EC2_INITIAL_VMCS)
+   b) SoftLayer DataCenter, the default being dal05 (SLR_INITIAL_VMCS)
 
-   e) The name of user already existing on the VM images that CBTOOL will use to login on these (EC2_LOGIN)
+   e) The name of user already existing on the VM images that CBTOOL will use to login on these (SLR_LOGIN)
 
 * **IMPORTANT: On the most current version of the code, SSH key pairs are automatically created and managed by CBTOOL.** If you insist in using your own keys, then there are two additional parameters that will require changes:
 
-   I) Create a new key pair on EC2 (e.g., cbkey) and download the private key file to ~/cbtool/credentials/ (don't forget to chmod 600) (EC2_KEY_NAME)
+   I) Create a new key pair on SLR (e.g., cbkey) and download the private key file to ~/cbtool/credentials/ (don't forget to chmod 600) (SLR_KEY_NAME)
 
-   II) Just repeat the key name from item I). [It is complicated :-)](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12) (EC2_SSH_KEY_NAME), [but it can be a lot more than really complicated :-)](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh) (it depends mostly on your cloud's capabilities and configurations).
+   II) Just repeat the key name from item I). [It is complicated :-)](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12) (SLR_SSH_KEY_NAME), [but it can be a lot more than really complicated :-)](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh) (it depends mostly on your cloud's capabilities and configurations).
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
@@ -71,6 +67,23 @@ TBD
 
 ### SoftLayer
 
-TBD
+* The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the Softlayer API and to the instantiated VMs (once created), through their **backend** IP addresses.
+
+* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
+   a) AWS access key (EC2_ACCESS)
+
+   b) EC2 security group (EC2_SECURITY_GROUPS)
+
+   c) AWS secret key (EC2_CREDENTIALS)
+      
+   d) EC2 Region, being the default us-east-1 (EC2_INITIAL_VMCS)
+
+   e) The name of user already existing on the VM images that CBTOOL will use to login on these (EC2_LOGIN)
+
+* **IMPORTANT: On the most current version of the code, SSH key pairs are automatically created and managed by CBTOOL.** If you insist in using your own keys, then there are two additional parameters that will require changes:
+
+   I) Create a new key pair on EC2 (e.g., cbkey) and download the private key file to ~/cbtool/credentials/ (don't forget to chmod 600) (EC2_KEY_NAME)
+
+   II) Just repeat the key name from item I). [It is complicated :-)](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12) (EC2_SSH_KEY_NAME), [but it can be a lot more than really complicated :-)](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh) (it depends mostly on your cloud's capabilities and configurations).
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
