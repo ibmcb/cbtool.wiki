@@ -255,14 +255,7 @@ An alternative deployment architecture, where an external Redis server is used a
 
 **Q16**: <a name="q16"/> I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! Please make sure that the network "private" can be found VMC NNNN**
 
-A16: When CBTOOL is deploying new VMs, it has to contact and then login on each individual VM, as explained in detail [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps). In case of OpenStack, CBTOOL has to instantiate VMs by indicating (among other parameters), the name of an already existing virtual network that they will be connected to. The list of already existing virtual networks in OpenStack can be obtained by running a (novaclient) command like ```nova network-list```. By default CBTOOL assumes that the OpenStack virtual network that will be used to connect all VMs is named "private". If this is not the case, there are two possible options: a) use the OpenStack CLI (novaclient) or GUI to create a new network and call it "private" (remember, the CBTOOL orchestrator node is supposed to have access to this network) or b) change the network name by adding the following excerpt to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
-
-[VM_DEFAULTS : OSK_CLOUDCONFIG]
-
-RUN_NETNAME = Name of the OpenStack Network
-
-PROV_NETNAME = Name of the OpenStack Network
-
+A16: When CBTOOL is deploying new VMs, it has to contact and then login on each individual VM, as explained in detail [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps). In case of OpenStack, CBTOOL has to instantiate VMs by indicating (among other parameters), the name of an already existing virtual network that they will be connected to. The list of already existing virtual networks in OpenStack can be obtained by running a (novaclient) command like ```nova network-list```. By default CBTOOL assumes that the OpenStack virtual network that will be used to connect all VMs is named "private". If this is not the case, there are two possible options: a) use the OpenStack CLI (novaclient) or GUI to create a new network and call it "private" (remember, the CBTOOL orchestrator node is supposed to have access to this network) or b) change the network name by assigning the name of an already existing network to the parameter OSK_NETNAME on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
 ***
 **Q17**: <a name="q17"/> I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! None of the image ids used by any VM "role" were detected in this OpenStack cloud. Please register at least one of the following images:...**
 
