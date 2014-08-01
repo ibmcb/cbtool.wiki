@@ -27,11 +27,15 @@
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the EC2 API and to the instantiated VMs (once created), through their **private** IP addresses.
 
 * Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
-   a) Username and API key (SLR_CREDENTIALS)
-      
-   b) SoftLayer DataCenter, the default being dal05 (SLR_INITIAL_VMCS)
+   a) AWS access key (EC2_ACCESS)
 
-   e) The name of user already existing on the VM images that CBTOOL will use to login on these (SLR_LOGIN)
+   b) EC2 security group (EC2_SECURITY_GROUPS)
+
+   c) AWS secret key (EC2_CREDENTIALS)
+      
+   d) EC2 Region, being the default us-east-1 (EC2_INITIAL_VMCS)
+
+   e) The name of user already existing on the VM images that CBTOOL will use to login on these (EC2_LOGIN)
 
 * **IMPORTANT: On the most current version of the code, SSH key pairs are automatically created and managed by CBTOOL.** If you insist in using your own keys, then there are two additional parameters that will require changes:
 
@@ -70,15 +74,11 @@ TBD
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the Softlayer API and to the instantiated VMs (once created), through their **backend** IP addresses.
 
 * Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
-   a) AWS access key (EC2_ACCESS)
-
-   b) EC2 security group (EC2_SECURITY_GROUPS)
-
-   c) AWS secret key (EC2_CREDENTIALS)
+   a) Username and API key (SLR_CREDENTIALS)
       
-   d) EC2 Region, being the default us-east-1 (EC2_INITIAL_VMCS)
+   b) SoftLayer DataCenter, the default being dal05 (SLR_INITIAL_VMCS)
 
-   e) The name of user already existing on the VM images that CBTOOL will use to login on these (EC2_LOGIN)
+   e) The name of user already existing on the VM images that CBTOOL will use to login on these (SLR_LOGIN)
 
 * **IMPORTANT: On the most current version of the code, SSH key pairs are automatically created and managed by CBTOOL.** If you insist in using your own keys, then there are two additional parameters that will require changes:
 
