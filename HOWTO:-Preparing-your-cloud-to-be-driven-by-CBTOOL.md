@@ -13,7 +13,7 @@
 
    e) The name of user already existing on the VM images that CBTOOL will use to login on these (OSK_LOGIN)
 
-   f) The name of an already existing network, obtained with the command ```nova network-list```. **If the network name is other than "private"**, please add the following entries to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
+   f) The name of an already existing network, obtained with the command ```nova network-list``` (OSK_NETNAME). **If the network name is other than "private"**, please add the following entries to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
 
 * **IMPORTANT: On the most current version of the code, SSH key pairs are automatically created and managed by CBTOOL.** If you insist in using your own keys, then there are two additional parameters that will require changes:
 
