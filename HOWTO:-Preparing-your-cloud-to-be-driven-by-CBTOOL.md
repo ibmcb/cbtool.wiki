@@ -27,6 +27,7 @@
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the EC2 API and to the instantiated VMs (once created), through their **private** IP addresses.
 
 * Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
+
    a) AWS access key (EC2_ACCESS)
 
    b) EC2 security group (EC2_SECURITY_GROUPS)
@@ -74,6 +75,7 @@ TBD
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the Softlayer API and to the instantiated VMs (once created), through their **backend** IP addresses.
 
 * Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
+
    a) Username and API key (SLR_CREDENTIALS)
       
    b) SoftLayer DataCenter, the default being dal05 (SLR_INITIAL_VMCS)
