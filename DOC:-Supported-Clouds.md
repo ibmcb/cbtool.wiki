@@ -68,7 +68,7 @@ Comments:
 
 1. Requires preparation of the environment (Hosts with KVM) before it can be used. VM images will have to be manually copied to each Host before starting.
 2. None.
-3. OpenStack Folsom/Grizzly only.
+3. OpenStack Folsom or newer.
 4. None.
 5. None.
 6. The deployed daemon is part of CBTOOL's code, and works as an "endpoint" for the requests sent by CBTOOL. The deployment means that during cloud attachment, CBTOOL will ssh into the VM "webservice" (part of a normal SCP installation) and copy (and execute) the Ruby daemon originally located on (```~/cbtool/scripts/common/scp2_python_proxy.rb```).
