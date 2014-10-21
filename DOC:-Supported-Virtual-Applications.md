@@ -1,6 +1,7 @@
 * The list of supported Virtual Applications can be obtained with the command ```typelist``` on the CLI.
 * The details of a particular Virtual Application are displayed with the command ```typeshow (vapp type) ``` on the CLI.
     * Example: (TESTCLOUD) typeshow cassandra_ycsb
+
                The AI with the type cassandra_ycsb has the following configuration on experiment (Cloud TESTSIMCLOUD) :
 description:  Deploys a Cassandra cluster (N seed nodes and M data nodes), plus one VM
 running the YCSB benchmark. This single VM sends requests to all seed node VMs
