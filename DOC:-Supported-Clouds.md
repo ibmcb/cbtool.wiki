@@ -24,7 +24,7 @@
     <td>OpenStack<sup>3</sup></td>
     <td>osk</td>
     <td>Native python client (<a href=https://github.com/openstack/python-novaclient">novaclient</a>)</td>
-    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p></td>
+    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p><p>Automatically create "jump host" VM</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
