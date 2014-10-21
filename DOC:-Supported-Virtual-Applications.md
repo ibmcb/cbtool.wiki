@@ -3,7 +3,7 @@
     * Example: (TESTCLOUD) typeshow cassandra_ycsb
 
                The AI with the type cassandra_ycsb has the following configuration on experiment (Cloud TESTSIMCLOUD) :
-description:  Deploys a Cassandra cluster (N seed nodes and M data nodes), plus one VM
+              description:  Deploys a Cassandra cluster (N seed nodes and M data nodes), plus one VM
 running the YCSB benchmark. This single VM sends requests to all seed node VMs
 simultaneously.
 - LOAD_PROFILE possible values: "workload"{a-f} (for a proper description,
