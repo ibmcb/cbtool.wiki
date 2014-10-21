@@ -29,14 +29,14 @@
   </tr>
   <tr>
     <td>VMware vCloud Director<sup>4</sup></td>
-    <td>osk</td>
+    <td>vcd</td>
     <td>3rd-party python client (<a href=https://github.com/apache/libcloud">libcloud</a>)</td>
     <td><p>VM suspend/resume</p><p>VM capture</p></td>
     <td>Daniel Bowers</td>
   </tr>
   <tr>
     <td>CloudStack<sup>5</sup></td>
-    <td>osk</td>
+    <td>csk</td>
     <td>Native python client (<a href=https://github.com/jasonhancock/cloudstack-python-client">cloudstack-python-client</a>)</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p></td>
     <td><p>YongHun Jeon</p><p>JaeHoon Jung</p></td>
