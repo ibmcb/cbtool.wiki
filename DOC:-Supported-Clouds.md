@@ -3,7 +3,7 @@
     <th>Cloud</th>
     <th>Identifier</th>
     <th>Access Method</th>
-    <th>Capabilities</th>
+    <th>Additional Capabilities</th>
     <th>Authors</th>
   </tr>
   <tr>
@@ -56,14 +56,14 @@
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>Simulated Cloud<sup>7</sup></td>
+    <td>Simulated Cloud<sup>8</sup></td>
     <td>sim</td>
     <td>None</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>NO Operation Cloud<sup>8</sup></td>
+    <td>NO Operation Cloud<sup>9</sup></td>
     <td>nop</td>
     <td>None</td>
     <td>VMs (or Hosts) have to be pre-deployed</td>
@@ -79,4 +79,4 @@ Comments:
 4. None.
 5. None.
 6. The deployed daemon is part of CBTOOL's code, and works as an "endpoint" for the requests sent by CBTOOL. The deployment means that during cloud attachment, CBTOOL will ssh into the VM "webservice" (part of a normal SCP installation) and copy (and execute) the Ruby daemon originally located on (```~/cbtool/scripts/common/scp2_python_proxy.rb```).
-7. Simulated cloud just creates _concrete objects_ (e.g., Hosts and VMs) and _abstract objects_ (e.g., Virtual Applications) on the _Object Store_ **only**. Since the each operation takes only 1 second, it is a good way to test your experiment plan before running it on an actual cloud. In addition to that, this "cloud" is heavily used for debugging/development.
+8. Simulated cloud just creates _concrete objects_ (e.g., Hosts and VMs) and _abstract objects_ (e.g., Virtual Applications) on the _Object Store_ **only**. Since the each operation takes only 1 second, it is a good way to test your experiment plan before running it on an actual cloud. In addition to that, this "cloud" is heavily used for debugging/development.
