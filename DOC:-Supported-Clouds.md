@@ -49,6 +49,13 @@
     <td>Michael Hines</td>
   </tr>
   <tr>
+    <td>SoftLayer<sup>7</sup></td>
+    <td>slr</td>
+    <td>Native python client</td>
+    <td><p>VM suspend/resume</p><p>VM capture</p></td>
+    <td>Marcio Silva</td>
+  </tr>
+  <tr>
     <td>Simulated Cloud<sup>7</sup></td>
     <td>sim</td>
     <td>None</td>
@@ -59,7 +66,7 @@
     <td>NO Operation Cloud<sup>8</sup></td>
     <td>nop</td>
     <td>None</td>
-    <td>VMs have to be pre-deployed</td>
+    <td>VMs (or Hosts) have to be pre-deployed</td>
     <td>Marcio Silva</td>
   </tr>
 </table>
