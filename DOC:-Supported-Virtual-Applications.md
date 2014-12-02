@@ -1,4 +1,16 @@
+* Virtual Application can be grouped on 4 major types:
+   * Transactional: Represents typical commercial multi-tier applications. These are characterized by having large numbers of small transactions, being I/O bound (normally at the database tier) and limited horizontal
+scalability. 
+      * Examples: SPECJbb and DayTrader
+   * Data-intensive distributed applications (Big Data): large transactions – normally data transformations over large amounts of pre-produced data – and good horizontal scalability.
+      * Examples: Hadoop and Giraph 
+    * High Performance Computing (HPC): large transactions, network (latency) bound and variable horizontal scalability (typically only loosely-coupled HPC applications are horizontally scalable)
+      * Examples: HPC Challenge benchmark suite (HPCC)
+    * Synthetic benchmark applications: simple benchmarks that generate a heavy demand on a particular resource (e.g., processing, memory, networking, storage). 
+      * Example: coremark benchmark (processor-intensive only).
+
 * The list of supported Virtual Applications can be obtained with the command ```typelist``` on the CLI.
+
 * The details of a particular Virtual Application are displayed with the command ```typeshow (vapp type) ``` on the CLI.
     * Example: ```(TESTCLOUD) typeshow cassandra_ycsb```
 
