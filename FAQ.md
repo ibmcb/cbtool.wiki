@@ -342,13 +342,19 @@ In some clouds (such as OpenStack), the JUMP_HOST VM can be automatically create
 ***
 **Q27**: <a name="q27"/> How can I control the operation (e.g., vmattach) parallelism in CBTOOL?
 
-A27: In CBTOOL specific operations, executed over specific objects, can be configured with different degrees of parallelism. For instance, to set the parallelism for operations against _Virtual Application_ instances, the following parameters can be set in your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5)
+A27: In CBTOOL specific operations, executed over specific objects, can be configured with different degrees of parallelism. For instance, to set the parallelism for operations against _Virtual Application_ instances, the following parameters can be set in your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) (here the default values for a generic cloud are shown)
 ...
+
 [AI_DEFAULTS]
+
 ATTACH_PARALLELISM = 1
+
 DETACH_PARALLELISM = 20
+
 EXECUTE_PARALLELISM = 6
+
 RUNSTATE_PARALLELISM = 5
+
 ...
 
 IMPORTANT: These same parameters are used by CBTOOL during the execution of the "clddetach" operation.
