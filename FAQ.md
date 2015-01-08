@@ -275,9 +275,9 @@ A18: Yes. When using the OpenStack Nova Fake Driver, CBTOOL needs to be instruct
 
 ```cldalter vm_defaults run_generic_scripts False```
 
-```cldalter ai_defaults run_application_scripts=False```
+```cldalter ai_defaults run_application_scripts False```
 
-```cldalter ai_defaults dont_start_load_manager=true```
+```cldalter ai_defaults dont_start_load_manager true```
 
 With these commands in place, CBTOOL will basically issue a provisioning request to nova-api, wait until the instance state is "ACTIVE", and the consider the provisioning done.
 
