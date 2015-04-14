@@ -6,9 +6,25 @@
 
 * Here are five potential solutions for the problem. Each solution contains a (very brief) pro/cons, a diagram, and the CB attributes that need to be set on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ#q5)
 
+* Option 0: Sidestep the problem by running the CB Orchestrator directly in the Cloud:
+   * Comment: In a small cloud, the CB Orchestrator might impact the results due its [own resource requirements](https://github.com/ibmcb/cbtool/wiki/FAQ#q15)
+   * Pros: Simple and robust setup, probably the highest network performance.
+   * Cons: Does not really solve the problem of deploying workloads in multiple networks.
+
+![Option1](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option1.png)
+
 * Option 1: Flat or Provider Network
    * Comment: just have the VMs to be connected to networks that, albeit different, are accessible through one or more routers
    * Pros: Simple and robust setup
    * Cons: Each VMs requires an IP address in the external network. Typically, no more than a few dozens (up to a few hundreds) of addresses would be available in private cloud (this is entirely different for a public cloud, where each VM has a public and private address).
-
-![Option1](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option1.png)
+   * Configuration:
+      In case of Flat or Provider Network
+               [VM_DEFAULTS]
+               PROV_NETNAME=<flat network name>
+               RUN_NETNAME=<flat network name>
+    
+      In case of Floating IPs (OpenStack-Specific)
+               [VM_DEFAULTS]
+               USE_FLOATING_IP = $True
+    
+![Option2](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option2.png)
