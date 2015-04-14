@@ -46,7 +46,7 @@ Confused by the fact we have the same image identifier for two different roles? 
 
 ### STEP 3 - Execute the CLI forcing a re-read of the configuration file ```cb --soft_reset``` (--hard_reset could also be used).
 
-##### Before proceeding, make sure that your Orchestrator node can properly access the VMs. More details [here](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud).
+##### Before proceeding, make sure that your Orchestrator node can properly access the VMs. More details [here](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-the-CloudBench-orchestrator-outside-of-the-cloud-%28or-with-multiple-tenant-networks%29).
 
 ![First OpenStack cloud attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_openstack_cloud_attach.png)
 
