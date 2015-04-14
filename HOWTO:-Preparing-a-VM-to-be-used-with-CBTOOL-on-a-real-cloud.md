@@ -50,7 +50,7 @@ Confused by the fact we have the same image identifier for two different roles? 
 
 ![First OpenStack cloud attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_openstack_cloud_attach.png)
 
-### STEP 3 - Attach a VM and manually check if it was properly configured. For this, we will temporarily disable the automatic script execution on the VM, login and run it manually to make sure that there are no execution errors.
+### STEP 4 - Attach a VM and manually check if it was properly configured. For this, we will temporarily disable the automatic script execution on the VM, login and run it manually to make sure that there are no execution errors.
 
 1. Disable the automated script execution (```cldalter vm_defaults run_generic_scripts=False```) and then Deploy a single VM to this cloud. For instance, ```vmattach mynewvmrole```.
 ![First OpenStack VM attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_openstack_vm_attach.png)
