@@ -19,7 +19,7 @@
    * Cons: Each VMs requires an IP address in the external network. Typically, no more than a few dozens (up to a few hundreds) of addresses would be available in private cloud (this is entirely different for a public cloud, where each VM has a public and private address).
    * Configuration:
       In case of Flat or Provider Network
-               '''[VM_DEFAULTS]
+               '''[VM_DEFAULTS]'''
                PROV_NETNAME=<flat network name>
                RUN_NETNAME=<flat network name>'''
     
