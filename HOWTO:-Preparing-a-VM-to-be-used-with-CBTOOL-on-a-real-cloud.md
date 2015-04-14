@@ -1,4 +1,4 @@
-### IMPORTANT: This is required only if you have to build your own "Workload VMs" from scratch. In case you have pre-built CB "Workload images", just import these on the Cloud and go straight to the experiments.
+## IMPORTANT: This is required only if you have to build your own "Workload VMs" from scratch. In case you have pre-built CB "Workload images", just import these on the Cloud and go straight to STEP 3.
 
 ### STEP 0 (On the VM being prepared)
 
