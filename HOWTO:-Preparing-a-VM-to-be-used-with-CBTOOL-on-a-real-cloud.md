@@ -1,3 +1,5 @@
+### IMPORTANT: This is required only if you have to build your own "Workload VMs" from scratch. In case you have pre-built CB "Workload images", just import these on the Cloud and go straight to the experiments.
+
 ### STEP 0 (On the VM being prepared)
 
 * Boot least two VMs (instances) on your cloud (from the image id that will be used as the base for the creation of the CBTOOL image), and make sure that:
