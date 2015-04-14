@@ -25,6 +25,7 @@
                RUN_NETNAME=<flat network name>
     
       In case of Floating IPs (OpenStack-Specific)
+
                [VM_DEFAULTS]
                USE_FLOATING_IP = $True
     
