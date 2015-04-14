@@ -11,4 +11,4 @@
    * Pros: Simple and robust setup
    * Cons: Each VMs requires an IP address in the external network. Typically, no more than a few dozens (up to a few hundreds) of addresses would be available in private cloud (this is entirely different for a public cloud, where each VM has a public and private address).
 
-![Configuration Objects](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option1)
+![Option1](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option1.png)
