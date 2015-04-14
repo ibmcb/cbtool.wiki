@@ -42,3 +42,15 @@
                 Note: This will auto set CREATE_JUMPHOST = $True    
  
 ![Option3](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option3.png)
+
+* Option 3: CB's VPN server.
+   * Comment: CB can automatically start an OpenVPN server, and then use cloud-init to have the VMs to automatically connect to the VPN network and publish their VPN-reachable IP address.
+   * Pros: Single IP address space for multiple networks.
+   * Cons: Setup complex. Relies on VMs publishing messages back to the orchestrator in a timely fashion.
+   * Configuration:
+
+                 [VM_DEFAULTS]
+                 USE_VPN_IP = $True
+                 Note: This will auto set START_SERVER = $True in the Global Object [VPN]
+ 
+![Option4](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option4.png)
