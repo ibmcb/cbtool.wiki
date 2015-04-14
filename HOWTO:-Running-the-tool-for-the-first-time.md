@@ -20,7 +20,7 @@ Now try to attach some "Virtual Applications" (VApps). The VApps are internally 
 
 ![First AI attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_ai_attach.png)
 
-All ```*attach``` commands block the CLI during its execution. Since some commands (e.g., aiattach) can take quite a bit of time to complete, the keyword async can be appended at the end of the command to allow its execution in background. For instance, while deploying a DayTrader Virtual Application with the command ```aiattach daytrader``` would block the CLI for several minutes (depending on the cloud), the command ```aiattach daytrader async``` would return immediately, leaving a daemon executing the deployment in the background.
+All ```*attach``` commands block the CLI during its execution. Since some commands (e.g., aiattach) can take quite a bit of time to complete, the keyword async can be appended at the end of the command to allow its execution in background. For instance, while deploying a DayTrader Virtual Application with the command ```aiattach ibm_daytrader``` would block the CLI for several minutes (depending on the cloud), the command ```aiattach ibm_daytrader async``` would return immediately, leaving a daemon executing the deployment in the background.
 
 ![First AI attach async](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_ai_attach_async.png)
 
