@@ -30,3 +30,15 @@
                USE_FLOATING_IP = $True
     
 ![Option2](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option2.png)
+
+* Option 2: Jumphost (Jumpbox)
+   * Comment: CB can automatically create a Jumphost/Jumpbox, in the form of a "tiny" VM that is connected to all networks on the cloud.
+   * Pros: Simple (but not particularly robust) setup.
+   * Cons: The Jumphost might become a bottleneck, depending on the number of simultaneous deployments.
+   * Configuration:
+
+                [VM_DEFAULTS]
+                USE_JUMPHOST = $True
+                Note: This will auto set CREATE_JUMPHOST = $True    
+ 
+![Option3](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option3.png)
