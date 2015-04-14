@@ -60,22 +60,22 @@
 
       1. On the CloudBench host, install ovs and neutron-openvswitch-agent. For  the config files, simply copied over one of the compute nodes config files for neutron piece.
 
-   b) Start all services ovs and neutron-openvswitch-agent.
+      2. Start all services ovs and neutron-openvswitch-agent.
 
-   c) On the OpenStack Controller :
-      hostid=hostname of the CB orchestrator
-      netid=network to attach to (in my example, private)
+      3. On the OpenStack Controller :
+         hostid=hostname of the CB orchestrator
+         netid=network to attach to (in my example, private)
 
-      neutron port-create --name rook --binding:host_id=$hostid $netid
+         neutron port-create --name rook --binding:host_id=$hostid $netid
 
-   d) On the CB orchestrator :
-      iface-id is the port-id from neutron
-      mac - set this to what neutron used.
-      port=cbport #(whatever you want to name it)
+      4. On the CB orchestrator :
+         iface-id is the port-id from neutron
+         mac - set this to what neutron used.
+         port=cbport #(whatever you want to name it)
 
-      ovs-vsctl -- --may-exist add-port br-int $port -- set Interface $port type=internal -- set Interface $port external-ids:iface-status=active -- set Interface $port external-ids:attached-mac=fa:16:3e:5c:7f:91  -- set 
+         ovs-vsctl -- --may-exist add-port br-int $port -- set Interface $port type=internal -- set Interface $port external-ids:iface-status=active -- set Interface $port external-ids:attached-mac=fa:16:3e:5c:7f:91  -- set 
 Interface $port external-ids:iface-id=61463840-f3a3-4b1f-9102-6d2c7d8524bf
 
-   e) Change the MAC of the cbport port to reflect the mac that neutron generated for that port. 
+       5. Change the MAC of the cbport port to reflect the mac that neutron generated for that port. 
 
-   f) Run dhclient on the cbport port.
+       6. Run dhclient on the cbport port.
