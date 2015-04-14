@@ -20,9 +20,9 @@
    * Configuration:
       In case of Flat or Provider Network
 
-               '''[VM_DEFAULTS]
+               [VM_DEFAULTS]
                PROV_NETNAME=<flat network name>
-               RUN_NETNAME=<flat network name>'''
+               RUN_NETNAME=<flat network name>
     
       In case of Floating IPs (OpenStack-Specific)
                [VM_DEFAULTS]
