@@ -41,7 +41,7 @@ A1: Three things. a) Access to an IaaS (public or private) cloud (see the list o
 ***
 **Q2**: <a name="q2"/>I see that CBTOOL can run a variety of different benchmarks/workloads. Will CBTOOL install these applications (e.g., Hadoop, MySQL, DB2, WebSphere) on the VMs automatically for me?
 
-A2: No. CBTOOL assumes that the application binaries are already installed on the image. It will configure and start the applications automatically (as explained [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)) but you will have to perform the initial install.
+A2: No. CBTOOL assumes that the application binaries are already installed on the image. It will configure and start the applications automatically (as explained [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)) but you will have to perform the initial install. Some (but not all) workloads do have an automated installer, which can be invoked with ```~/cbtool/install --wks <workload type>```. Not however, that you still have to: a) boot a VM, b) run the installer, c) run ```~/cbtool/scripts/common/cb_prepare_for_capture.sh```, d) capture the VM and e) add the VM back into the ```[VM_TEMPLATES]``` section of your private cloud configuration file.
 
 ***
 
@@ -180,7 +180,9 @@ A10: Yes. On the CLI, just type ```cldalter ai_defaults dont_start_load_manager=
 
 **Q11**: <a name="q11"/>I have an external Redis/MongoDB node (or set of nodes) that I would like to use as _Object Store_/_Metric Store_ for CBTOOL. Which configurations do I need to change to "point" CBTOOL to these?
 
-A11: Assuming that the _Object and Metric Stores_ are reachable through IP address "ABC", add the following line to your "private" configuration file (more information on private configuration files can be found here): 
+A11: ####UPDATE: The "shared" attribute is now the default for _Object and Metric Stores_.####
+
+Assuming that the _Object and Metric Stores_ are reachable through IP address "ABC", add the following line to your "private" configuration file (more information on private configuration files can be found here): 
 
 ...
 
@@ -201,11 +203,14 @@ USAGE = shared
 ....
 
 Please note the "shared" attribute means that CBTOOL will stop controlling the Stores' state (i.e., it will stop trying to automatically start it every time the CLI is run). Also keep in mind that it is important for the network latency between the CBTOOL orchestrator node, this external node that houses the _Object Store_/_Metric Store_ and the instantiated VMs might play an important role, specially when performance data is being collected at a high frequency.
+
 ***
 
 **Q12**: <a name="q12"/>In the [USER-DEFINED] section of many clouds (e.g., OpenStack, Amazon EC2) there are two attributes relating to SSH keys (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME for OpenStack). This seems confusing. What exactly are these?
 
-A12: Let's use OpenStack (OSK) as an example. The OSK_KEY_NAME is the name of the (public) key that will be "injected" on an image before it is booted. For instance, in OpenStack, the key is normally injected in ```/root/.ssh/authorized_keys```, allowing a user to login on a VM after the boot as root. This attribute refers to a key that is managed directly by the OpenStack cloud.
+A12: ####UPDATE: CBTOOL can now automatically create SSH keys. A typical user will not have to deal with these complexities anymore.####
+
+Let's use OpenStack (OSK) as an example. The OSK_KEY_NAME is the name of the (public) key that will be "injected" on an image before it is booted. For instance, in OpenStack, the key is normally injected in ```/root/.ssh/authorized_keys```, allowing a user to login on a VM after the boot as root. This attribute refers to a key that is managed directly by the OpenStack cloud.
 
 On other hand, OSK_SSH_KEY_NAME is the name of the key used to login on a VM as the user (non-root) specified by OSK_LOGIN. This key will not (necessarily) be injected on the image. It is expected that the key and username specified by OSK_SSH_KEY_NAME and OSK_LOGIN are pre-defined on the VM. These attributes are not managed (or known at all) by the OpenStack cloud.
 
@@ -223,15 +228,11 @@ OSK_ACCESS = https://identity.api.rackspacecloud.com/v2.0/
 
 OSK_CREDENTIALS = ```YOUR_RACKSPACE_USER```-```YOUR_RACKSPACE_API_KEY```-```YOUR_RACKSPACE_USER```
 
-OSK_KEY_NAME = cloudbenchkey
-
 OSK_SECURITY_GROUPS = default
 
 OSK_INITIAL_VMCS = DFW:sut
 
 OSK_LOGIN = cbuser
-
-OSK_SSH_KEY_NAME = cb_id_rsa
 
 The possible values for the OSK_INITIAL_VMCS attribute are either "DFW:sut", "ORD:sut", or both.
 The "RACKSPACE_API_KEY" can be obtained from the "Rackspace Control Panel". Go to the upper right corner, and click on the drop-down menu where your user name is.
@@ -240,7 +241,7 @@ The "RACKSPACE_API_KEY" can be obtained from the "Rackspace Control Panel". Go t
 
 **Q14**: <a name="q14"/>I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?
 
-A14: On the CLI, just type ```cldalter ai_defaults run_application_scripts=False``` and ```cldalter ai_defaults dont_start_load_manager=true```. After this, any VApp deployed with ```aiattach (vapp type)``` will just result in VMs being created and generic configuration scripts being run on each of these, but without any actual application configuration startup and/or load generation. At this point, you can login on the VMs and run the scripts manually to check their correctness. Please don't forget to reset the aforementioned parameters to their default values when you are done with the debugging.
+A14: On the CLI, just type ```appdebug```. After this, any VApp deployed with ```aiattach (vapp type)``` will just result in VMs being created and generic configuration scripts being run on each of these, but without any actual application configuration startup and/or load generation. At this point, you can login on the VMs and run the scripts manually to check their correctness. Please don't forget to do ```appundebug``` afterwards.
 
 During normal use, each script send messages at key points of their execution back to the _Log Store_. The messages can be read as they arrive by ```tail -f ~/cbtool/stores/logs/remotescripts.log```.
 
@@ -329,21 +330,7 @@ A25: Instead of removing the _Virtual Application Submitter_, which would result
 ***
 **Q26**: <a name="q26"/> I want to run the CBTOOL orchestrator node outside the cloud/I want to run a single large CBTOOL orchestrator node that benchmarks multiple clouds. How should I configure CBTOOL?
 
-A26: The main problem is the fact that the CBTOOL orchestrator node has to remotely execute commands on the VMs through ssh (during the initial _Virtual Application_ deployment). If the just instantiated VMs only have cloud-specific private IP addresses and the orchestrator node is outside the cloud, there is no way to initiate a connection *from* the outside and *into* the VM. To overcome this problem, a "jump host" can be used by CBTOOL. Using OpenStack as an example, the "jump host" can be simply a VM with a floating IP assigned to it (only a *single* jump_host per-cloud network is needed). Add the following entry to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5): 
-
-...
-
-[VM_DEFAULTS]
-
-CHECK_BOOT_COMPLETE = run_command_/bin/true
-
-JUMP_HOST = "IP ADDRESS OF THE JUMP HOST"
-
-...
-    
-The "check_boot_complete" parameter will instruct CB to check if the VM is fully booted by running "/bin/true" over SSH (which goes through the "jump box"), instead of the usual check for the openness of the port 22 (which is impossible, since the orchestrator node does not have direct network access to the VM). The second parameter indicates the IP address of the host designated as the actual "jump box". It is expected that this host is passwordless accessible from the ON and that it has the binary "nc" (netcat) installed on it. The method employed to transparently access the VM through the "jump box" is the use of the "ProxyCommand" in a custom ssh configuration file (automatically generated by CB).
-
-In some clouds (such as OpenStack), the JUMP_HOST VM can be automatically created (with an automatically assigned floating IP) by CB, upon the specification of the value "$True" (i.e., JUMP_HOST = $True) as IP address for the "jump box".
+A26: This [how to](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-the-CloudBench-orchestrator-outside-of-the-cloud-%28or-with-multiple-tenant-networks%29)
 ***
 **Q27**: <a name="q27"/> How can I control the operation (e.g., vmattach) parallelism in CBTOOL?
 
