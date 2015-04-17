@@ -330,7 +330,7 @@ A25: Instead of removing the _Virtual Application Submitter_, which would result
 ***
 **Q26**: <a name="q26"/> I want to run the CBTOOL orchestrator node outside the cloud/I want to run a single large CBTOOL orchestrator node that benchmarks multiple clouds. How should I configure CBTOOL?
 
-A26: This [how to](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-the-CloudBench-orchestrator-outside-of-the-cloud-%28or-with-multiple-tenant-networks%29)
+A26: This [how to](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-the-CloudBench-orchestrator-outside-of-the-cloud-%28or-with-multiple-tenant-networks%29) will show you how to do this.
 ***
 **Q27**: <a name="q27"/> How can I control the operation (e.g., vmattach) parallelism in CBTOOL?
 
