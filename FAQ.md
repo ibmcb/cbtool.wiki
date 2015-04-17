@@ -180,7 +180,7 @@ A10: Yes. On the CLI, just type ```cldalter ai_defaults dont_start_load_manager=
 
 **Q11**: <a name="q11"/>I have an external Redis/MongoDB node (or set of nodes) that I would like to use as _Object Store_/_Metric Store_ for CBTOOL. Which configurations do I need to change to "point" CBTOOL to these?
 
-A11: ####UPDATE: The "shared" attribute is now the default for _Object and Metric Stores_.####
+A11: **UPDATE: The "shared" attribute is now the default for _Object and Metric Stores_.**
 
 Assuming that the _Object and Metric Stores_ are reachable through IP address "ABC", add the following line to your "private" configuration file (more information on private configuration files can be found here): 
 
@@ -208,7 +208,7 @@ Please note the "shared" attribute means that CBTOOL will stop controlling the S
 
 **Q12**: <a name="q12"/>In the [USER-DEFINED] section of many clouds (e.g., OpenStack, Amazon EC2) there are two attributes relating to SSH keys (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME for OpenStack). This seems confusing. What exactly are these?
 
-A12: ####UPDATE: CBTOOL can now automatically create SSH keys. A typical user will not have to deal with these complexities anymore.####
+A12: **UPDATE: CBTOOL can now automatically create SSH keys. A typical user will not have to deal with these complexities anymore.**
 
 Let's use OpenStack (OSK) as an example. The OSK_KEY_NAME is the name of the (public) key that will be "injected" on an image before it is booted. For instance, in OpenStack, the key is normally injected in ```/root/.ssh/authorized_keys```, allowing a user to login on a VM after the boot as root. This attribute refers to a key that is managed directly by the OpenStack cloud.
 
