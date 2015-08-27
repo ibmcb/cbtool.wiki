@@ -55,7 +55,7 @@
  
 ![Option3](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option4.png)
 
-* Additional (OpenStack-specific, many thanks for [Joe Talerico](https://github.com/jtaleric?tab=activity) for coming up with this elegant solution)
+* Additional (OpenStack-specific, many thanks to [Joe Talerico](https://github.com/jtaleric?tab=activity) for coming up with this elegant solution)
    * Make the Orchestrator part of the neutron network:
 
       1. On the CloudBench host, install ovs and neutron-openvswitch-agent. For  the config files, simply copied over one of the compute nodes config files for neutron piece.
