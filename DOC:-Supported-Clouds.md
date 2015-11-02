@@ -56,7 +56,7 @@
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>Google Compute Engine<sup>8</sup></td>
+    <td>Google Compute Engine</td>
     <td>gce</td>
     <td>Native python client</td>
     <td><p>VM suspend/resume</p><p>VV creation/attachment</p></td>
