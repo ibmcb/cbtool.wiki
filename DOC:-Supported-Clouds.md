@@ -70,7 +70,7 @@
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>NO Operation Cloud<sup>7</sup></td>
+    <td>NO Operation Cloud<sup>8</sup></td>
     <td>nop</td>
     <td>None</td>
     <td>VMs (or Hosts) have to be pre-deployed</td>
