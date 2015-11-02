@@ -49,7 +49,7 @@
     <td>Michael Hines</td>
   </tr>
   <tr>
-    <td>SoftLayer<sup>7</sup></td>
+    <td>SoftLayer</td>
     <td>slr</td>
     <td>Native python client (<a https://github.com/softlayer/softlayer-python">softlayer-python</a>)</td>
     <td><p>VM suspend/resume</p><p>VM capture</p></td>
