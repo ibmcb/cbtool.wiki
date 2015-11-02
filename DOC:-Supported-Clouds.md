@@ -56,10 +56,17 @@
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>Simulated Cloud<sup>8</sup></td>
-    <td>sim</td>
-    <td>None</td>
-    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p></td>
+    <td>SoftLayer<sup>7</sup></td>
+    <td>slr</td>
+    <td>Native python client (<a https://github.com/softlayer/softlayer-python">softlayer-python</a>)</td>
+    <td><p>VM suspend/resume</p><p>VM capture</p></td>
+    <td>Marcio Silva</td>
+  </tr>
+  <tr>
+    <td>Google Compute Engine<sup>8</sup></td>
+    <td>gce</td>
+    <td>Native python client</td>
+    <td><p>VM suspend/resume</p><p>VV creation/attachment</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
