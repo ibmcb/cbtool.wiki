@@ -14,14 +14,14 @@
     <td><p>Marcio Silva</p><p>Michael Hines</p></td>
   </tr>
   <tr>
-    <td>Amazon Elastic Compute Cloud<sup>2</sup><p>**Actively maintaned**</p></td>
+    <td>Amazon Elastic Compute Cloud<sup>2</sup><p>-------------Actively maintaned</p></td>
     <td>ec2</td>
     <td>Native python client (<a href=https://github.com/boto/boto">boto</a>)</td>
     <td><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p></td>
     <td><p>Marcio Silva</p><p>Michael Hines</p></td>
   </tr>
   <tr>
-    <td>OpenStack<sup>3</sup><p>**Actively maintaned**</p></td>
+    <td>OpenStack<sup>3</sup><p>-------------Actively maintaned</p></td>
     <td>osk</td>
     <td>Native python client (<a href=https://github.com/openstack/python-novaclient">novaclient</a>)</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p><p>Automatically create "jump host" VM</p></td>
