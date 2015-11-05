@@ -5,6 +5,7 @@
     <th>Access Method</th>
     <th>Additional Capabilities</th>
     <th>Authors</th>
+    <th>State</th>
   </tr>
   <tr>
     <td>Parallel Libvirt Manager<sup>1</sup></td>
