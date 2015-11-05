@@ -35,7 +35,7 @@
     <td>Daniel Bowers</td>
   </tr>
   <tr>
-    <td>CloudStack<sup>5</sup><p>**Not maintaned**</p></td>
+    <td>CloudStack<sup>5</sup><p>-------------Not maintaned</p></td>
     <td>csk</td>
     <td>Native python client (<a href=https://github.com/jasonhancock/cloudstack-python-client">cloudstack-python-client</a>)</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p></td>
