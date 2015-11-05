@@ -1,8 +1,9 @@
 ## High-level:
 
-1. Many private clouds (and even public clouds) users will likely not have the benchmark tool on the same L3 network as the cloud they want to benchmark.
-2. Some users do have the tool inside the cloud but even then may have different L2 networks configured between tenants even in the same region.
+1. Users of many private clouds (and even public clouds) will sometimes not have the benchmark tool on the same L3 network as the cloud they want to benchmark.
+2. Some users do, in fact, have the tool inside the cloud but, even then, may employ different L2 networks configured between tenants even in the same region.
 3. Some cloud virtual machines do not have public internet access at all.
+4. Some users inevitably run the tool itself on their laptops against the cloud.
 
 ## How it works:
 
@@ -12,7 +13,7 @@
 4. After bootstrapping is complete, all intra-workload traffic happens across the normal L3 network within the cloud (not the VPN network). For example, all load generating traffic and application-specific communication that requires higher performance stays within the cloud.
 
 ## CAVEATS: 
-1. Cloud-init support is specific to each cloud supported by cloudbench. Currently, this only includes Openstack and DigitalOcean. If it has not been implemented by your driver, then cloudbench cannot function because there are many forms of communication that need to happen between the tool and the cloud, including logging, database management, monitoring, and bootstrapping.
+1. Cloud-init support is specific to each cloud supported by cloudbench. If it has not been implemented by your driver, then cloudbench cannot function because there are many forms of communication that need to happen between the tool and the cloud, including logging, database management, monitoring, and bootstrapping (again, not including high-performance intra-workload traffic).
 
 ## SETUP:
 
@@ -33,21 +34,20 @@ Put the following into your configuration file:
 1. After you have started up cloudbench, you will get three OpenVPN configuration files automatically generated for you:
   - cbtool/configs/XXXXX_server.conf    # This one needs to be copied to a publicly-accessible location
   - cbtool/configs/XXXXX_client.conf    # This one use used by the tool itself.
-  - cbtool/configs/XXXXX_mongo.conf     # Optional: This one allows you to join any more powerful external
-                                      # mongodb cluster that you may already have available
+  - cbtool/configs/XXXXX_mongo.conf     # Optional: This one allows you to join any more powerful external mongodb cluster that you may already have available
 
 
-2. Next, after the tool is started, copy the file cbtool/configs/XXXXX_server.conf to a publicly-accessible server that both VMs in the and the tool can reach. Where it goes is entirely up to you, as every L2/L3 network is different. After you copy it, start openvpn like this:
+2. Next, after the tool is started, copy the file cbtool/configs/XXXXX_server.conf to some kind of shared-access server that both VMs in the and the tool can reach. It does not necessarily need to be on the public internet: It just needs to be reachable at an IP that both the tool and the VMs can see. Where it goes is entirely up to you, as every L2/L3 network is different. After you copy it, start openvpn like this:
    
     > openvpn --config XXXXX_server.conf --daemon
   - NOTE: A log file is referenced in the configuration file. Refer to it for debugging.
 
-2. After the VPN server is running, make sure that the VPN client is connected to it. If it's not running, feel free to start it manually, as you likely will not have started the VPN server before the tool was started. 
+2. After the VPN server is running, make sure that the VPN client is connected to it. If it's not running, feel free to start it manually, as you likely will not have started the VPN server before the tool was started. The tool does make an attempt to start it for you, but do check the OpenVPN log referenced in the client configuration file for any failures to reconnect to the server after you have started it.
     > openvpn --config cbtool/configs/generated/XXXXX_client.conf --daemon
   - NOTE: A log file is referenced in the configuration file. Refer to it for debugging.
   - NOTE: The same goes for the XXXXX_mongo.conf file, should your mongodb cluster be located elsewhere.
 
-3. Finally, the "SERVER_BOOTSRAP" value will likely be wrong, if the client.conf OpenVPN client has not already been started. After you have started it, you need to lookup the VPN-assigned IP address of the tool itself, locally and update the cloudbench configuration with it:
+3. Finally, the "SERVER_BOOTSRAP" value will likely be wrong, if the OpenVPN client has not already been started. After you have started it, you need to lookup the VPN-assigned IP address of the tool itself, locally and update the cloudbench configuration with it:
 
     > cbtool$ ifconfig tun0 | grep inet | sed "s/ \+/ /g" | grep -oE "[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+" | head -1
 
@@ -58,6 +58,7 @@ Put the following into your configuration file:
     > ./cb
     > (MYDIGITALOCEAN) cldalter vpn server_bootstrap 10.9.0.6
   - NOTE: You can also do this on the GUI's configuration tab
+  - NOTE: The VMs will depend on this IP for bootstrapping, so if you reboot the machine running the tool and the client gets a new VPN-assigned IP address, the tool has no way of knowing this and you would need to re-execute the 'cldalter' command to keep the tool informed.
 
 Now you should be all set. Your benchmarks will now perform all tool <==> cloud communication over the VPN and will keep all intra-workload communication inside the cloud.
 
