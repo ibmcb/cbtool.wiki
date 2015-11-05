@@ -7,70 +7,70 @@
     <th>Authors</th>
   </tr>
   <tr>
-    <td>Parallel Libvirt Manager<sup>1</sup><p>Not maintaned</p></td>
+    <td>Parallel Libvirt Manager<sup>1</sup><p>**Not maintaned**</p></td>
     <td>plm</td>
     <td>Native python client (<a href="http://libvirt.org/">libvirt</a>)</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p></td>
     <td><p>Marcio Silva</p><p>Michael Hines</p></td>
   </tr>
   <tr>
-    <td>Amazon Elastic Compute Cloud<sup>2</sup></td>
+    <td>Amazon Elastic Compute Cloud<sup>2</sup><p>**Actively maintaned**</p></td>
     <td>ec2</td>
     <td>Native python client (<a href=https://github.com/boto/boto">boto</a>)</td>
     <td><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p></td>
     <td><p>Marcio Silva</p><p>Michael Hines</p></td>
   </tr>
   <tr>
-    <td>OpenStack<sup>3</sup></td>
+    <td>OpenStack<sup>3</sup><p>**Actively maintaned**</p></td>
     <td>osk</td>
     <td>Native python client (<a href=https://github.com/openstack/python-novaclient">novaclient</a>)</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p><p>Automatically create "jump host" VM</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>VMware vCloud Director<sup>4</sup></td>
+    <td>VMware vCloud Director<sup>4</sup><p>**Not maintaned**</p></td>
     <td>vcd</td>
     <td>3rd-party python client (<a href=https://github.com/apache/libcloud">libcloud</a>)</td>
     <td><p>VM suspend/resume</p><p>VM capture</p></td>
     <td>Daniel Bowers</td>
   </tr>
   <tr>
-    <td>CloudStack<sup>5</sup></td>
+    <td>CloudStack<sup>5</sup><p>**Not maintaned**</p></td>
     <td>csk</td>
     <td>Native python client (<a href=https://github.com/jasonhancock/cloudstack-python-client">cloudstack-python-client</a>)</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p></td>
     <td><p>YongHun Jeon</p><p>JaeHoon Jung</p></td>
   </tr>
   <tr>
-    <td>IBM Smart Cloud Provisioning<sup>6</sup></td>
+    <td>IBM Smart Cloud Provisioning<sup>6</sup><p>**Not maintaned**</p></td>
     <td>scp</td>
     <td>XML-RPC with a deployed daemon</td>
     <td><p>VM suspend/resume</p><p>VM capture</p></td>
     <td>Michael Hines</td>
   </tr>
   <tr>
-    <td>SoftLayer</td>
+    <td>SoftLayer<p>**Actively maintaned**</p></td>
     <td>slr</td>
     <td>Native python client (<a https://github.com/softlayer/softlayer-python">softlayer-python</a>)</td>
     <td><p>VM suspend/resume</p><p>VM capture</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>Google Compute Engine</td>
+    <td>Google Compute Engine<p>**Actively maintaned**</p></td>
     <td>gce</td>
     <td>Native python client</td>
     <td><p>VM suspend/resume</p><p>VV creation/attachment</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>Simulated Cloud<sup>7</sup></td>
+    <td>Simulated Cloud<sup>7</sup><p>**Actively maintaned**</p></td>
     <td>sim</td>
     <td>None</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>NO Operation Cloud<sup>8</sup></td>
+    <td>NO Operation Cloud<sup>8</sup><p>**Actively maintaned**</p></td>
     <td>nop</td>
     <td>None</td>
     <td>VMs (or Hosts) have to be pre-deployed</td>
