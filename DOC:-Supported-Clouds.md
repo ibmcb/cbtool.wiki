@@ -28,7 +28,7 @@
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>VMware vCloud Director<sup>4</sup><p>**Not maintaned**</p></td>
+    <td>VMware vCloud Director<sup>4</sup><p>-------------Not maintaned</p></td>
     <td>vcd</td>
     <td>3rd-party python client (<a href=https://github.com/apache/libcloud">libcloud</a>)</td>
     <td><p>VM suspend/resume</p><p>VM capture</p></td>
