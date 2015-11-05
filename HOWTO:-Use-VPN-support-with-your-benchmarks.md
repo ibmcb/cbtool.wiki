@@ -56,6 +56,7 @@ Put the following into your configuration file:
 4. Now, you will need to update the tool with this IP:
 
     > ./cb
+
     > (MYDIGITALOCEAN) cldalter vpn server_bootstrap 10.9.0.6
   - NOTE: You can also do this on the GUI's configuration tab
   - NOTE: The VMs will depend on this IP for bootstrapping, so if you reboot the machine running the tool and the client gets a new VPN-assigned IP address, the tool has no way of knowing this and you would need to re-execute the 'cldalter' command to keep the tool informed.
