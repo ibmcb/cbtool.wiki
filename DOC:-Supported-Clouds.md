@@ -7,7 +7,7 @@
     <th>Authors</th>
   </tr>
   <tr>
-    <td>Parallel Libvirt Manager<sup>1</sup><p>-----------Not maintaned</p></td>
+    <td>Parallel Libvirt Manager<sup>1</sup><p>-------------Not maintaned</p></td>
     <td>plm</td>
     <td>Native python client (<a href="http://libvirt.org/">libvirt</a>)</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p></td>
