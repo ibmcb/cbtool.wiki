@@ -3,7 +3,7 @@
 1. Users of many private clouds (and even public clouds) will sometimes not have the benchmark tool on the same L3 network as the cloud they want to benchmark.
 2. Some users do, in fact, have the tool inside the cloud but, even then, may employ different L2 networks configured between tenants even in the same region.
 3. Some cloud virtual machines do not have public internet access at all.
-4. Some users inevitably run the tool itself on their laptops against the cloud.
+4. Some users inevitably run the tool itself on their laptops against the cloud, again on different networks.
 
 ## How it works:
 
