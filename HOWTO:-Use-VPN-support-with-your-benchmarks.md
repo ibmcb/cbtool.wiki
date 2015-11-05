@@ -50,6 +50,7 @@ Put the following into your configuration file:
 3. Finally, the "SERVER_BOOTSRAP" value will likely be wrong, if the client.conf OpenVPN client has not already been started. After you have started it, you need to lookup the VPN-assigned IP address of the tool itself, locally and update the cloudbench configuration with it:
 
     > cbtool$ ifconfig tun0 | grep inet | sed "s/ \+/ /g" | grep -oE "[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+" | head -1
+
     > 10.9.0.6
 
 4. Now, you will need to update the tool with this IP:
