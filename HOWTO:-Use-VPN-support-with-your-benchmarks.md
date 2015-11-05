@@ -47,7 +47,7 @@ Put the following into your configuration file:
   - NOTE: A log file is referenced in the configuration file. Refer to it for debugging.
   - NOTE: The same goes for the XXXXX_mongo.conf file, should your mongodb cluster be located elsewhere.
 
-3. Finally, the "SERVER_BOOTSRAP" value will likely be wrong, if the OpenVPN client has not already been started. After you have started it, you need to lookup the VPN-assigned IP address of the tool itself, locally and update the cloudbench configuration with it:
+3. Finally, the "SERVER_BOOTSTRAP" value will likely be wrong, if the OpenVPN client has not already been started. After you have started it, you need to lookup the VPN-assigned IP address of the tool itself, locally and update the cloudbench configuration with it:
 
     > cbtool$ ifconfig tun0 | grep inet | sed "s/ \+/ /g" | grep -oE "[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+" | head -1
 
