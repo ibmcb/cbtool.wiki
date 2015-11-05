@@ -32,7 +32,7 @@ Put the following into your configuration file:
 ## RUNNING:
 
 1. After you have started up cloudbench, you will get three OpenVPN configuration files automatically generated for you:
-  - cbtool/configs/XXXXX_server.conf    # This one needs to be copied to a publicly-accessible location
+  - cbtool/configs/XXXXX_server.conf    # This one needs to be copied to a server with a shared-access IP address
   - cbtool/configs/XXXXX_client.conf    # This one use used by the tool itself.
   - cbtool/configs/XXXXX_mongo.conf     # Optional: This one allows you to join any more powerful external mongodb cluster that you may already have available
 
