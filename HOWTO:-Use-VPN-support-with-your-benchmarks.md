@@ -21,13 +21,14 @@ Put the following into your configuration file:
 
     [VM_DEFAULTS]   # You can optionally conditionalize this to your cloud like other paramters
     USE_VPN_IP = $True
+    VPN_ONLY = $True
     USERDATA = $True   # Implemented exclusively by each particular cloud driver
 
     [VPN]
     SERVER_IP = x.x.x.x          # shared-access IP address hosting server.conf file from cbtool/configs/generated
     SERVER_BOOTSTRAP = 10.9.0.6  # The VPN-assigned IP address of the orchestration server/cbtool
     NETWORK = 10.9.0.0           # User-chosen
-    SERVER_PORT = 3001           # User-chosen
+    SERVER_PORT = 1194           # User-chosen
 
 ## RUNNING:
 
