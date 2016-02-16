@@ -352,7 +352,9 @@ RUNSTATE_PARALLELISM = 5
 
 IMPORTANT: These same parameters are used by CBTOOL during the execution of the "clddetach" operation.
 
-*** 
+***
+**Q28**: <a name="q28"/> How can I debug vmattach errors in the post-instance start phase?
+
 A28: First of all, instruct CBTOOL to deploy the instances without attempting to establishing contact to these, by running the following commands on the CLI :
 
 ```cldalter vm_defaults check_boot_complete wait_for_0```
