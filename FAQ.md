@@ -366,6 +366,7 @@ A28: First of all, instruct CBTOOL to deploy the instances without attempting to
 After that, just run ```vmattach tinyvm``` once. Check that the instance was properly deployed by issuing ```vmlist```. Then get all the relevant information about the instance with ```vmshow vm_1```. Please take note of the following attributes: "credentials_dir", "ssh_key_name", "login", and "prov_cloud_ip". Then move to a separate bash prompt and:
 
 a) try to ping "prov_cloud_ip"
+
 b) try to ssh with command line such as ssh -i "credentials_dir"/"ssh_key_name" "login"@"prov_cloud_ip"
 
 NOTE: There is a small utility, called "cbssh", that could be used to directly. To try it, just run - on a bash prompt - "cd ~cbtool; ~/cbtool/cbssh vm_1", and you should be able to login on the node.
