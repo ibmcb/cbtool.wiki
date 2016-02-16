@@ -30,6 +30,7 @@
 26. [I want to run the CBTOOL orchestrator node outside the cloud/I want to run a single large CBTOOL orchestrator node that benchmarks multiple clouds. How should I configure CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q26)
 27. [How can I control the operation (e.g., vmattach) parallelism in CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q27)
 28. [How can I debug vmattach errors in the post-instance start phase?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q28)
+
 ***
 ***
 ***
@@ -360,4 +361,9 @@ A28: First of all, instruct CBTOOL to deploy the instances without attempting to
 
 ```cldalter vm_defaults run_generic_scripts False```
 
-After that, just run ```vmattach tinyvm``` once. Check that the instance was properly deployed by issuing ```vmlist```. Then get all the relevant information about the instance with ```vmshow vm_1```. Please take note of the following attributes: "credentials_dir", "ssh_key_name", "login", and "prov_cloud_ip".
+After that, just run ```vmattach tinyvm``` once. Check that the instance was properly deployed by issuing ```vmlist```. Then get all the relevant information about the instance with ```vmshow vm_1```. Please take note of the following attributes: "credentials_dir", "ssh_key_name", "login", and "prov_cloud_ip". Then move to a separate bash prompt and:
+
+a) try to ping "prov_cloud_ip"
+b) try to ssh with command line such as ssh -i "credentials_dir"/"ssh_key_name" "login"@"prov_cloud_ip"
+
+NOTE: There is a small utility, called "cbssh", that could be used to directly. To try it, just run - on a bash prompt - "cd ~cbtool; ~/cbtool/cbssh vm_1", and you should be able to login on the node.
