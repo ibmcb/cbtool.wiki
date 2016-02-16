@@ -29,7 +29,7 @@
 25. [I have a _Virtual Application Submitter_ (VAppS) (_Application Instance Deployment Request Submitter_ (AIDRS)) and just want to have it immediately stopping the deployment of new _Virtual Application_ instances, while still removing the ones already created, once their lifetime expires. How can I do it?] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q25)
 26. [I want to run the CBTOOL orchestrator node outside the cloud/I want to run a single large CBTOOL orchestrator node that benchmarks multiple clouds. How should I configure CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q26)
 27. [How can I control the operation (e.g., vmattach) parallelism in CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q27)
-
+28. [How can I debug vmattach errors in the post-instance start phase?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q28)
 ***
 ***
 ***
@@ -350,4 +350,14 @@ RUNSTATE_PARALLELISM = 5
 ...
 
 IMPORTANT: These same parameters are used by CBTOOL during the execution of the "clddetach" operation.
-  
+
+*** 
+A28: First of all, instruct CBTOOL to deploy the instances without attempting to establishing contact to these, by running the following commands on the CLI :
+
+```cldalter vm_defaults check_boot_complete wait_for_0```
+
+```cldalter vm_defaults transfer_files False```
+
+```cldalter vm_defaults run_generic_scripts False```
+
+After that, just run ```vmattach tinyvm``` once. Check that the instance was properly deployed by issuing ```vmlist```. Then get all the relevant information about the instance with ```vmshow vm_1```. Please take note of the following attributes: "credentials_dir", "ssh_key_name", "login", and "prov_cloud_ip".
