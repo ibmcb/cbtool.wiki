@@ -55,8 +55,18 @@
 
                  [VM_DEFAULTS]
                  USE_VPN_IP = $True
+                 VPN_ONLY = $True
+                 USERDATA = $True 
                  Note: This will auto set START_SERVER = $True in the Global Object [VPN]
- 
+
+         or 
+
+                 [VM_DEFAULTS]
+                 USE_VPN_IP = $True
+                 VPN_ONLY = $False
+                 USERDATA = $True 
+                 Note: This will auto set START_SERVER = $True in the Global Object [VPN]
+
 ![Option3](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option4.png)
 
 ***
