@@ -8,12 +8,20 @@
 
     - Once done, do not forget to disable the debug mode by issuing the command ```vmundev```
 
-    - NOTE: There is a small utility, called "cbssh", that could be used to directly connect to the VMs. To try it, just run - on a bash prompt - "cd ~cbtool; ~/cbtool/cbssh vm_1", and you should be able to login on the node.
+    - NOTE: There is a small utility, called "cbssh", that could be used to directly connect to the VMs. To try it, just run - on a bash prompt - ```cd ~/cbtool; ~/cbtool/cbssh vm_1```, and you should be able to login on the node.
 
 - Debugging single-VApp attachment errors (e.g. ```aiattach nullworkload```):
 
     - First of all, instruct CBTOOL to deploy the Virtual Application instances without attempting to run the configuration scripts on its multiple VMs, by running the command ```appdev```.
 
     - After that, just run ```aiattach nullworkload``` once. CBTOOL will output each command that would have been executed against each one of the VMs that compose the VApp. At this point, you can just execute the command yourself and check what could be wrong. *IMPORTANT:Please note that some command should be executed in parallel (or at least in a non-sequential manner) and therefore might required multiple prompts for overlapping execution*. 
+
+    - Once done, do not forget to disable the debug mode by issuing the command ```appundev```
+
+- Debugging absence of performance metrics on single-VApp attachment errors (e.g. ```aiattach nullworkload```):
+
+    - First of all, instruct CBTOOL to fully deploy the Virtual Application instance, but do not start the actual load generation by running the command ```appnoload```.
+
+    - After that, just run ```aiattach nullworkload``` once. At the very end, CBTOOL will output a message such as "Load Manager will NOT be automatically started on VM NAME during the deployment of VAPP NAME...". After that just login on the VM name with ```cd ~cbtool; ~/cbtool/cbssh VM NAME```, and then run ```/usr/local/bin/cbloadman```  
 
     - Once done, do not forget to disable the debug mode by issuing the command ```appundev```
