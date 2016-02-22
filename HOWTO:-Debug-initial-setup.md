@@ -22,6 +22,6 @@
 
     - First of all, instruct CBTOOL to fully deploy the Virtual Application instance, but do not start the actual load generation by running the command ```appnoload```.
 
-    - After that, just run ```aiattach nullworkload``` once. At the very end, CBTOOL will output a message such as "**Load Manager will NOT be automatically started on VM NAME during the deployment of VAPP NAME...**". After that just login on the VM name with ```cd ~cbtool; ~/cbtool/cbssh VM NAME```, and then run ```/usr/local/bin/cbloadman```  
+    - After that, just run ```aiattach nullworkload``` once. At the very end, CBTOOL will output a message such as "**Load Manager will NOT be automatically started on VM NAME during the deployment of VAPP NAME...**". After the _Virtual Application_ attachment completes, just move to another terminal and login on the VM name with ```cd ~cbtool; ~/cbtool/cbssh VM NAME```, and then run ```/usr/local/bin/cbloadman```.
 
     - Once done, do not forget to disable the debug mode by issuing the command ```appundev```
