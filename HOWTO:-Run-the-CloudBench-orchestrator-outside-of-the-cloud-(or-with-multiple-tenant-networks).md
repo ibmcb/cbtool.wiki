@@ -6,6 +6,7 @@
 
 * Here are five potential solutions for the problem. Each solution contains a (very brief) pro/cons, a diagram, and the CB attributes that need to be set on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ#q5)
 
+***
 * Option 0: Sidestep the problem by running the CB Orchestrator directly in the Cloud:
    * Comment: In a small cloud, the CB Orchestrator might impact the results due its [own resource requirements](https://github.com/ibmcb/cbtool/wiki/FAQ#q15)
    * Pros: Simple and robust setup, probably the highest network performance.
@@ -13,6 +14,7 @@
 
 ![Option1](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option1.png)
 
+***
 * Option 1: Flat or Provider Network
    * Comment: just have the VMs to be connected to networks that, albeit different, are accessible through one or more routers
    * Pros: Simple and robust setup
@@ -31,6 +33,7 @@
     
 ![Option2](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option2.png)
 
+***
 * Option 2: Jumphost (Jumpbox)
    * Comment: CB can automatically create a Jumphost/Jumpbox, in the form of a "tiny" VM that is connected to all networks on the cloud.
    * Pros: Simple (but not particularly robust) setup.
@@ -43,6 +46,7 @@
  
 ![Option3](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option3.png)
 
+***
 * Option 3: CB's VPN server.
    * Comment: CB can automatically start an OpenVPN server, and then use cloud-init to have the VMs to automatically connect to the VPN network and publish their VPN-reachable IP address.
    * Pros: Single IP address space for multiple networks.
@@ -55,6 +59,7 @@
  
 ![Option3](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option4.png)
 
+***
 * Additional (OpenStack-specific, many thanks to [Joe Talerico](https://github.com/jtaleric?tab=activity) for coming up with this elegant solution)
    * Make the Orchestrator part of the neutron network:
 
