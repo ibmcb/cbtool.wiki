@@ -242,9 +242,7 @@ The "RACKSPACE_API_KEY" can be obtained from the "Rackspace Control Panel". Go t
 
 **Q14**: <a name="q14"/>I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?
 
-A14: On the CLI, just type ```appdebug```. After this, any VApp deployed with ```aiattach (vapp type)``` will just result in VMs being created and generic configuration scripts being run on each of these, but without any actual application configuration startup and/or load generation. At this point, you can login on the VMs and run the scripts manually to check their correctness. Please don't forget to do ```appundebug``` afterwards.
-
-During normal use, each script send messages at key points of their execution back to the _Log Store_. The messages can be read as they arrive by ```tail -f ~/cbtool/stores/logs/remotescripts.log```.
+A14: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
 
 ***
 
