@@ -42,7 +42,7 @@
 
                 [VM_DEFAULTS]
                 USE_JUMPHOST = $True
-                Note: This will auto set CREATE_JUMPHOST = $True    
+     Note: This will auto set CREATE_JUMPHOST = $True    
  
 ![Option3](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_cloud_virtual_network_option3.png)
 
@@ -57,10 +57,11 @@
                  USE_VPN_IP = $True
                  VPN_ONLY = $True
                  USERDATA = $True 
-                 Note1: This will auto set START_SERVER = $True in the Global Object [VPN]
-                 Note2: With this configuration, the Orchestrator will reach back into the attached VMs through the VPN network, but the VMs will establish communication back to the Orchestrator (e.g., Object Store, Metric Store) through the cloud's L3 Network (e.g., OpenStack Neutron L3 agents).
+     
+      Note1: This will auto set START_SERVER = $True in the Global Object [VPN]
+      Note2: With this configuration, the Orchestrator will reach back into the attached VMs through the VPN network, but the VMs will establish communication back to the Orchestrator (e.g., Object Store, Metric Store) through the cloud's L3 Network (e.g., OpenStack Neutron L3 agents).
 
-         or 
+      or 
 
                  [VM_DEFAULTS]
                  USE_VPN_IP = $True
