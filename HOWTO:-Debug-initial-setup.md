@@ -1,4 +1,4 @@
-- The first place to look for errors is the log files, located at ```/var/log/cloudbench/USERNAME_```. The Orchestrator-side operations (e.g., vmattach) will be recorded to ```/var/log/cloudbench/USERNAME_operations.log```. When _Virtual Application's_ configuration scripts are executed, the result is logged on ```/var/log/cloudbench/USERNAME_remotescripts.log```. In case of failure it is useful to restart CBTOOL with the option "-v 8"
+- The first place to look for errors is the log files, located at ```/var/log/cloudbench/USERNAME_*```. The Orchestrator-side operations (e.g., vmattach) will be recorded to ```/var/log/cloudbench/USERNAME_operations.log```. When _Virtual Application's_ configuration scripts are executed, the result is logged on ```/var/log/cloudbench/USERNAME_remotescripts.log```. In case of failure it is useful to restart CBTOOL with the option "-v 8"
 
 - Debugging single-VM attachment errors (e.g. ```vmattach tinyvm```):
 
