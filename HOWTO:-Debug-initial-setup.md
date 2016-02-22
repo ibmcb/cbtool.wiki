@@ -14,7 +14,7 @@
 
     - First of all, instruct CBTOOL to deploy the Virtual Application instances without attempting to run the configuration scripts on its multiple VMs, by running the command ```appdev```.
 
-    - After that, just run ```aiattach nullworkload``` once. CBTOOL will output each command that would have been executed against each one of the VMs that compose the VApp. At this point, you can just execute the command yourself and check what could be wrong. *IMPORTANT:Please note that some command should be executed in parallel (or at least in a non-sequential manner) and therefore might required multiple prompts for overlapping execution*. 
+    - After that, just run ```aiattach nullworkload``` once. CBTOOL will output each command that would have been executed against each one of the VMs that compose the VApp. At this point, you can just execute the command yourself and check what could be wrong. **IMPORTANT:Please note that some command should be executed in parallel (or at least in a non-sequential manner) and therefore might required multiple prompts for overlapping execution**. 
 
     - Once done, do not forget to disable the debug mode by issuing the command ```appundev```
 
