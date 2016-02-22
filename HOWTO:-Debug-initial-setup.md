@@ -18,7 +18,7 @@
 
     - Once done, do not forget to disable the debug mode by issuing the command ```appundev```
 
-- Debugging absence of performance metrics on single-VApp attachment errors (e.g. ```aiattach nullworkload```):
+- Debugging absence of performance metrics post single-VApp attachment (e.g. ```aiattach nullworkload```):
 
     - First of all, instruct CBTOOL to fully deploy the Virtual Application instance, but do not start the actual load generation by running the command ```appnoload```.
 
