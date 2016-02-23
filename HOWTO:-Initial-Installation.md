@@ -13,10 +13,11 @@ After the install is executed successfully (i.e., the message ```All dependencie
 
 ## Option B: Docker. 
 
-#### STEP 1 - Added a Docker file to build a fully self-contained orchestrator node. Build
- it by executing ```cd cbtool/docker/orchestrator/; docker build .``` 
+#### STEP 1 - Build the docker image
+```cd cbtool/docker/orchestrator/; docker build .``` 
 
-#### STEP 2 - Run by executing ```docker run -it --privileged=true cb_orchestrator````
+#### STEP 2 - Run an orchestrator node as a Docker
+```docker run -it --privileged=true cb_orchestrator````
 
 #### NOTE: This is a self-contained "fat" docker, running copies of all CBTOOL [stores](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture) processes (e.g., Redis and MongoDB). While this can be used for small-scale experiments (few hundreds of VMs), larger ones (e.g., tens of thousands of VMs) might require dedicated nodes just for the stores, given the [resource requirements](https://github.com/ibmcb/cbtool/wiki/FAQ#q15).
  
