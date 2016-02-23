@@ -51,7 +51,7 @@
    * Comment: CB can automatically start an OpenVPN server, and then use cloud-init to have the VMs to automatically connect to the VPN network and publish their VPN-reachable IP address.
    * Pros: Single IP address space for multiple networks.
    * Cons: Setup complex. Relies on VMs publishing messages back to the orchestrator in a timely fashion.
-   * Configuration:
+   * Configuration ([detailed instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Use-VPN-support-with-your-benchmarks)):
 
                  [VM_DEFAULTS]
                  USE_VPN_IP = $True
