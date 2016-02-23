@@ -4,9 +4,55 @@
 
 * Boot least two VMs (instances) on your cloud (from the image id that will be used as the base for the creation of the CBTOOL image), and make sure that:
 
-   1. Each VM gets a *unique* name assigned by the cloud, and this name is exactly the same that is returned by the command ```hostname``` on the VM. For instance, in OpenStack, the VM name displayed by the execution of the command ```nova show <instance id>``` on the CBTOOL Orchestration Node and by the execution of ```hostname``` on the VM should be the same.
-   2. You have a user created there other than root (the default user for the tool is _cbuser_). At this point, CBTOOL uses a single username to connect to the VMs, requiring the same username to be created on all different base images that will be prepared. Make sure that you can perform passwordless sudo with this username within the VM. For instance, ```sudo ls``` should return without any error.
+   1. Each VM gets a *unique* name assigned by the cloud, and this name is exactly the same that is returned by the command ```hostname``` on the VM. For instance, in OpenStack, the VM name displayed by the execution of the command ```nova show <instance id>``` on the CBTOOL Orchestration Node and by the execution of ```hostname``` on the VM should be the same. ** In other words, make sure that cloud-init works properly on your cloud ***.
+   2. You have a user created there other than root (the default user for the tool is _cbuser_). At this point, CBTOOL uses a single username to connect to the VMs, requiring the same username to be created on all different base images that will be prepared. Make sure that you can perform passwordless sudo with this username within the VM. For instance, ```sudo ls``` should return without any error (warnings such as "unable to resolve hostname" are ok - CBTOOL will automatically configure /etc/hosts later).
    3. You can perform passwordless ssh logins on the newly created VM from CBTOOL Orchestrator Node, with the private ssh key setup during the [cloud preparation] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL). For instance, a command like ```ssh -i ~/cbtool/credentials/cbkey cbuser@<VM IP ADDRESS> ls``` should return with exit status 0.
+   4. The VMs can establish connectivity to multiple Orchestrator [Stores](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture), where [Objects](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects), [Metrics](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection) and [Logs](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging) are stored. By default, these are the following ports:
+
+<table>
+  <tr>
+    <th>Direction</th>
+    <th>Port (Default)</th>
+    <th>Function</th>
+    <th>Comments</th>
+  </tr>
+  <tr>
+    <td>From instances to Orchestrator</p></td>
+    <td>6379</td>
+    <td>Object Store (Redis)</td>
+    <td>Controlled by attribute "PORT" under [OBJECTSTORE]</td>
+  </tr>
+  <tr>
+    <td>From instances to Orchestrator</p></td>
+    <td>27017</td>
+    <td>Metric Store (MongoDB)</td>
+    <td>Controlled by attribute "PORT" under [METRICSTORE]</td>
+  </tr>
+  <tr>
+    <td>From instances to Orchestrator</p></td>
+    <td>5114</td>
+    <td>Log Store (PRIVATE Rsyslog daemon)</td>
+    <td>Controlled by attribute "PORT" under [LOGSTORE]</td>
+  </tr>
+  <tr>
+    <td>From instances to NTP Server (controlled by attribute "TIMESERVER" in [MON_DEFAULTS]</p></td>
+    <td>123</td>
+    <td>NTP Server</td>
+    <td>By default, it assumes a NTP server running on the Orchestraor</td>
+  </tr>
+  <tr>
+    <td>From instances to Orchestrator</p></td>
+    <td>873</td>
+    <td>File Store (PRIVATE Rsync daemon)</td>
+    <td>Controlled by attribute "PORT" under [FILESTORE]</td>
+  </tr>
+  <tr>
+    <td>From instances to Orchestrator</p></td>
+    <td>1194</td>
+    <td>VPN Server (PRIVATE OpenVPN daemon)</td>
+    <td>Controlled by attribute "SERVER_PORT" under [VPN]. Only active when START_SERVER=$True under [VPN]</td>
+  </tr>
+</table>
    4. The VMs have at least 3 GB of root disk space.
 
 * **PLEASE DONT FORGET TO READ THE SECTION [CBTOOL and SSH KEYS](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh).**
