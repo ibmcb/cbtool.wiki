@@ -11,7 +11,18 @@ After the install is executed successfully (i.e., the message ```All dependencie
 
 #### NEXT STEP: Proceed to the section [Run the tool for the first time] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Running-the-tool-for-the-first-time)
 
-## Option B: Manual installation
+## Option B: Docker. 
+
+#### STEP 1 - Added a Docker file to build a fully self-contained orchestrator node. Build
+ it by executing ```cd cbtool/docker/orchestrator/; docker build .``` 
+
+#### STEP 2 - Run by executing ```docker run -it --privileged=true cb_orchestrator````
+
+#### NOTE: This is a self-contained "fat" docker, running copies of all CBTOOL [stores](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture) processes (e.g., Redis and MongoDB). While this can be used for small-scale experiment (few hundreds of VMs), larger experiments (e.g., tens of thousands of VMs) might require dedicated nodes just for the stores, given the [resource requirements](https://github.com/ibmcb/cbtool/wiki/FAQ#q15).
+ 
+#### NEXT STEP: Proceed to the section [Run the tool for the first time] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Running-the-tool-for-the-first-time)
+
+## Option C: Manual installation
 
 - Before starting, make sure that some specific packages are installed
 
