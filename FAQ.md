@@ -188,17 +188,13 @@ Assuming that the _Object and Metric Stores_ are reachable through IP address "A
 ...
 ```
 [OBJECTSTORE]
-
 HOST = ABC
-
 USAGE = shared
 ```
 ...
 ````
 [METRICSTORE]
-
 HOST = ABC
-
 USAGE = shared
 ```
 ...
@@ -206,9 +202,7 @@ USAGE = shared
 ...
 ````
 [LOGSTORE]
-
 HOST = ABC
-
 USAGE = shared
 ```
 ....
