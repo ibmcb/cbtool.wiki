@@ -19,7 +19,7 @@
 (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q15)
 16. [I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! Please make sure that the network "private" can be found VMC NNNN**](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q16)
 17. [I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! None of the image ids used by any VM "role" were detected in this OpenStack cloud. Please register at least one of the following images:...**](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q17)
-18. [Can I use CBTOOL with OpenStack's "Nova Fake Driver"?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q18)  
+18. [Can I use CBTOOL with OpenStack's Nova "Fake Driver"?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q18)  
 19. [Can I use CBTOOL to deploy and run _Virtual Applications_ on bare-metal nodes, or even pre-deployed, already running VMs?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q19)
 20. [How can I quickly check the number of VMs failed/deployed?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q20)
 21. [I have a VM image that was configured to run a certain application with a username different than the username that is indicated on the VM role template. Is there a way for me to specify a per-_Virtual Application_-type login for each VM "role"?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q21)
@@ -30,6 +30,7 @@
 26. [I want to run the CBTOOL orchestrator node outside the cloud/I want to run a single large CBTOOL orchestrator node that benchmarks multiple clouds. How should I configure CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q26)
 27. [How can I control the operation (e.g., vmattach) parallelism in CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q27)
 28. [How can I debug vmattach errors in the post-instance start phase?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q28)
+29. [When using CBTOOL with the OpenStack Cloud Adapter, can I instruct it to create each new VM or Virtual Application on its own tenant/network/subnet/router?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q29)
 
 ***
 ***
@@ -269,7 +270,7 @@ A16: When CBTOOL is deploying new VMs, it has to contact and then login on each 
 A17: One of the main attributes of a VM role, as explained the [CBTOOL Key Concepts] (https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts) is its mapping to a cloud-specific image identifier (imageid). For instance, the VM with the role "DB2" is mapped to a particular imageid in OpenStack. The default role-to-imageid mapping is done ```~/cbtool/configs/templates/_openstack```, in the [VM_TEMPLATES : OSK_CLOUDCONFIG] section (please note that this mapping is always cloud-specific). You need to have at least one of the image identifiers listed there already present in your OpenStack cloud (a novaclient command like ```nova image-list``` will show the list of the already present image identifiers). If you wish to change the image identifiers (i.e., you want to point any VM role to a different image identifier), you can do so by adding a [VM_TEMPLATES : OSK_CLOUDCONFIG] section to your own [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5).
 
 ***
-**Q18**: <a name="q18"/> Can I use CBTOOL with OpenStack's "Nova Fake Driver"?**
+**Q18**: <a name="q18"/> Can I use CBTOOL with OpenStack's Nova "Fake Driver"?**
 
 A18: Yes. When using the OpenStack Nova Fake Driver, CBTOOL needs to be instructed to forfeit the execution of any steps beyond the number 5 (as shown in the [Deployment Detailed Timeline](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps)). After all, there will be no actual VM to connect to, and thus the checking of the boot ending, the upload of a copy of the code, and the generic and application startup processes cannot be performed. To this end, execute the following commands:
 
@@ -364,3 +365,14 @@ IMPORTANT: These same parameters are used by CBTOOL during the execution of the 
 **Q28**: <a name="q28"/> How can I debug vmattach errors in the post-instance start phase?
 
 A28: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
+
+***
+**Q29**: <a name="q29"/> [When using CBTOOL with the OpenStack Cloud Adapter, can I instruct it to create each new VM or Virtual Application on its own tenant/network/subnet/router?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q29)
+
+A29: CBTOOL has the ability to execute generic scripts at specific points during the VM attachment (e.g., before the provision request is issued to the cloud, after the VM is reported as "started" by the cloud). A [small example script](https://github.com/ibmcb/cbtool/blob/experimental/scenarios/scripts/openstack_multitenant.sh) which creates a new keystone tenant, a new pubkey pair, a new security group and a neutron network, subnet and router was made available to under the "scenarios/util" directory. 
+
+To use it with VMs (i.e., each VM on its own tenant/network/subnet/router) issue the command ```cldalter vm_defaults execute_script_name=/home/cbuser/cbtool/scenarios/scripts/openstack_multitenant.sh``` on the CLI. After this each new VM that is attached with a command like ```vmattach tinyvm auto empty default execute_provision_originated``` will execute the aforementioned script. In case of the API, just add the parameter "pause_step" to the call (e.g., cbapi.vmattach(cloud_name, role, pause_step = "execute_provision_originated").
+
+To use it with Virtual Applications (i.e., ALL VMs belonging to a VApp on its own tenant/network/subnet/router) issue the command ```cldalter ai_defaults execute_script_name=/home/cbuser/cloudbench/scenarios/scripts/openstack_multitenant.sh``` on the CLI. After this each new VAPP that is attached with a command like ```aiattach nullworkload default default none none execute_provision_originated``` will execute the aforementioned script. In case of the API, just add the parameter "pause_step" to the call (e.g., cbapi.appattach(cloud_name, type, pause_step = "execute_provision_originated").
+
+Please note that the commands listed on the script will be executed *from the Orchestrator node*, and thus require the existence of all relevant OpenStack CLI clients (e.g., openstack, nova and neutron) present there.
