@@ -45,7 +45,7 @@
     <td>From instances to NTP Server (controlled by attribute "TIMESERVER" in [MON_DEFAULTS]</p></td>
     <td>123</td>
     <td>NTP Server</td>
-    <td>By default, it assumes a NTP server running on the Orchestraor</td>
+    <td>By default, it assumes a NTP server running on the Orchestrator</td>
   </tr>
   <tr>
     <td>From instances to Orchestrator</p></td>
