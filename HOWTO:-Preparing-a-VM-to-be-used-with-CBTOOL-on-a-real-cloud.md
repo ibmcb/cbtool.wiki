@@ -7,7 +7,8 @@
    1. Each VM gets a *unique* name assigned by the cloud, and this name is exactly the same that is returned by the command ```hostname``` on the VM. For instance, in OpenStack, the VM name displayed by the execution of the command ```nova show <instance id>``` on the CBTOOL Orchestration Node and by the execution of ```hostname``` on the VM should be the same. ** In other words, make sure that cloud-init works properly on your cloud ***.
    2. You have a user created there other than root (the default user for the tool is _cbuser_). At this point, CBTOOL uses a single username to connect to the VMs, requiring the same username to be created on all different base images that will be prepared. Make sure that you can perform passwordless sudo with this username within the VM. For instance, ```sudo ls``` should return without any error (warnings such as "unable to resolve hostname" are ok - CBTOOL will automatically configure /etc/hosts later).
    3. You can perform passwordless ssh logins on the newly created VM from CBTOOL Orchestrator Node, with the private ssh key setup during the [cloud preparation] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL). For instance, a command like ```ssh -i ~/cbtool/credentials/cbkey cbuser@<VM IP ADDRESS> ls``` should return with exit status 0.
-   4. The VMs can establish connectivity to multiple Orchestrator [Stores](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture), where [Objects](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects), [Metrics](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection) and [Logs](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging) are stored. By default, these are the following ports:
+   4. The VMs have at least 3 GB of root disk space.
+   5. The VMs can establish connectivity to multiple Orchestrator [Stores](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture), where [Objects](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects), [Metrics](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection) and [Logs](https://github.com/ibmcb/cbtool/wiki/DOC:-Logging) are stored. By default, these are the following ports:
 
 <table>
   <tr>
@@ -15,6 +16,12 @@
     <th>Port (Default)</th>
     <th>Function</th>
     <th>Comments</th>
+  </tr>
+  <tr>
+    <td>From Orchestrator to Instances</p></td>
+    <td>22</td>
+    <td></td>
+    <td>Orchestrator needs to connect to the VM at least once in order to fully configure it.</td>
   </tr>
   <tr>
     <td>From instances to Orchestrator</p></td>
@@ -53,7 +60,6 @@
     <td>Controlled by attribute "SERVER_PORT" under [VPN]. Only active when START_SERVER=$True under [VPN]</td>
   </tr>
 </table>
-   4. The VMs have at least 3 GB of root disk space.
 
 * **PLEASE DONT FORGET TO READ THE SECTION [CBTOOL and SSH KEYS](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Machines#wiki-ssh).**
 
