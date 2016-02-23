@@ -186,21 +186,30 @@ A11: **UPDATE: The "shared" attribute is now the default for _Object and Metric 
 Assuming that the _Object and Metric Stores_ are reachable through IP address "ABC", add the following line to your "private" configuration file (more information on private configuration files can be found here): 
 
 ...
-
+```
 [OBJECTSTORE]
 
 HOST = ABC
 
 USAGE = shared
-
+```
 ...
-
+````
 [METRICSTORE]
 
 HOST = ABC
 
 USAGE = shared
+```
+....
+...
+````
+[LOGSTORE]
 
+HOST = ABC
+
+USAGE = shared
+```
 ....
 
 Please note the "shared" attribute means that CBTOOL will stop controlling the Stores' state (i.e., it will stop trying to automatically start it every time the CLI is run). Also keep in mind that it is important for the network latency between the CBTOOL orchestrator node, this external node that houses the _Object Store_/_Metric Store_ and the instantiated VMs might play an important role, specially when performance data is being collected at a high frequency.
