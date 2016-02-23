@@ -10,6 +10,76 @@
 
     - NOTE: There is a small utility, called "cbssh", that could be used to directly connect to the VMs. To try it, just run - on a bash prompt - ```cd ~/cbtool; ~/cbtool/cbssh vm_1```, and you should be able to login on the node.
 
+    - EXAMPLE: 
+```
+rdu37@repo-1:~/cbtool$ ~/cbtool/cb --hard_reset
+Cbtool version is "3fed040"
+Parsing "cloud definitions" file..... "/home/rdu37/cbtool/lib/auxiliary//../..//configs/rdu37_cloud_definitions.txt" opened and parsed successfully.
+Checking "Object Store".....An Object Store of the kind "Redis" (shared) on node 10.37.0.1, TCP port 6379, database id "0" seems to be running.
+Checking "Log Store".....A Log Store of the kind "rsyslog" (private) on node 10.37.0.1, UDP port 5138 seems to be running.
+Checking "Metric Store".....A Metric Store of the kind "MongoDB" (shared) on node 10.37.0.1, TCP port 27017, database id "metrics" seems to be running.
+Checking "File Store".....A File Store of the kind "rsync" (private) on node 10.37.0.1, TCP port 10039 seems to be running.
+Executing "hard" reset: (killing all running toolkit processes and flushing stores) before starting the experiment......
+Killing all processes... done
+Flushing Object Store... done
+Flushing Log Store... done
+
+Flushing Metric Store... done
+Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['16371'] (http://10.37.0.1:7037).
+Checking for a running GUI service daemon.....GUI Service daemon was successfully started. The process id is ['16674', '16675'], listening on port 8037. Full url is "http://10.37.0.1:8037".
+ status: VPN configuration for this cloud already generated: /home/rdu37/cbtool/lib/auxiliary//../../configs/generated/RDU37_server-cb-openvpn.conf
+Checking for a running VPN daemon.....VPN daemon was successfully started. The process id is [].
+ status: OpenStack connection parameters: username=admin, password=<omitted>, tenant=admin, cacert=None, insecure=False, region_name=RegionOne, access_url=http://10.22.1.38:5000/v2.0/, endpoint_type=publicURL
+
+ OpenStack status: Checking if the ssh key pair "rdu37_default_cbtool_rsa" is created on VMC RegionOne.... done
+ OpenStack status: Checking if the security group "default" is created on VMC RegionOne.... done
+
+ OpenStack status: Checking if the floating pool "ext_net" can be found on VMC RegionOne... done
+ OpenStack status: Checking if the network "private1" can be found on VMC RegionOne... done. This tenant network will be used as the default for provisioning.
+ OpenStack status: Checking if the imageids associated to each "VM role" are registered on VMC RegionOne.... done
+ status: WARNING Image id for VM roles "driver_tradelite,client_tradelite": "cb_tradelite" is NOT registered (attaching VMs with any of these roles will result in error).
+         WARNING Image id for VM roles "windows,client_windows": "cb_windows" is NOT registered (attaching VMs with any of these roles will result in error)
+ status: VMC "RegionOne" was successfully tested.
+
+The "osk" cloud named "RDU37" was successfully attached to this experiment.
+The experiment identifier is EXP-02-23-2016-07-33-30-PM-UTC
+
+ status: Removing all VMs previously created on VMC "RegionOne" (only VM names starting with "cb-rdu37-RDU37").....
+ status: Removing all VVs previously created on VMC "RegionOne" (only VV names starting with "cb-rdu37-RDU37").....
+ status: Discovering hosts on VMC "RegionOne".....
+ status: Starting a new Host OS performance monitor daemon (gmetad.py)......
+ status: Host OS performance monitor daemon (gmetad.py) started successfully. The process id is ['18297'] (using ports 8637 and 8737).
+All VMCs successfully attached to this experiment.
+(RDU37) vmdev
+The global object "vm_defaults" on Cloud RDU37 was modified:
+|"sub-attribute" (key)                |old value                          |new value
+|check_boot_complete                  |tcp_on_22                          |wait_for_0
+|transfer_files                       |True                               |false
+|run_generic_scripts                  |True                               |false
+|debug_remote_commands                |False                              |true
+
+(RDU37) vmattach tinyvm
+ status: Starting an instance on OpenStack, using the imageid "cb_nullworkload" (<Image: cb_nullworkload> qemu) and size "m1.tiny" (<Flavor: m1.tiny>), connected to networks "private1", on VMC "RegionOne", under tenant "default" (ssh key is "rdu37_default_cbtool_rsa" and userdata is "auto")
+ status: Attempting to add a floating IP to vm_1...
+ status: Waiting for vm_1 (cloud-assigned uuid 244077cc-d1ae-4650-b881-e2e2d9ef454c) to start...
+ status: Trying to establish network connectivity to vm_1 (cloud-assigned uuid 244077cc-d1ae-4650-b881-e2e2d9ef454c), on IP address 10.37.1.126...
+ status: Checking ssh accessibility on vm_1 (ssh fedora@10.37.1.126)...
+ status: This is the command that would have been executed from the orchestrator :
+         ssh  -i /home/rdu37/cbtool/lib/auxiliary//../../credentials/cbtool_rsa  -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null  -o BatchMode=yes  -l fedora 10.37.1.126 "/bin/true"
+ status: Bootstrapping vm_1 (creating file cb_os_paramaters.txt in "fedora" user's home dir on 10.37.1.126)...
+ status: This is the command that would have been executed from the orchestrator :
+         ssh  -i /home/rdu37/cbtool/lib/auxiliary//../../credentials/cbtool_rsa  -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null  -o BatchMode=yes  -l fedora 10.37.1.126 "mkdir -p /home/fedora/cloudbench;echo '#OSKN-redis' > /home/fedora/cb_os_parameters.txt;echo '#OSHN-10.37.0.1' >> /home/fedora/cb_os_parameters.txt;echo '#OSPN-6379' >>  /home/fedor
+a/cb_os_parameters.txt;echo '#OSDN-0' >>  /home/fedora/cb_os_parameters.txt;echo '#OSTO-240' >>  /home/fedora/cb_os_parameters.txt;echo '#OSCN-RDU37' >>  /home/fedora/cb_os_parameters.txt;echo '#OSMO-controllable' >>  /home/fedora/cb_os_parameters.txt;echo '#OSOI-TEST_rdu37:RDU37' >>  /home/fedora/cb_os_parameters.txt;echo '#VMUUID-A92E5A88-01D8-5A9F-B85E-8939F8
+2585CA' >>  /home/fedora/cb_os_parameters.txt;sudo chown -R fedora:fedora /home/fedora/cb_os_parameters.txt;sudo chown -R fedora:fedora  /home/fedora/cloudbench"
+ status: Sending a copy of the code tree to vm_1 (10.37.1.126)...
+ status: This is the command that would have been executed from the orchestrator :
+         rsync -e "ssh  -i /home/rdu37/cbtool/lib/auxiliary//../../credentials/cbtool_rsa  -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null  -o BatchMode=yes  -l fedora " --exclude-from '/home/rdu37/cbtool/lib/auxiliary//../../exclude_list.txt' -az --delete --no-o --no-g --inplace -O /home/rdu37/cbtool/lib/auxiliary//../../* 10.37.1.126:~/cloudbench/
+ status: Performing generic VM post_boot configuration on vm_1 (10.37.1.126)...
+ status: This is the command that would have been executed from the orchestrator :
+         ssh  -i /home/rdu37/cbtool/lib/auxiliary//../../credentials/cbtool_rsa  -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null  -o BatchMode=yes  -l fedora 10.37.1.126 "~/cloudbench/scripts/common/cb_post_boot.sh"
+VM object A92E5A88-01D8-5A9F-B85E-8939F82585CA (named "vm_1") sucessfully attached to this experiment. It is ssh-accessible at the IP addresses 10.37.1.126 and 10.10.1.118 (cb-rdu37-RDU37-vm1-tinyvm).
+````
+
 - Debugging single-VApp attachment errors (e.g. ```aiattach nullworkload```):
 
     - First of all, instruct CBTOOL to deploy the Virtual Application instances without attempting to run the configuration scripts on its multiple VMs, by running the command ```appdev```.
