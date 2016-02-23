@@ -294,7 +294,15 @@ A20: Just use the ```stats``` command, and look for the counters under the "----
 ***
 **Q21**: <a name="q21"/> I have a VM image that was configured to run a certain application with a username different than the username that is indicated on the VM role template. Is there a way for me to specify a per-_Virtual Application_-type login for each VM "role"?
 
-A21: Yes, just use the ```typealter``` command to specify a different login for each VM "role" on your _Virtual Application_.
+A21: This can be accomplished in two ways:
+
+1) Just re-define the VM role attributes directly on your private [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5), on the "VM_TEMPLATES" _Configuration (Global) Object_. 
+Example:
+[VM_TEMPLATES : OSK_CLOUDCONFIG]
+CASSANDRA = size:m1.medium, imageid1:cb_speccloud_cassandra_2111, login:cbuser
+SEED = size:m1.medium, imageid1:cb_speccloud_cassandra_2111, login:cbuser
+
+2) Just use the ```typealter``` command to specify a different login for each VM "role" on your _Virtual Application_.
 
 For instance, suppose that the VM with role "db2" has to be accessed using the user "db2user", while the other VM "roles" ("client_daytrader", "was") on the _Virtual Application_ "ibm_daytrader" can be accessed by the user "causer". By issuing the command ```typealter ibm_daytrader db2_login db2user```, CBTOOL will make sure that db2 VMs will always be contacted using this particular user.  
 
