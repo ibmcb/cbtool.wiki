@@ -367,7 +367,7 @@ IMPORTANT: These same parameters are used by CBTOOL during the execution of the 
 A28: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
 
 ***
-**Q29**: <a name="q29"/> [When using CBTOOL with the OpenStack Cloud Adapter, can I instruct it to create each new VM or Virtual Application on its own tenant/network/subnet/router?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q29)
+**Q29**: <a name="q29"/> When using CBTOOL with the OpenStack Cloud Adapter, can I instruct it to create each new VM or Virtual Application on its own tenant/network/subnet/router?
 
 A29: CBTOOL has the ability to execute generic scripts at specific points during the VM attachment (e.g., before the provision request is issued to the cloud, after the VM is reported as "started" by the cloud). A [small example script](https://github.com/ibmcb/cbtool/blob/experimental/scenarios/scripts/openstack_multitenant.sh) which creates a new keystone tenant, a new pubkey pair, a new security group and a neutron network, subnet and router was made available to under the "scenarios/util" directory. 
 
