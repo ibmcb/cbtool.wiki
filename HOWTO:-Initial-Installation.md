@@ -16,7 +16,7 @@ After the install is executed successfully (i.e., the message ```All dependencie
 ## Option B: Docker. 
 
 #### STEP 1 - Build the docker image
-```cd cbtool/docker/orchestrator/; docker build -t orchestrator .``` 
+```cd cbtool/docker/orchestrator/; docker build -t cb_orchestrator .``` 
 
 #### STEP 2 - Run the orchestrator node as a Docker
 ```docker run -it --privileged=true cb_orchestrator```
