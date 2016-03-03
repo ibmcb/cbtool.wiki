@@ -59,6 +59,7 @@ Put the following into your configuration file:
     > ./cb
 
     > (MYDIGITALOCEAN) cldalter vpn server_bootstrap 10.9.0.6
+  - NOTE: This is no longer necessary as of March/2016 --- the VPN client (mongodb only) will automatically invoke this command.
   - NOTE: You can also do this on the GUI's configuration tab
   - NOTE: The VMs will depend on this IP for bootstrapping, so if you reboot the machine running the tool and the client gets a new VPN-assigned IP address, the tool has no way of knowing this and you would need to re-execute the 'cldalter' command to keep the tool informed.
 
