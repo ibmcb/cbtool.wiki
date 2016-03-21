@@ -71,6 +71,14 @@ All the features and operational capabilities in the framework were designed to 
     <td>X</td>
     <td>-</td>
   </tr>
+  <tr>
+    <td>VM image capture</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>X</td>
+    <td>-</td>
+  </tr>
 </table>
 
 The tool was written in Python (about 20K lines of code), and has only open-source dependencies. The main ones are [Redis](http://redis.io), [MongoDB](http://www.mongodb.org) and [Ganglia](http://ganglia.sourceforge.net/).
