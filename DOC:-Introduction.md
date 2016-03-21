@@ -30,4 +30,23 @@ CBTOOL has a layered architecture, designed to be expandable and re-usable. All 
 
 All the features and operational capabilities in the framework were designed to produce and collect metrics that are required for the determination of meaningful Figures of Merit, resulting in a cloud "report card".
 
+<table>
+  <tr>
+    <th>Feature\Figure of Merit</th>
+    <th>Scalability</th>
+    <th>Reliability</th>
+    <th>Stability</th>
+    <th>Efficiency</th>
+    <th>Agility</th>
+  </tr>
+  <tr>
+    <td>Dynamic Virtual Application Population</td>
+    <td>X</td>
+    <td>X</td>
+    <td>X</td>
+    <td>-</td>
+    <td>-</td>
+  </tr>
+</table>
+
 The tool was written in Python (about 20K lines of code), and has only open-source dependencies. The main ones are [Redis](http://redis.io), [MongoDB](http://www.mongodb.org) and [Ganglia](http://ganglia.sourceforge.net/).
