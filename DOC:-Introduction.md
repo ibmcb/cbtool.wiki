@@ -47,6 +47,30 @@ All the features and operational capabilities in the framework were designed to 
     <td>-</td>
     <td>-</td>
   </tr>
+  <tr>
+    <td>Provision Performance Monitoring</td>
+    <td>X</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>X</td>
+  </tr>
+  <tr>
+    <td>Application Performance Monitoring</td>
+    <td>X</td>
+    <td>-</td>
+    <td>X</td>
+    <td>X</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td>Compute Node OS Performance Monitoring</td>
+    <td>X</td>
+    <td>-</td>
+    <td>-</td>
+    <td>X</td>
+    <td>-</td>
+  </tr>
 </table>
 
 The tool was written in Python (about 20K lines of code), and has only open-source dependencies. The main ones are [Redis](http://redis.io), [MongoDB](http://www.mongodb.org) and [Ganglia](http://ganglia.sourceforge.net/).
