@@ -26,4 +26,8 @@ _VApps_ can be deployed explicitly by the experimenter (using either the CLI or 
 
 CBTOOL has a layered architecture, designed to be expandable and re-usable. All interactions with external elements (cloud environments and applications) through adapters. For instance, the ability to interact with different cloud environments can be expanded through new cloud adapters. Similarly, the deployment and performance data collection for new applications (i.e., _VApp_ types) is also added through adapters. In both cases, adapters are self-contained, and don’t require change in the source code. The main motivation of this architecture was to enable cloud environment and application experts to develop adapters directly and incrementally.
 
+![Architecture Layer](https://raw.github.com/ibmcb/cbtool/master/docs/figures/cbtool_architecture.png)
+
+All the features and operational capabilities in the framework were designed to produce and collect metrics that are required for the determination of meaningful Figures of Merit, resulting in a cloud "report card".
+
 The tool was written in Python (about 20K lines of code), and has only open-source dependencies. The main ones are [Redis](http://redis.io), [MongoDB](http://www.mongodb.org) and [Ganglia](http://ganglia.sourceforge.net/).
