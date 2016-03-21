@@ -76,8 +76,24 @@ All the features and operational capabilities in the framework were designed to 
     <td>-</td>
     <td>-</td>
     <td>-</td>
+    <td>-</td>
+    <td>X</td>
+  </tr>
+  <tr>
+    <td>Fault Injection</td>
+    <td>-</td>
+    <td>X</td>
     <td>X</td>
     <td>-</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td>Virtual Application Resize</td>
+    <td>X</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>X</td>
   </tr>
 </table>
 
