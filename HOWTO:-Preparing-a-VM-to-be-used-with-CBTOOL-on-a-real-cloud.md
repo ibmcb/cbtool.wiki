@@ -69,7 +69,7 @@
 * The procedure is very similar to the one used to install the code for the CBTOOL Orchestrator Node. The tool's code needs to be installed on each VM image that will be used by CBTOOL. As non-root (e.g., _cbuser_) clone the code repository on the VM with 
 ```git clone https://github.com/ibmcb/cbtool.git``` 
 
-* After that, run the automated installer, but this time adding an additional parameter to indicate which _[Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications)_ (i.e., workloads) should this VM execute. For now, let's just configure this VM to run the "null workload", the simplest of the supported [Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications) with ```~/cbtool/install --wks nullworkload ```
+* After that, run the automated installer, but this time adding an additional parameter to indicate which _[Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications)_ (i.e., workloads) should this VM execute. For now, let's just configure this VM to run the "null workload", the simplest of the supported [Virtual Applications](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications) with ```~/cbtool/install -r workload --wks nullworkload ```
 
 * Cleanup the VM image before capturing ```~/cbtool/scripts/common/cb_prepare_for_capture.sh```. This script will perform, among other activities, a check on the connectivity between this VM and the Orchestration Node.
 
