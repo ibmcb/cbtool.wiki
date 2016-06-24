@@ -32,6 +32,7 @@
 28. [How can I debug vmattach errors in the post-instance start phase?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q28)
 29. [When using CBTOOL with the OpenStack Cloud Adapter, can I instruct it to create each new VM or Virtual Application on its own tenant/network/subnet/router?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q29)
 30. [Can I set SLA targets for Virtual Application provisioning time and performance?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q30)
+31. [Can I "scale-out" (i.e., increase the number of VMs) an already deployed _Virtual Application_ instance?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q31)
 
 ***
 ***
@@ -396,3 +397,9 @@ Example for SLA runtime:
 The command ```aiattach nullworkload sla_runtime_target_bandwidth=100-gt``` will cause CBTOOL to automatically check if the reported application bandwidth is smaller than 100 (that is controlled by "gt" or "greater than" and "lt"  or "less than"), and then place the VM on a list of VMs with violated or obeyed SLA runtime. 
 
 A list of VMs who violated the SLA can be obtained with ```viewshow vm sla_runtime violated```, while a list of VMs who fulfilled the SLA can be with ```viewshow vm sla_runtime ok```. The API equivalent of these commands is *api.viewshow("TESTSIMCLOUD", "VM", "SLA_RUNTIME", "OK")*.
+
+***
+**Q31**: <a name="q31"/> Can I "scale-out" (i.e., increase the number of VMs) an already deployed _Virtual Application_ instance?
+
+Yes, CBTOOL has the CLI command (and API call) "airesize" to this end. For instance, the command ```airesize TESTCLOUD ai_1 hadoopslave +1``` would add one additional Hadoop slave node (VM) to the already running _VApp_ ai_1. Conversely, a Hadoop slave node (VM) could be removed with ```airesize TESTCLOUD ai_1 hadoopslave -1```.
+Please note that, while the airesize command could be applied to any _Virtual Application_ type, it is basically intended to be used with "scale-out" workloads (_Vapp_ types), such as Hadoop and HPCC.
