@@ -80,9 +80,9 @@ TBD
 
 * Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
 
-   a) The project name that houses the images, and the project name where instances will be effectively run, as a comma-separated string pair (this can be obtained with "gcloud info") (GCE_ACCESS)
+   a) The project name where instances will be effectively run, and the project name that houses the images. Both as a comma-separated string pair (this can be obtained with "gcloud info") (GCE_ACCESS)
       
-   b) Google DataCenter, the default being us-east1-b (GCE_INITIAL_VMCS)
+   b) Google Compute Engine Region, the default being us-east1-b (GCE_INITIAL_VMCS)
 
    e) The name of user already existing on the VM images that CBTOOL will use to login on these (GCE_LOGIN)
 
