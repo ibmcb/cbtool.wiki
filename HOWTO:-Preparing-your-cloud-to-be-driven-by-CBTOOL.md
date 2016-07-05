@@ -70,6 +70,24 @@ TBD
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
+#### Google Compute Engine
+
+* Execute gcloud auth login --no-launch-browser. This command will output an URL that has to be accessed from a browser. It will produce an authentication string that has to be pasted back on the command’s prompt.
+
+* Execute gcloud config set project YOUR-PROJECT-ID, where YOUR-PROJECT-ID is the ID of the project.
+
+* Test the success of the configuration authentication by running a command such as gcloud compute machine-types list.
+
+* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
+
+   a) The project name that houses the images, and the project name where instances will be effectively run, as a comma-separated string pair (this can be obtained with "gcloud info") (GCE_ACCESS)
+      
+   b) Google DataCenter, the default being us-east1-b (GCE_INITIAL_VMCS)
+
+   e) The name of user already existing on the VM images that CBTOOL will use to login on these (GCE_LOGIN)
+
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+
 ### SoftLayer
 
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the Softlayer API and to the instantiated VMs (once created), through their **backend** IP addresses.
