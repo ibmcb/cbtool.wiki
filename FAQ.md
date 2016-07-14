@@ -33,6 +33,7 @@
 29. [When using CBTOOL with the OpenStack Cloud Adapter, can I instruct it to create each new VM or Virtual Application on its own tenant/network/subnet/router?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q29)
 30. [Can I set SLA targets for Virtual Application provisioning time and performance?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q30)
 31. [Can I "scale-out" (i.e., increase the number of VMs) an already deployed _Virtual Application_ instance?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q31)
+32. [Can I run multiple instances of CBTOOL on the same orchestrator node?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q32)
 
 ***
 ***
@@ -403,3 +404,27 @@ A list of VMs who violated the SLA can be obtained with ```viewshow vm sla_runti
 
 Yes, CBTOOL has the CLI command (and API call) "airesize" to this end. For instance, the command ```airesize TESTCLOUD ai_1 hadoopslave +1``` would add one additional Hadoop slave node (VM) to the already running _VApp_ ai_1. Conversely, a Hadoop slave node (VM) could be removed with ```airesize TESTCLOUD ai_1 hadoopslave -1```.
 Please note that, while the airesize command could be applied to any _Virtual Application_ type, it is basically intended to be used with "scale-out" workloads (_Vapp_ types), such as Hadoop and HPCC.
+***
+**Q32**: <a name="q32"/> Can I run multiple instances of CBTOOL on the same orchestrator node?
+
+Yes, *as long as each instance is ran under a different user* (this is extremely important). For each user, change the following parameters on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5), picking different values for each user:
+
+```
+[OBJECTSTORE]
+DBID = 10
+
+[LOGSTORE]
+PORT = 5137
+
+[FILESTORE]
+PORT = 10037
+
+[VPN]
+SERVER_PORT = 11037
+
+[API_DEFAULTS]
+PORT = 7037
+
+[GUI_DEFAULTS]
+PORT = 8037
+```
