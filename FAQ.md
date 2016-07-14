@@ -407,7 +407,7 @@ Please note that, while the airesize command could be applied to any _Virtual Ap
 ***
 **Q32**: <a name="q32"/> Can I run multiple instances of CBTOOL on the same orchestrator node?
 
-Yes, *as long as each instance is ran under a different user* (this is extremely important). For each user, change the following parameters on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5), picking different values for each user:
+Yes, _as long as each instance is ran under a different user_ (this is extremely important). For each user, change the following parameters on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5), picking different values for each user:
 
 ```
 [OBJECTSTORE]
