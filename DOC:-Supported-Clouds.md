@@ -28,6 +28,13 @@
     <td>Marcio Silva</td>
   </tr>
   <tr>
+    <td>DigitalOcean<sup>4</sup><p>-------------Actively maintaned</p></td>
+    <td>do</td>
+    <td>libcloud</td>
+    <td><p>VV creation/attachment</p><p>Automatically create "jump host" VM</p></td>
+    <td>Michael R. Hines (mrhines@digitalocean.com)</td>
+  </tr>
+  <tr>
     <td>VMware vCloud Director<sup>4</sup><p>-------------Not maintaned</p></td>
     <td>vcd</td>
     <td>3rd-party python client (<a href=https://github.com/apache/libcloud">libcloud</a>)</td>
