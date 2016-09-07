@@ -65,7 +65,14 @@
   <tr>
     <td>Google Compute Engine<p>-------------Actively maintaned</p></td>
     <td>gce</td>
-    <td>Native python client</td>
+    <td>Native python client (https://github.com/google/google-api-python-client)</td>
+    <td><p>VM suspend/resume</p><p>VV creation/attachment</p></td>
+    <td>Marcio Silva</td>
+  </tr>
+  <tr>
+    <td>Docker/Swarm<p>-------------Actively maintaned</p></td>
+    <td>pdm</td>
+    <td>Native python client (https://github.com/docker/docker-py)</td>
     <td><p>VM suspend/resume</p><p>VV creation/attachment</p></td>
     <td>Marcio Silva</td>
   </tr>
