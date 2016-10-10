@@ -26,7 +26,7 @@ Put the following into your configuration file:
 
     [VPN]
     SERVER_IP = x.x.x.x          # shared-access IP address hosting server.conf file from cbtool/configs/generated
-    SERVER_BOOTSTRAP = 10.9.0.6  # The VPN-assigned IP address of the orchestration server/cbtool
+    SERVER_BOOTSTRAP = 10.9.0.6  # This doesn't need to be correct. The tool will retreive the right value for you.
     NETWORK = 10.9.0.0           # User-chosen
     SERVER_PORT = 1194           # User-chosen
 
@@ -47,21 +47,6 @@ Put the following into your configuration file:
     > openvpn --config cbtool/configs/generated/XXXXX_client.conf --daemon
   - NOTE: A log file is referenced in the configuration file. Refer to it for debugging.
   - NOTE: The same goes for the XXXXX_mongo.conf file, should your mongodb cluster be located elsewhere.
-
-3. Finally, the "SERVER_BOOTSTRAP" value will likely be wrong, if the OpenVPN client has not already been started. After you have started it, you need to lookup the VPN-assigned IP address of the tool itself, locally and update the cloudbench configuration with it:
-
-    > cbtool$ ifconfig tun0 | grep inet | sed "s/ \+/ /g" | grep -oE "[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+" | head -1
-
-    > 10.9.0.6
-
-4. Now, you will need to update the tool with this IP:
-
-    > ./cb
-
-    > (MYDIGITALOCEAN) cldalter vpn server_bootstrap 10.9.0.6
-  - NOTE: This is no longer necessary as of March/2016 --- the VPN client (mongodb only) will automatically invoke this command.
-  - NOTE: You can also do this on the GUI's configuration tab
-  - NOTE: The VMs will depend on this IP for bootstrapping, so if you reboot the machine running the tool and the client gets a new VPN-assigned IP address, the tool has no way of knowing this and you would need to re-execute the 'cldalter' command to keep the tool informed.
 
 Now you should be all set. Your benchmarks will now perform all tool <==> cloud communication over the VPN and will keep all intra-workload communication inside the cloud.
 
