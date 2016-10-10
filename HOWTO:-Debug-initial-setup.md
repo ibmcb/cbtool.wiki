@@ -12,7 +12,7 @@
 
     - EXAMPLE: 
 ```
-rdu37@repo-1:~/cbtool$ ~/cbtool/cb --hard_reset
+rdu37@repo-1:~/cbtool$ ~/cbtool/cb --soft_reset
 Cbtool version is "3fed040"
 Parsing "cloud definitions" file..... "/home/rdu37/cbtool/lib/auxiliary//../..//configs/rdu37_cloud_definitions.txt" opened and parsed successfully.
 Checking "Object Store".....An Object Store of the kind "Redis" (shared) on node 10.37.0.1, TCP port 6379, database id "0" seems to be running.
