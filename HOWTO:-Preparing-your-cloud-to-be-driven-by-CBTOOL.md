@@ -64,9 +64,21 @@ TBD
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
-#### IBM SCP
+#### Parallel Docker Manager (PDM)
 
-TBD
+* The CBTOOL Orchestrator Node (ON) is supposed to have network access to all Docker daemons running on each Host.
+
+* If multiple Docker hosts are used, make sure that the containers can communicate through the (Docker) overlay network (https://docs.docker.com/engine/userguide/networking/get-started-overlay/).
+
+* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
+
+   a) Comma-separated connection URLs in the format tcp://<IP>:<PORT) (PDM_ACCESS)
+
+   b) A "Docker Region", for now just set as "world" (PDM_INITIAL_VMCS)
+
+   c) Docker network name (PDM_NETNAME)
+
+   d) The name of user already existing on the Docker images that CBTOOL will use to login on these (PDM_LOGIN)
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
