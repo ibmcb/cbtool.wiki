@@ -68,7 +68,7 @@ TBD
 
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to all Docker daemons running on each Host.
 
-* CBTOOL will attempt to SSH into the running Docker instances. This will require an image that has a running SSH daemon ready, such as phusion/baseimage.
+* CBTOOL will attempt to SSH into the running Docker instances. This will require an image that has a running SSH daemon ready, such as https://hub.docker.com/r/phusion/baseimage/.
 
 * If multiple Docker hosts are used, make sure that the containers can communicate through the (Docker) overlay network (https://docs.docker.com/engine/userguide/networking/get-started-overlay/).
 
