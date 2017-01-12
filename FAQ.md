@@ -187,7 +187,7 @@ A10: Yes. On the CLI, just type ```cldalter ai_defaults dont_start_load_manager=
 
 A11: **UPDATE: The "shared" attribute is now the default for _Object and Metric Stores_.**
 
-Assuming that the _Object and Metric Stores_ are reachable through IP address "ABC", add the following line to your "private" configuration file (more information on private configuration files can be found here): 
+Assuming that the _Object and Metric Stores_ are reachable through IP address "ABC", add the following line to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5): 
 
 ...
 ```
@@ -266,7 +266,7 @@ An alternative deployment architecture, where an external Redis server is used a
 
 **Q16**: <a name="q16"/> I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! Please make sure that the network "private" can be found VMC NNNN**
 
-A16: When CBTOOL is deploying new VMs, it has to contact and then login on each individual VM, as explained in detail [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps). In case of OpenStack, CBTOOL has to instantiate VMs by indicating (among other parameters), the name of an already existing virtual network that they will be connected to. The list of already existing virtual networks in OpenStack can be obtained by running a (novaclient) command like ```nova network-list```. By default CBTOOL assumes that the OpenStack virtual network that will be used to connect all VMs is named "private". If this is not the case, there are two possible options: a) use the OpenStack CLI (novaclient) or GUI to create a new network and call it "private" (remember, the CBTOOL orchestrator node is supposed to have access to this network) or b) change the network name by assigning the name of an already existing network to the parameter OSK_NETNAME on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5) :
+A16: When CBTOOL is deploying new VMs, it has to contact and then login on each individual VM, as explained in detail [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps). In case of OpenStack, CBTOOL has to instantiate VMs by indicating (among other parameters), the name of an already existing virtual network that they will be connected to. The list of already existing virtual networks in OpenStack can be obtained by running a (novaclient) command like ```nova network-list```. By default CBTOOL assumes that the OpenStack virtual network that will be used to connect all VMs is named "private". If this is not the case, there are two possible options: a) use the OpenStack CLI (novaclient) or GUI to create a new network and call it "private" (remember, the CBTOOL orchestrator node is supposed to have access to this network) or b) change the network name by assigning the name of an already existing network to the parameter OSK_NETNAME on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5)
 ***
 **Q17**: <a name="q17"/> I have tried to attach an OpenStack Cloud to an experiment and got the following error: **status: ERROR! None of the image ids used by any VM "role" were detected in this OpenStack cloud. Please register at least one of the following images:...**
 
@@ -337,7 +337,7 @@ UPDATE_FREQUENCY = SECONDS BETWEEN STATUS REQUESTS FROM THE CLOUD
 UPDATE_ATTEMPTS = NUMBER OF TIMES STATUS REQUESTS ARE MADE BEFORE DECLARING THAT VM FAILED TO START
 ```
 
-Please note that a similar attribute pair exists for other configuration objects, such as _AI_DEFAULTS_ (e.g., how many time should an application start script attempted to be executed before declaring a _Virtual Application_ deployment as failed) and _AIDRS_DEFAULTS_ (e.g., what is the interval between checks if a given _Virtual Application_ already past its lifetime). The **default** value for all parameter pairs on each configuration object is taken for _MAIN_UPDATE_FREQUENCY_ and _MAIN_UPDATE_ATTEMPTS_, specified in the USER-DEFINED section of your private configuration file.
+Please note that a similar attribute pair exists for other configuration objects, such as _AI_DEFAULTS_ (e.g., how many time should an application start script attempted to be executed before declaring a _Virtual Application_ deployment as failed) and _AIDRS_DEFAULTS_ (e.g., what is the interval between checks if a given _Virtual Application_ already past its lifetime). The **default** value for all parameter pairs on each configuration object is taken for _MAIN_UPDATE_FREQUENCY_ and _MAIN_UPDATE_ATTEMPTS_, specified in the USER-DEFINED section of your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5).
 
 ***
 **Q25**: <a name="q25"/> I have a _Virtual Application Submitter_ (VAppS) (_Application Instance Deployment Request Submitter_ (AIDRS)) and just want to have it immediately stopping the deployment of new _Virtual Application_ instances, while still removing the ones already created, once their lifetime expires. How can I do it? 
@@ -430,7 +430,8 @@ PORT = 8037
 ```
 ***
 **Q33**: <a name="q33"/> Can I attach data volumes to individual VM instances while deploying _Virtual Applications_?
-A33: Yes, provided that your Cloud (and Cloud Adapter) supports additional data volumes. Using the the _Virtual Application_ type "cassandra_ycsb" as an example, add the following section on your private configuration file:
+
+A33: Yes, provided that your Cloud (and Cloud Adapter) supports additional data volumes. Using the the _Virtual Application_ type "cassandra_ycsb" as an example, add the following section on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5):
 
 ```
 [AI_TEMPLATES : CASSANDRA_YCSB]
@@ -439,4 +440,3 @@ SEED_CLOUD_VV = 10
 ```
 
 This will instruct CB to create (and attach) a 10 GB Virtual Volume for each VM with the role the role "seed" or "ycsb" while deploying a new "cassandra_ycsb" VApp.
-
