@@ -111,9 +111,22 @@ All VMCs successfully attached to this experiment.
 (MYSIMCLOUD)
 ```
 
-At this point you can create some simple simulated VMs with the command vmattach db2 or vmattach was. Make sure all simulated VMs are created with the command vmlist.
-
-![First VM attach](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_vm_attach.png)
+At this point you can create some simple simulated VMs with the a command such as ```vmattach ycsb```. Make sure all simulated VMs are created with the command vmlist.
+```
+(MYSIMCLOUD) vmattach ycsb
+ status: Starting instance "cb-msilva-MYSIMCLOUD-vm1-ycsb" on Cloudbench SimCloud, using the image "cb_speccloud_cassandra" (575BE258-89D9-5B2D-9293-E94D11ED1E6A) and size "platinum64", connected to network "private", on VMC "simzone_a" (host "simhosta5"), under tenant "default", injecting the contents of the pub ssh key "msilva_cbtool_rsa" (userdata is "None").
+ status: Waiting for vm_1 (7D7911EB-CD81-5968-BC55-BC09C2BA1116), to start...
+ status: Trying to establish network connectivity to vm_1 (7D7911EB-CD81-5968-BC55-BC09C2BA1116), on IP address 250.100.193.224 (using method "wait_for_0")...
+ status: Checking ssh accessibility on vm_1 (7D7911EB-CD81-5968-BC55-BC09C2BA1116): ssh -p 22 -i /home/msilva/cloudbench/lib/auxiliary//../../credentials/cbtool_rsa cbuser@250.100.193.224 "/bin/true"...
+ status: Bootstrapping vm_1 (7D7911EB-CD81-5968-BC55-BC09C2BA1116): creating file cb_os_paramaters.txt in "cbuser" user's home dir on IP address 250.100.193.224...
+ status: Sending a copy of the code tree to vm_1 (7D7911EB-CD81-5968-BC55-BC09C2BA1116), on IP address 250.100.193.224...
+ status: Performing generic VM post_boot configuration on vm_1 (7D7911EB-CD81-5968-BC55-BC09C2BA1116), on IP address 250.100.193.224...
+VM object 7D7911EB-CD81-5968-BC55-BC09C2BA1116 (named "vm_1") sucessfully attached to this experiment. It is ssh-accessible at the IP addresses 250.100.193.224 and 225.198.171.76 (cb-msilva-MYSIMCLOUD-vm1-ycsb).
+(MYSIMCLOUD) vmlist
+The following ATTACHED VMs are in this experiment (Cloud MYSIMCLOUD) :
+|name          |role                |size        |cloud_ip        |host_name                  |vmc_pool      |netname    |ai      |aidrs      |uuid
+|vm_1          |ycsb                |platinum64  |225.198.171.76  |simhosta5                  |SUT           |private    |none    |none       |7D7911EB-CD81-5968-BC55-BC09C2BA1116
+```
 
 Now try to attach some "Virtual Applications" (VApps). The VApps are internally designated "Application Instances". For instance, here two VApps are added, one ```ibm_daytrader``` and one ```hadoop```.
 
