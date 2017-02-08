@@ -1,6 +1,6 @@
 The first time the tool is run, an experiment containing a simulated cloud, designated "MYSIMCLOUD" is automatically initiated. It is used just to confirm that the tool's main components (e.g., Object Store, Metric Store) are up and running before any interaction with a real cloud starts.
 
-The tool reads all configuration parameters from a file name <your username>_cloud_definitions.txt (or cloud_definitions.txt, in case it does not find the former) located on the configs directory.
+The tool reads all configuration parameters from a file name \<your username\>_cloud_definitions.txt (or cloud_definitions.txt, in case it does not find the former) located on the configs directory.
 
 **IMPORTANT**: If, and only if, your CBTOOL Orchestrator Node has more than one network interface, please open your cloud configuration file and change the attribute "MANAGER_IP = $IP_AUTO" to the actual IP address of the interface that has access to the network that is used to contact the VMs that will be created. 
 
