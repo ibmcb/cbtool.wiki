@@ -235,7 +235,7 @@ The following ATTACHED VMs are in this experiment (Cloud MYSIMCLOUD) :
 |vm_10         |hadoopslave         |platinum64  |55.250.53.62    |simhosta13                 |SUT           |private    |ai_3    |none       |DFFF951C-5DBB-5314-A944-29BC4A84C1A8
 ```
 
-To exit, use the exit command. You can exit and restart the tool at any moment; the data/state is stored on an Object Store (Redis server) that is accessed by the CLI. 
+To exit, use the ```exit``` command. You can exit and restart the tool at any moment; the data/state is stored on an Object Store (Redis server) that is accessed by the CLI. 
 
 ```
 (MYSIMCLOUD) exit
