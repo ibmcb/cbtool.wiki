@@ -35,6 +35,7 @@
 31. [Can I "scale-out" (i.e., increase the number of VMs) an already deployed _Virtual Application_ instance?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q31)
 32. [Can I run multiple instances of CBTOOL on the same orchestrator node?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q32)
 33. [Can I attach data volumes to individual VM instances while deploying _Virtual Applications_?](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q33)
+
 ***
 ***
 ***
