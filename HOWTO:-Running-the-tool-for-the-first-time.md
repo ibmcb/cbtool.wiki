@@ -4,9 +4,9 @@ The tool reads all configuration parameters from a file name \<your username\>_c
 
 **IMPORTANT**: If, and only if, your CBTOOL Orchestrator Node has more than one network interface, please open your cloud configuration file and change the attribute "MANAGER_IP = $IP_AUTO" to the actual IP address of the interface that has access to the network that is used to contact the VMs that will be created. 
 
-To run the tool's CLI, type ```cb```. The aforementioned file, will automatically "attach" the simulated cloud "MYSIMCLOUD", which means that the commands ```cldattach sim MYSIMCLOUD```, to initialize the cloud and ```vmcattach all```, to register 4 "cloud regions" (with 5 simulated hosts per region) is automatically executed.
+To run the tool's CLI, type ```cb```. The aforementioned file, will automatically "attach" the simulated cloud "MYSIMCLOUD", which means that the commands ```cldattach sim MYSIMCLOUD```, to initialize the cloud and ```vmcattach all```, to register 2 "cloud regions" (with 5 simulated hosts per region) is automatically executed.
 
-Since the first execution includes the startup of both a Redis and MongoDB server, it is not unusual that it takes a couple of minutes (2 or 3). 
+Since the first execution includes might include the startup of both a Redis and MongoDB server (please check the [FAQ](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q11) for more details), it is not unusual that it takes a couple of minutes.
 
 Here is an example execution: 
 ```
