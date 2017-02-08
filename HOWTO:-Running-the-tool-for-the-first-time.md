@@ -207,9 +207,33 @@ The following ATTACHED VMs are in this experiment (Cloud MYSIMCLOUD) :
 |vm_6          |netserver           |iron32      |243.50.59.121   |simhosta14                 |SUT           |private    |ai_2    |none       |ABE3299C-8B5A-5BBE-9A7C-628203622606
 ```
 
-All ```*attach``` commands block the CLI during its execution. Since some commands (e.g., aiattach) can take quite a bit of time to complete, the keyword async can be appended at the end of the command to allow its execution in background. For instance, while deploying a DayTrader Virtual Application with the command ```aiattach ibm_daytrader``` would block the CLI for several minutes (depending on the cloud), the command ```aiattach ibm_daytrader async``` would return immediately, leaving a daemon executing the deployment in the background.
+All ```*attach``` commands block the CLI during its execution. Since some commands (e.g., aiattach) can take quite a bit of time to complete, the keyword async can be appended at the end of the command to allow its execution in background. For instance, while deploying a Hadoop Virtual Application with the command ```aiattach hadoop``` would block the CLI for several minutes (depending on the cloud), the command ```aiattach hadoop async``` would return immediately, leaving a daemon executing the deployment in the background.
 
-![First AI attach async](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_ai_attach_async.png)
+```
+(MYSIMCLOUD) aiattach hadoop async
+Background operation execution success. Operation "ai-attach" will be processed asynchronously, through the command ""/home/msilva/cloudbench/lib/operations//../../cbact" --procid=TEST_msilva --osp=port:6379,experiment_inst:TEST_msilva,host:9.2.208.21,pid:TEST_msilva,dbid:10,timout:70,protocol:TCP,kind:redis,username:msilva --msp=port:27017,password:cbpwdZ9,timeout:240,version:3,host:9.2.208.21,pid:TEST_msilva,database:metrics,protocol:TCP,kind:mongodb,username:msilva --oop=MYSIMCLOUD,hadoop,default,default,none,none,none,empty=empty --operation=ai-attach --cn=MYSIMCLOUD --uuid=55A0091B-BEC7-5C9D-BAB4-0D893987E511 --daemon". The process id is 26255.
+
+(MYSIMCLOUD) ailist
+The following ATTACHED AIs are in this experiment (Cloud MYSIMCLOUD) :
+|name      |type           |sut                                               |cloud_ip        |arrival        |aidrs                                   |uuid
+|ai_1      |cassandra_ycsb |1_x_ycsb->2_x_seed                                |32.242.20.245   |1486589678     |none                                    |7199B821-3901-55ED-B5FC-6BA801CFAF9E
+|ai_2      |netperf        |1_x_netclient->1_x_netserver                      |225.32.243.52   |1486589798     |none                                    |E16C4E48-6C73-5F41-815E-50D7AD29D81C
+|ai_3      |hadoop         |1_x_hadoopmaster->3_x_hadoopslave                 |152.193.194.83  |1486589890     |none                                    |55A0091B-BEC7-5C9D-BAB4-0D893987E511
+
+(MYSIMCLOUD) vmlist
+The following ATTACHED VMs are in this experiment (Cloud MYSIMCLOUD) :
+|name          |role                |size        |cloud_ip        |host_name                  |vmc_pool      |netname    |ai      |aidrs      |uuid
+|vm_1          |ycsb                |platinum64  |225.198.171.76  |simhosta5                  |SUT           |private    |none    |none       |7D7911EB-CD81-5968-BC55-BC09C2BA1116
+|vm_3          |seed                |platinum64  |177.97.195.138  |simhosta3                  |SUT           |private    |ai_1    |none       |AA0457E2-EE36-519B-85D6-4F36ADF82452
+|vm_2          |ycsb                |platinum64  |32.242.20.245   |simhosta6                  |SUT           |private    |ai_1    |none       |C42F2402-D7B0-507E-92A6-4C5E25EE06F1
+|vm_4          |seed                |platinum64  |146.241.38.202  |simhostb12                 |SUT           |private    |ai_1    |none       |43F3D32A-4231-5477-A2C3-FFD436A4705B
+|vm_5          |netclient           |iron32      |225.32.243.52   |simhosta4                  |LG            |private    |ai_2    |none       |EE3F60D1-B16D-5AAF-BE8D-C08C35DC7E76
+|vm_6          |netserver           |iron32      |243.50.59.121   |simhosta14                 |SUT           |private    |ai_2    |none       |ABE3299C-8B5A-5BBE-9A7C-628203622606
+|vm_7          |hadoopmaster        |platinum64  |152.193.194.83  |simhosta12                 |SUT           |private    |ai_3    |none       |22BEEE8C-B61F-503E-B017-28E37933D8A9
+|vm_8          |hadoopslave         |platinum64  |86.60.172.230   |simhosta5                  |SUT           |private    |ai_3    |none       |7A4A07D3-39CE-5020-9112-57902D4C31C6
+|vm_9          |hadoopslave         |platinum64  |207.209.246.91  |simhostb7                  |SUT           |private    |ai_3    |none       |726654D1-9F49-5FAA-AA53-E8EE3F7C9265
+|vm_10         |hadoopslave         |platinum64  |55.250.53.62    |simhosta13                 |SUT           |private    |ai_3    |none       |DFFF951C-5DBB-5314-A944-29BC4A84C1A8
+```
 
 To exit, use the exit command. You can exit and restart the tool at any moment; the data/state is stored on an Object Store (Redis server) that is accessed by the CLI. When the experiment is finished, use the command ```clddetach``` to make sure that no VMs were left behind on the cloud.
 
