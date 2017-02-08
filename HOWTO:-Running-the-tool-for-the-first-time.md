@@ -235,9 +235,90 @@ The following ATTACHED VMs are in this experiment (Cloud MYSIMCLOUD) :
 |vm_10         |hadoopslave         |platinum64  |55.250.53.62    |simhosta13                 |SUT           |private    |ai_3    |none       |DFFF951C-5DBB-5314-A944-29BC4A84C1A8
 ```
 
-To exit, use the exit command. You can exit and restart the tool at any moment; the data/state is stored on an Object Store (Redis server) that is accessed by the CLI. When the experiment is finished, use the command ```clddetach``` to make sure that no VMs were left behind on the cloud.
+To exit, use the exit command. You can exit and restart the tool at any moment; the data/state is stored on an Object Store (Redis server) that is accessed by the CLI. 
 
-![First clddetach ](https://raw.github.com/ibmcb/cbtool/master/docs/screenshots/first_clddetach.png)
+```
+(MYSIMCLOUD) exit
+cbuser@host:~/cbtool$ ~/cbtool/cb
+Cbtool version is "55c720f"
+Parsing "cloud definitions" file..... "/home/cbuser/cbtool/configs/cbuser_cloud_definitions.txt" opened and parsed successfully.
+
+Checking "Object Store".....An Object Store of the kind "Redis" (shared) on node 127.0.0.1, TCP port 6379, database id "10" seems to be running.
+Checking "Log Store".....A Log Store of the kind "rsyslog" (private) on node 127.0.0.1, UDP port 5114 seems to be running.
+Checking "Metric Store".....A Metric Store of the kind "MongoDB" (shared) on node 127.0.0.1, TCP port 27017, database id "metrics" seems to be running.
+Checking "File Store".....A File Store of the kind "rsync" (private) on node 127.0.0.1, TCP port 10000 seems to be running.
+
+Executing "hard" reset: (killing all running toolkit processes and flushing stores) before starting the experiment......
+    Killing all processes... done
+    Flushing Object Store... done
+    Flushing Log Store... done
+    Flushing Metric Store... done
+
+
+Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['17394'] (http://127.0.0.1:7070).
+Checking for a running GUI service daemon.....GUI Service daemon was successfully started. The process id is ['17478', '17479'], listening on port 8080. Full url is "http://127.0.0.1:8080".
+
+
+ ############################# Executing command "cldattach sim MYSIMCLOUD" (specified on the configuration file)
+
+
+The SIM cloud named "MYSIMCLOUD" was already attached to this experiment.
+The experiment identifier is EXP-02-08-2017-09-27-24-PM-UTC
+
+
+ ############################# Executing command "vmcattach all" (specified on the configuration file)
+
+(MYSIMCLOUD) vmlist
+The following ATTACHED VMs are in this experiment (Cloud MYSIMCLOUD) :
+|name          |role                |size        |cloud_ip        |host_name                  |vmc_pool      |netname    |ai      |aidrs      |uuid
+|vm_1          |ycsb                |platinum64  |225.198.171.76  |simhosta5                  |SUT           |private    |none    |none       |7D7911EB-CD81-5968-BC55-BC09C2BA1116
+|vm_3          |seed                |platinum64  |177.97.195.138  |simhosta3                  |SUT           |private    |ai_1    |none       |AA0457E2-EE36-519B-85D6-4F36ADF82452
+|vm_2          |ycsb                |platinum64  |32.242.20.245   |simhosta6                  |SUT           |private    |ai_1    |none       |C42F2402-D7B0-507E-92A6-4C5E25EE06F1
+|vm_4          |seed                |platinum64  |146.241.38.202  |simhostb12                 |SUT           |private    |ai_1    |none       |43F3D32A-4231-5477-A2C3-FFD436A4705B
+|vm_5          |netclient           |iron32      |225.32.243.52   |simhosta4                  |LG            |private    |ai_2    |none       |EE3F60D1-B16D-5AAF-BE8D-C08C35DC7E76
+|vm_6          |netserver           |iron32      |243.50.59.121   |simhosta14                 |SUT           |private    |ai_2    |none       |ABE3299C-8B5A-5BBE-9A7C-628203622606
+|vm_7          |hadoopmaster        |platinum64  |152.193.194.83  |simhosta12                 |SUT           |private    |ai_3    |none       |22BEEE8C-B61F-503E-B017-28E37933D8A9
+|vm_8          |hadoopslave         |platinum64  |86.60.172.230   |simhosta5                  |SUT           |private    |ai_3    |none       |7A4A07D3-39CE-5020-9112-57902D4C31C6
+|vm_9          |hadoopslave         |platinum64  |207.209.246.91  |simhostb7                  |SUT           |private    |ai_3    |none       |726654D1-9F49-5FAA-AA53-E8EE3F7C9265
+|vm_10         |hadoopslave         |platinum64  |55.250.53.62    |simhosta13                 |SUT           |private    |ai_3    |none       |DFFF951C-5DBB-5314-A944-29BC4A84C1A8
+```
+
+When the experiment is finished, use the command ```clddetach``` to make sure that no VMs were left behind on the cloud.
+
+```
+(MYSIMCLOUD) clddetach
+ status: Waiting for all active AIDRS daemons to finish gracefully....
+ status: All AIDRS (daemons and objects were removed).
+ status: Removing all VMCRS objects attached to this experiment.
+ status: Removing all FIRS objects attached to this experiment.
+ status: Removing all AI objects attached to this experiment.
+ status: Sending a termination request for instance cb-msilva-MYSIMCLOUD-vm2-ycsb-ai-1 (cloud-assigned uuid F054C6F2-2CA6-5F69-B0FC-630D36117B87)....
+ status: Sending a termination request for instance cb-msilva-MYSIMCLOUD-vm3-seed-ai-1 (cloud-assigned uuid 0A447501-36E2-509B-A5AB-6BF4FEDF6173)....
+ status: Sending a termination request for instance cb-msilva-MYSIMCLOUD-vm4-seed-ai-1 (cloud-assigned uuid 4921665B-1581-5734-8FE1-7076B8F73B22)....
+ status: ai_1 (7199B821-3901-55ED-B5FC-6BA801CFAF9E) was successfully undefined on Cloudbench SimCloud "MYSIMCLOUD"
+ status: Sending a termination request for instance cb-msilva-MYSIMCLOUD-vm10-hadoopslave-ai-3 (cloud-assigned uuid F1D98B23-89B0-5A47-B8E0-BEEE29409975)....
+ status: Sending a termination request for instance cb-msilva-MYSIMCLOUD-vm7-hadoopmaster-ai-3 (cloud-assigned uuid 82207167-63A1-5418-922A-1D162EE7939F)....
+ status: Sending a termination request for instance cb-msilva-MYSIMCLOUD-vm8-hadoopslave-ai-3 (cloud-assigned uuid 153710D8-AF90-5DB1-80C5-7ED0BACA747E)....
+ status: Sending a termination request for instance cb-msilva-MYSIMCLOUD-vm9-hadoopslave-ai-3 (cloud-assigned uuid A18B560D-250A-5BBA-B394-CB0E69BBD6C3)....
+ status: ai_3 (55A0091B-BEC7-5C9D-BAB4-0D893987E511) was successfully undefined on Cloudbench SimCloud "MYSIMCLOUD"
+ status: Sending a termination request for instance cb-msilva-MYSIMCLOUD-vm5-netclient-ai-2 (cloud-assigned uuid CD27475F-4F18-5502-86B3-DE1B5FCB930A)....
+ status: Sending a termination request for instance cb-msilva-MYSIMCLOUD-vm6-netserver-ai-2 (cloud-assigned uuid 30A0B7A7-DF5B-5E17-8C0B-2B25DA7468D3)....
+ status: ai_2 (E16C4E48-6C73-5F41-815E-50D7AD29D81C) was successfully undefined on Cloudbench SimCloud "MYSIMCLOUD"
+ status: Done
+ status: Removing all VM objects attached to this experiment.
+ status: Sending a termination request for instance cb-msilva-MYSIMCLOUD-vm1-ycsb (cloud-assigned uuid 497B0113-9924-52C0-B61C-5BFBACFE3837)....
+ status: Done
+ status: Removing all VMC objects attached to this experiment.
+ status: Removing all VMs previously created on VMC "simzone_a" (only VM names starting with "cb-msilva-MYSIMCLOUD").....
+ status: VMC simzone_a (2596C294-4875-5242-83C9-29A4C2EF5BFA) was successfully unregistered on Cloudbench SimCloud "MYSIMCLOUD"
+ status: Removing all VMs previously created on VMC "simzone_b" (only VM names starting with "cb-msilva-MYSIMCLOUD").....
+ status: VMC simzone_b (696B07A1-3C20-5A74-A40E-ACFFBA4B938D) was successfully unregistered on Cloudbench SimCloud "MYSIMCLOUD"
+ status: Done
+ status: Removing all contents from Object Store (GLOBAL objects,VIEWS, etc.)
+Disassociating default cloud: MYSIMCLOUD
+Cloud MYSIMCLOUD was successfully detached from this experiment.
+()
+```
 
 After this, you will see an empty prompt, ```()```, indicating that there is no
 cloud attached to this experiment.
