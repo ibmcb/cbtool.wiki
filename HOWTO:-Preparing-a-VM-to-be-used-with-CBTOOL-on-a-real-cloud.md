@@ -4,7 +4,7 @@
     
   a) Already tested CBTOOL against a "Simulated Cloud", which creates simulated [instances (VMs), _Virtual Application_s (VApps) and a _Virtual Application Submitter_s (VAppS)](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq1)
     
-  b) Already modified your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) according to the [instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL)
+  b) Already modified your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) according to the [instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL)
 
 1.2 You can new exit the CBTOOL cli, and re-execute it forcing a re-read of the configuration file ```cb --soft_reset``` (--hard_reset could also be used). An example, using CBTOOL's OpenStack (osk) adapter follows:
 
@@ -447,4 +447,4 @@ VM object 062D3848-4D3C-58D6-85FC-98D7B4C12C28 (named "vm_4") sucessfully attach
  You have sucessfully deployed your first fully configured instance, with the role "tinyvm". Now lets try deploy our first workload with "aiattach nullworkload" on the CLI
 ```
 
-#### NEXT STEP: Deploy your first Virtual Application [Deploy your first Virtual Application] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Deploy-your-first-virtual-application)
+#### NEXT STEP: Deploy your first Virtual Application [Deploy your first Virtual Application](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Deploy-your-first-virtual-application)
