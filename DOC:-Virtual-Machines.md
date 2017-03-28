@@ -14,7 +14,7 @@
 
 1. After CBTOOL determines that a VM is fully booted, it has to login on each VM through SSH, in order to configure the basic VM Operating System resource data collection and (in case of VMs that are part of a _Virtual Application_) applications.
 
-2. To perform the SSH login, CBTOOL uses the username (it has to be a user other than root) defined by the parameters ```login``` and a private SSH key defined in ```ssh_key_name```. You can check the current value of these parameters with the command ```cldshow vm_defaults```. Despite being part of the [_Configuration Object_](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects)   [VM_DEFAULTS], these values are read from the section [USER-DEFINED : CLOUDOPTION_XYZ ] on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q5).
+2. To perform the SSH login, CBTOOL uses the username (it has to be a user other than root) defined by the parameters ```login``` and a private SSH key defined in ```ssh_key_name```. You can check the current value of these parameters with the command ```cldshow vm_defaults```. Despite being part of the [_Configuration Object_](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects)   [VM_DEFAULTS], these values are read from the section [USER-DEFINED : CLOUDOPTION_XYZ ] on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2).
 
 3. This means that the public part of the SSH key has to be injected on the VM, inside the file /home/USERNAME EQUALS VALUE OF THE LOGIN PARAMETER DEFINED IN THE CBTOOL CONFIGURATION FILE/.ssh/authorized_keys. The SSH key injection capabilities vary wildly from cloud to cloud, and while [preparing a VM to be used with CBTOOL on a real cloud] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud), there are 3 possible courses of action:
     
@@ -23,7 +23,7 @@
        This is a very rare scenario, since it typically requires full support for cloud-init and the editing of
        /etc/cloud/cloud.cfg file to indicate which user should receive the injected key. If your cloud is in
        this category, the values of the parameters X_KEY_NAME and X_SSH_KEY_NAME (e.g., OSK_KEY_NAME and 
-       OSK_SSH_KEY_NAME) [**MUST** be the same](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12).
+       OSK_SSH_KEY_NAME) [**MUST** be the same](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4).
 
     b) Your cloud takes care of injecting the appropriate public SSH into your VM during the boot process, but
        only does that for the root user. If that is the case, then boot a VM, let the key defined in X_KEY_NAME
@@ -32,7 +32,7 @@
        CONFIGURATION FILE/.ssh/authorized_keys. When the script ```~/cbtool/scripts/common/cb_cleanup.sh``` 
        is run, before capturing the VM, this action (copying the contents of the root's key file) is done
        automatically. If your cloud is in this category, then the values of the parameters X_KEY_NAME and
-      X_SSH_KEY_NAME (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME) [**CAN** be the same](https://github.com/ibmcb/cbtool/wiki/FAQ#wiki-q12).
+      X_SSH_KEY_NAME (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME) [**CAN** be the same](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4).
 
      c) Your cloud does not support any kind of key injection. If that is the case, then boot a VM, manually 
         scp the key file to the appropriate directory (/home/USERNAME EQUALS VALUE OF THE LOGIN PARAMETER

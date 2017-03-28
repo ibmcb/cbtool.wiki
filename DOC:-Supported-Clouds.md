@@ -49,42 +49,49 @@
     <td><p>YongHun Jeon</p><p>JaeHoon Jung</p></td>
   </tr>
   <tr>
-    <td>IBM Smart Cloud Provisioning<sup>6</sup><p>-------------Not maintaned</p></td>
-    <td>scp</td>
-    <td>XML-RPC with a deployed daemon</td>
-    <td><p>VM suspend/resume</p><p>VM capture</p></td>
-    <td>Michael Hines</td>
-  </tr>
-  <tr>
-    <td>SoftLayer<p>-------------Actively maintaned</p></td>
+    <td>SoftLayer<sup>6</sup><p>-------------Actively maintaned</p></td>
     <td>slr</td>
-    <td>Native python client (<a https://github.com/softlayer/softlayer-python">softlayer-python</a>)</td>
+    <td>Native python client (<a href="https://github.com/softlayer/softlayer-python">softlayer-python</a>)</td>
     <td><p>VM suspend/resume</p><p>VM capture</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>Google Compute Engine<p>-------------Actively maintaned</p></td>
+    <td>Google Compute Engine<sup>7</sup><p>-------------Actively maintaned</p></td>
     <td>gce</td>
-    <td>Native python client (https://github.com/google/google-api-python-client)</td>
+    <td>Native python client (<a href="https://github.com/google/google-api-python-client">google-api-python</a>)</td>
     <td><p>VM suspend/resume</p><p>VV creation/attachment</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>Docker/Swarm<p>-------------Actively maintaned</p></td>
+    <td>Docker/Swarm<sup>8</sup><p>-------------Actively maintaned</p></td>
     <td>pdm</td>
-    <td>Native python client (https://github.com/docker/docker-py)</td>
+    <td>Native python client (<a href="https://github.com/docker/docker-py">docker-py</a>)</td>
     <td><p>VM suspend/resume</p><p>VV creation/attachment</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>Simulated Cloud<sup>7</sup><p>-------------Actively maintaned</p></td>
+    <td>LXD<sup>9</sup><p>-------------Actively maintaned</p></td>
+    <td>pcm</td>
+    <td>Native python client (<a href="https://github.com/lxc/pylxd">pylxd</a>)</td>
+    <td><p>VM suspend/resume</p></td>
+    <td>Marcio Silva</td>
+  </tr>
+  <tr>
+    <td>Kubernetes<sup>10</sup><p>-------------Actively maintaned</p></td>
+    <td>kub</td>
+    <td>Native python client (<a href="https://github.com/kelproject/pykube">pykube</a>)</td>
+    <td><p>VM suspend/resume</p></td>
+    <td>Marcio Silva</td>
+  </tr>
+  <tr>
+    <td>Simulated Cloud<sup>11</sup><p>-------------Actively maintaned</p></td>
     <td>sim</td>
     <td>None</td>
     <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
-    <td>NO Operation Cloud<sup>8</sup><p>-------------Actively maintaned</p></td>
+    <td>NO Operation Cloud<sup>12</sup><p>-------------Actively maintaned</p></td>
     <td>nop</td>
     <td>None</td>
     <td>VMs (or Hosts) have to be pre-deployed</td>
@@ -99,6 +106,10 @@ Comments:
 3. OpenStack Folsom or newer.
 4. None.
 5. None.
-6. The deployed daemon is part of CBTOOL's code, and works as an "endpoint" for the requests sent by CBTOOL. The deployment means that during cloud attachment, CBTOOL will ssh into the VM "webservice" (part of a normal SCP installation) and copy (and execute) the Ruby daemon originally located on (```~/cbtool/scripts/common/scp2_python_proxy.rb```).
-8. Simulated cloud just creates _concrete objects_ (e.g., Hosts and VMs) and _abstract objects_ (e.g., Virtual Applications) on the _Object Store_ **only**. Since the each operation takes only 1 second, it is a good way to test your experiment plan before running it on an actual cloud. In addition to that, this "cloud" is heavily used for debugging/development.
-9. Learn [more](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Use-the-NOOP-cloud-adapter)
+6. None.
+7. None.
+8. None.
+9. None.
+10. None
+11. Simulated cloud just creates _concrete objects_ (e.g., Hosts and VMs) and _abstract objects_ (e.g., Virtual Applications) on the _Object Store_ **only**. Since the each operation takes only 1 second, it is a good way to test your experiment plan before running it on an actual cloud. In addition to that, this "cloud" is heavily used for debugging/development.
+12. Learn [more](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Use-the-NOOP-cloud-adapter)

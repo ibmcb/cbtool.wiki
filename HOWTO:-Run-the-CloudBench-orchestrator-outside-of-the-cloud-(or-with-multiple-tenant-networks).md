@@ -1,14 +1,14 @@
 * Problem: During the deployment of a [Virtual Application](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment) (VApp), the CB orchestrator node will briefly ssh into the VMs,as explained in detail [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps).
    * This might become a problem when one aims to run the CB orchestrator node outside of the Cloud. If VMs do not have an IP address that is accessible to connections initiated from the outside, then the VApp deployment cannot be completed.
    * Please note that this is an issue only for the VApp's initial deployment. Once deployed, VMs within a intra-Cloud (i.e., "tenant") network can still push/pull data to/from CB's _Object Store_, _Metric Store_ and, _Log Store_ ([short explanation](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture)).
-   * An obvious question would be: well, why doesn't CB makes use of Cloud-init? The answer: historically, Cloud-init was not supported by every cloud (we are willing to concede that this is not the case in 2015), and we wanted to keep CB compatible with as many clouds as possible. An additional point to consider: if we adopt Cloud-init, with some mechanism for notification when the Virtual Application deployment scripts finished the execution on the VMs (probably through Pub/Sub), new and more complex modes of failure will have to be taken into account.
+   * An obvious question would be: well, why doesn't CB makes use of Cloud-init? The answer: historically, Cloud-init was not supported by every cloud (we are willing to concede that this is not the case in 2017), and we wanted to keep CB compatible with as many clouds as possible. An additional point to consider: if we adopt Cloud-init, with some mechanism for notification when the Virtual Application deployment scripts finished the execution on the VMs (probably through Pub/Sub), new and more complex modes of failure will have to be taken into account.
    * Please note the above problem can promptly rewritten as: how to deploy Virtual Applications in multiple networks, other than the one currently occupied by the CB orchestrator?
 
-* Here are five potential solutions for the problem. Each solution contains a (very brief) pro/cons, a diagram, and the CB attributes that need to be set on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ#q5)
+* Here are five potential solutions for the problem. Each solution contains a (very brief) pro/cons, a diagram, and the CB attributes that need to be set on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2)
 
 ***
 * Option 0: Sidestep the problem by running the CB Orchestrator directly in the Cloud:
-   * Comment: In a small cloud, the CB Orchestrator might impact the results due its [own resource requirements](https://github.com/ibmcb/cbtool/wiki/FAQ#q15)
+   * Comment: In a small cloud, the CB Orchestrator might impact the results due its [own resource requirements](https://github.com/ibmcb/cbtool/wiki/FAQ-S#sq4)
    * Pros: Simple and robust setup, probably the highest network performance.
    * Cons: Does not really solve the problem of deploying workloads in multiple networks.
 
