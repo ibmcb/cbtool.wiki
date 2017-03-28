@@ -123,4 +123,4 @@ cd cbtool/docker
 
 5. When done, exit the CBTOOL cli, and re-execute it forcing a re-read of the configuration file cb --soft_reset (--hard_reset could also be used).
 
-#### NEXT STEP: Proceed to the section [Run simple experiments](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
+#### NEXT STEP: Proceed to the section [Run simple experiments] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)

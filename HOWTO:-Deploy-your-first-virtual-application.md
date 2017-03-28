@@ -88,6 +88,6 @@ vm_5                        |33                |EXP-02-11-2017-12-11-07-AM-UTC |
 
 * You should also be able to check the published performance samples directly on the [Web GUI](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
 
-#### NEXT STEP (OPTIONAL): Proceed to the section [Creating images for additional Virtual Application types](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Creating-images-for-additional-Virtual-Application-types)
+#### NEXT STEP (OPTIONAL): Proceed to the section [Creating images for additional Virtual Application types] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Creating-images-for-additional-Virtual-Application-types)
 
-#### NEXT STEP: Proceed to the section [Run simple experiments](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
+#### NEXT STEP: Proceed to the section [Run simple experiments] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
