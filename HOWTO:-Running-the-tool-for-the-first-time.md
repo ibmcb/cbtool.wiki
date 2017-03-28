@@ -2,7 +2,7 @@ The first time the tool is run, an experiment containing a simulated cloud, desi
 
 The tool reads all configuration parameters from a file name \<your username\>_cloud_definitions.txt (or cloud_definitions.txt, in case it does not find the former) located on the configs directory.
 
-IMPORTANT: If, and only if, your CBTOOL Orchestrator Node has more than one network interface, please open your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) and change the attribute ```MANAGER_IP = $IP_AUTO```, under the section ```[USER-DEFINED]```, to the actual IP address of the interface that has access to the network that is used to contact the VMs that will be created.
+IMPORTANT: If, and only if, your CBTOOL Orchestrator Node has more than one network interface, please open your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) and change the attribute ```MANAGER_IP = $IP_AUTO```, under the section ```[USER-DEFINED]```, to the actual IP address of the interface that has access to the network that is used to contact the VMs that will be created.
 
 To run the tool's CLI, type ```cb```. The aforementioned file, will automatically "attach" the simulated cloud "MYSIMCLOUD", which means that the commands ```cldattach sim MYSIMCLOUD```, to initialize the cloud and ```vmcattach all```, to register 2 "cloud regions" (with 5 simulated hosts per region) is automatically executed.
 
