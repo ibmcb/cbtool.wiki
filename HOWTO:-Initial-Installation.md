@@ -9,7 +9,7 @@
 
 After the install is executed successfully (i.e., the message ```All dependencies are in place``` is displayed). 
 
-#### NEXT STEP: Proceed to the section [Runnning the tool for the first time] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Running-the-tool-for-the-first-time)
+#### NEXT STEP: Proceed to the section [Runnning the tool for the first time](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Running-the-tool-for-the-first-time)
 
 ***
 
