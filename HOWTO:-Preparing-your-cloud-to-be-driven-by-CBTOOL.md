@@ -14,17 +14,17 @@
 
 ## Cloud-specific info:
 
-1. [Amazon EC2](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#ec2)
-2. [OpenStack](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#osk)
-3. [Google Compute Engine](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#gce)
-4. [DigitalOcean](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#do)
-5. [Docker/Swarm (Parallel Docker Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#pdm)
-6. [LXD/LXC (Parallel Container Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#pcm)
-7. [Kubernetes](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#kub)
-8. [Libvirt (Parallel Libvirt Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#plm)
-9. [VMWare vCloud](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#vcd)
-10. [CloudStack](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#csk)
-11. [SoftLayer](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#slr)
+1. [Amazon EC2](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#ec2)
+2. [OpenStack](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#osk)
+3. [Google Compute Engine](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#gce)
+4. [DigitalOcean](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#do)
+5. [Docker/Swarm (Parallel Docker Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#pdm)
+6. [LXD/LXC (Parallel Container Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#pcm)
+7. [Kubernetes](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#kub)
+8. [Libvirt (Parallel Libvirt Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#plm)
+9. [VMWare vCloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#vcd)
+10. [CloudStack](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#csk)
+11. [SoftLayer](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#slr)
 
 ***
 
