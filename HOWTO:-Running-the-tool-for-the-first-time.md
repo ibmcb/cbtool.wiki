@@ -24,7 +24,7 @@ Executing "soft" reset: (killing all running toolkit processes and flushing Obje
     Killing all processes... done
     Flushing Object Store... done
 
-Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['17394'] (http://127.0.0.1:7070).
+Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['17394'](http://127.0.0.1:7070).
 Checking for a running GUI service daemon.....GUI Service daemon was successfully started. The process id is ['17478', '17479'], listening on port 8080. Full url is "http://127.0.0.1:8080".
 
 
@@ -276,7 +276,7 @@ Executing "hard" reset: (killing all running toolkit processes and flushing stor
     Flushing Metric Store... done
 
 
-Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['17394'] (http://127.0.0.1:7070).
+Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['17394'](http://127.0.0.1:7070).
 Checking for a running GUI service daemon.....GUI Service daemon was successfully started. The process id is ['17478', '17479'], listening on port 8080. Full url is "http://127.0.0.1:8080".
 
 

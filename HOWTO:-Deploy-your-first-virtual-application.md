@@ -86,7 +86,7 @@ Name                        |Age (seconds)     |Experiment id                  |
 vm_5                        |33                |EXP-02-11-2017-12-11-07-AM-UTC |12
 ```
 
-* You should also be able to check the published performance samples directly on the [Web GUI](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
+* You should also be able to check the published performance samples directly on the [Web GUI](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment), where you can [monitor the statistics collected by CBTOOL](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Monitoring-with-the-Graphical-Environment)
 
 #### NEXT STEP (OPTIONAL): Proceed to the section [Creating images for additional Virtual Application types](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Creating-images-for-additional-Virtual-Application-types)
 

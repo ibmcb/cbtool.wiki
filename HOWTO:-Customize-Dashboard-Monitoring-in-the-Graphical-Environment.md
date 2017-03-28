@@ -4,7 +4,7 @@ NOTE: This tutorial assumes you have the toolkit already up and running and:
 
 1. You have already [tried the Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment) 
 
-2. and that you have already [interacted with the monitoring dashboard interface] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Monitoring-with-the-Graphical-Environment)
+2. and that you have already [interacted with the monitoring dashboard interface](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Monitoring-with-the-Graphical-Environment)
 
 ## Customizing the Dashboard
 

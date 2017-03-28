@@ -24,13 +24,13 @@ This second and third plots were generated as part of the [Experiment 2](https:/
 
 2. ```VM_runtime_app_<experiment id>.csv```: contains information regarding the application performance, such as latency, throughput and bandwidth, all generated directly from the VM.
 
-These plots were generated as part of the [Experiment 4] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
+These plots were generated as part of the [Experiment 4](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
 
 ![Example app lat vs time](https://raw.github.com/ibmcb/cbtool/master/docs/plots/example_vm_app_latency_vs_time_plot_daytrader.png)
 
 ![Example app tput vs time](https://raw.github.com/ibmcb/cbtool/master/docs/plots/example_vm_app_throughput_vs_time_plot_daytrader.png)
 
-These plots were generated as part of the [Experiment 3] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
+These plots were generated as part of the [Experiment 3](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
 
 ![Example app lat vs load](https://raw.github.com/ibmcb/cbtool/master/docs/plots/example_vm_app_latency_vs_load_plot_daytrader.png)
 

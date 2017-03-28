@@ -21,7 +21,7 @@ The metrics collected by CBTOOL can be divided in three broad categories:
 * Each _Virtual Application_ has a VM that is designated _Metric Aggregator_.
 * The collection is done leveraging heavily the [Ganglia Monitoring System](http://ganglia.sourceforge.net).
 * Each VM on a _Virtual Application_ has its own set of “probes” (represented by the “gmond” process, configured with one [send channel](http://sourceforge.net/apps/trac/ganglia/wiki/ganglia_quick_start)), collecting data continuously.
-* One of the VMs on _Virtual Application_, the one with designated as _Metric Aggregator_ in the [_Virtual Application_ template_](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment), runs two daemons. One is Ganglia's gmond, configured with one [receive channel] ((http://sourceforge.net/apps/trac/ganglia/wiki/ganglia_quick_start)) (in addition to the send channel), working effectively as an aggregator for the OS metrics produced by all VMs on the _Virtual Application_). The second is a python-based Ganglia gmetad, which has a plugin for MongoDB, that periodically writes the data in the CBTOOL's _Metric Store_.
+* One of the VMs on _Virtual Application_, the one with designated as _Metric Aggregator_ in the [_Virtual Application_ template_](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment), runs two daemons. One is Ganglia's gmond, configured with one [receive channel]((http://sourceforge.net/apps/trac/ganglia/wiki/ganglia_quick_start)) (in addition to the send channel), working effectively as an aggregator for the OS metrics produced by all VMs on the _Virtual Application_). The second is a python-based Ganglia gmetad, which has a plugin for MongoDB, that periodically writes the data in the CBTOOL's _Metric Store_.
 
 ![CBTOOL METRICS COLLECTION](https://raw.github.com/ibmcb/cbtool/master/docs/figures/metrics_collection.png)
 
@@ -33,7 +33,7 @@ The metrics collected by CBTOOL can be divided in three broad categories:
 
 For illustrative purposes, here follows an example using OpenStack.
 
-1. Make sure that you have the parameters ```DISCOVER_HOSTS = $True``` on the section [VMC_DEFAULTS : OSK_CLOUDCONFIG] on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2).
+1. Make sure that you have the parameters ```DISCOVER_HOSTS = $True``` on the section [VMC_DEFAULTS : OSK_CLOUDCONFIG] on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2).
 
 2. Make sure that you your private configuration file has also the following parameters:
 ```
@@ -44,4 +44,4 @@ COLLECT_FROM_HOST = $True
 
 3. Make sure that the IP addresses reported by the command ```hostlist``` (run on CBTOOL CLI) and ```nc IP ADDRESS OF THE HOST OS USAGE METRICS AGGREGATOR 8649 | grep "HOST NAME"``` (run on the Host OS usage metrics aggregator) are the same. They need to be same, otherwise CBTOOL will not be able to correlate the reported metrics to the hosts that it discovered during the cloud initial attachment.
 
-4. If everything was configured correctly, then the command ```monlist HOST``` should report metric samples being collected. Alternative, you can look at the metrics on the ["Dashboard" tab] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Monitoring-with-the-Graphical-Environment)
+4. If everything was configured correctly, then the command ```monlist HOST``` should report metric samples being collected. Alternative, you can look at the metrics on the ["Dashboard" tab](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Monitoring-with-the-Graphical-Environment)

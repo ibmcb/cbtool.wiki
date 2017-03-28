@@ -8,7 +8,7 @@
 
 **CSOSKQ1**: <a name="csoskq1"/>Can CBTOOL's OpenStack cloud adapter be used to instantiate VMs on RackSpace?
 
-CSOSKA1: Yes. While installing the dependencies on the CBTOOL orchestrator node (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation), install the python novaclient with the Rackspace authentication extensions with ```sudo pip install rackspace-novaclient``` (if you already installed the "regular" python-novaclient, just use ```sudo pip install --upgrade rackspace-novaclient```).
+CSOSKA1: Yes. While installing the dependencies on the CBTOOL orchestrator node (see how to do it [here](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation), install the python novaclient with the Rackspace authentication extensions with ```sudo pip install rackspace-novaclient``` (if you already installed the "regular" python-novaclient, just use ```sudo pip install --upgrade rackspace-novaclient```).
 
 The OpenStack (OSK) section of your configuration file should look like this:
 ```
@@ -63,7 +63,7 @@ Please note that the commands listed on the script will be executed *from the Or
 
 **CSOSKQ4**: <a name="csoskq4"/> Can I instruct CBTOOL to create instances which will "boot from (Cinder) volume"?
 
-CSOSKA4: Yes. Just add the following section on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
+CSOSKA4: Yes. Just add the following section on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
 
 ```
 [VM_DEFAULTS]
@@ -82,7 +82,7 @@ SEED_CLOUD_VV = 10
 SEED_BOOT_FROM_VOLUME = $True
 ```
 
-**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```typealter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` CLI/API call).
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```typealter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` CLI/API call).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#csoskq)
 
@@ -90,7 +90,7 @@ SEED_BOOT_FROM_VOLUME = $True
 
 **CSOSKQ5**: <a name="csoskq5"/> I am running CBTOOL against an OpenStack cloud that does not have Cinder and/or Neutron Endpoint. How can I tell CBTOOL to not try to contact these Endpoint URLs?
 
-CSOSKA5: Just add the following section on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
+CSOSKA5: Just add the following section on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
 
 ```
 [VM_DEFAULTS : OSK_CLOUDCONFIG]
@@ -112,14 +112,14 @@ CSOSKA6: Not at the moment. Working on it.
 
 **CSPDMQ1**: <a name="cspdmq1"/> My Docker/Swarm cluster is configured in such a way that each newly created Docker instance gets an IP address that is directly reachable by nodes outside the cluster. I have no need to make the instance reachable through a port (by default, port 22 on the instance) exposed on the host. How can I tell CBTOOL to stop exposing the ports?
 
-CSPDMA1: By default, CBTOOL maps the port 22 on each instance to a port on the host, using the value of the parameter ```PORTS_BASE``` on ```[VM_DEFAULTS : PDM_CLOUDCONFIG]``` (by default 10,000), to calculate the port number: ```VM_NUMBER + PORTS_BASE```. In case your CBTOOL Orchestrator node can directly access access each instance through an IP address that it is valid/reachable even outside the Docker/Swarm cluster (in addition to several CNI plugins, even a simple tool such as [pipework](https://github.com/jpetazzo/pipework) can accomplish it), you just need to add the following section to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
+CSPDMA1: By default, CBTOOL maps the port 22 on each instance to a port on the host, using the value of the parameter ```PORTS_BASE``` on ```[VM_DEFAULTS : PDM_CLOUDCONFIG]``` (by default 10,000), to calculate the port number: ```VM_NUMBER + PORTS_BASE```. In case your CBTOOL Orchestrator node can directly access access each instance through an IP address that it is valid/reachable even outside the Docker/Swarm cluster (in addition to several CNI plugins, even a simple tool such as [pipework](https://github.com/jpetazzo/pipework) can accomplish it), you just need to add the following section to your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
 
 ```
 [VM_DEFAULTS : PDM_CLOUDCONFIG]
 PORTS_BASE = $False
 ```
 
-**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` or ```vmattach```CLI/API call).
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` or ```vmattach```CLI/API call).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#csoskq)
 
@@ -127,7 +127,7 @@ PORTS_BASE = $False
 
 **CSPDMQ2**: <a name="cspdmq2"/> How can I expose additional ports from the instance through the host?
 
-CSPDMA2: By default, CBTOOL maps the port 22 on each instance to a port on the host, using the value of the parameter ```PORTS_BASE``` on ```[VM_DEFAULTS : PDM_CLOUDCONFIG]``` (by default 10,000), to calculate the port number: ```VM_NUMBER + PORTS_BASE```. If, in addition to that, you wish to have other additional ports exposed through the host, you can do so by adding a series of comma-separated port numbers on following section to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
+CSPDMA2: By default, CBTOOL maps the port 22 on each instance to a port on the host, using the value of the parameter ```PORTS_BASE``` on ```[VM_DEFAULTS : PDM_CLOUDCONFIG]``` (by default 10,000), to calculate the port number: ```VM_NUMBER + PORTS_BASE```. If, in addition to that, you wish to have other additional ports exposed through the host, you can do so by adding a series of comma-separated port numbers on following section to your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
 
 ```
 [VM_DEFAULTS : PDM_CLOUDCONFIG]
@@ -136,7 +136,7 @@ EXTRA_PORTS = 80,8080
 
 These ports are mapped using the using the value of the parameter ```EXTRA_PORTS_BASE``` on ```[VM_DEFAULTS : PDM_CLOUDCONFIG]``` (by default 60,000), to calculate the port number: ```VM_NUMBER + PORT_POSITION + EXTRA_PORTS_BASE```
 
-**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` or ```vmattach```CLI/API call).
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` or ```vmattach```CLI/API call).
 
 For instance, the CLI command ```aiattach open_daytrader default default none none none geronimo_extra_ports=8080``` will deploy the next AI with the port 8080 on the instance with the role "geronimo" exposed through the host's ```VM_NUMBER + 1 + 60000```
 
@@ -146,14 +146,14 @@ For instance, the CLI command ```aiattach open_daytrader default default none no
 
 **CSPDMQ3**: <a name="cspdmq3"/> How can I expose additional, custom devices from the host to each Docker instance (such as GPUs)?
 
-CSPDMA3: Additional devices can be exposed by adding the following section to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
+CSPDMA3: Additional devices can be exposed by adding the following section to your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
 
 ```
 [VM_DEFAULTS : PDM_CLOUDCONFIG]
 EXTRA_DEVICE = /dev/nvidia0:/dev/nvidia0:rwm,/dev/nvidiactl:/dev/nvidiactl:rwm,/dev/nvidia-uvm:/dev/nvidia-uvm:rwm
 ```
 
-**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` or ```vmattach```CLI/API call).
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` or ```vmattach```CLI/API call).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#csoskq)
 
@@ -161,7 +161,7 @@ EXTRA_DEVICE = /dev/nvidia0:/dev/nvidia0:rwm,/dev/nvidiactl:/dev/nvidiactl:rwm,/
 
 **CSPDMQ4**: <a name="cspdmq4"/> I see that, by default, images are being pulled directly from the ```ibmcb``` account on Docker Hub, and they are all Ubuntu-based. How can I change this
 
-CSPDMA4: By changing the parameter ```IMAGE_PREFIX``` on ```[VM_DEFAULTS : PDM_CLOUDCONFIG]```.  By default, this parameter is set to ```ibmcb/ubuntu_```, but this can be changed by adding the following section to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
+CSPDMA4: By changing the parameter ```IMAGE_PREFIX``` on ```[VM_DEFAULTS : PDM_CLOUDCONFIG]```.  By default, this parameter is set to ```ibmcb/ubuntu_```, but this can be changed by adding the following section to your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
 
 ```
 [VM_DEFAULTS : PDM_CLOUDCONFIG]

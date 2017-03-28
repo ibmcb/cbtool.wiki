@@ -2,7 +2,7 @@
 
 **WQ1**: <a name="wq1"/>I see that CBTOOL can run a variety of different benchmarks/workloads. Will CBTOOL install these applications (e.g., Hadoop, MySQL, DB2, WebSphere) on the VMs automatically for me?
 
-WA1: No. CBTOOL assumes that the application binaries are already installed on the image. It will configure and start the applications automatically (as explained [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)) but you will have to perform the initial install. Some (but not all) workloads do have an automated installer, which can be invoked with ```~/cbtool/install --wks <workload type>```. Not however, that you still have to: 
+WA1: No. CBTOOL assumes that the application binaries are already installed on the image. It will configure and start the applications automatically (as explained [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)) but you will have to perform the initial install. Some (but not all) workloads do have an automated installer, which can be invoked with ```~/cbtool/install --wks <workload type>```. Not however, that you still have to: 
 
 a) boot a VM
 
@@ -12,7 +12,7 @@ c) run ```~/cbtool/scripts/common/cb_prepare_for_capture.sh```
 
 d) capture the VM
 
-e) add the VM back into the ```[VM_TEMPLATES]``` section of your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2).
+e) add the VM back into the ```[VM_TEMPLATES]``` section of your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#wq)
 
@@ -68,7 +68,7 @@ This will instruct CBTOOL to automatically check if the reported application ban
 
 A list of VMs who violated the SLA can be obtained with ```viewshow vm sla_runtime violated```, while a list of VMs who fulfilled the SLA can be with ```viewshow vm sla_runtime ok```. The API equivalent of these commands is *api.viewshow("TESTSIMCLOUD", "VM", "SLA_RUNTIME", "OK")*.
 
-**IMPORTANT** : Please note that method of setting SLA parameters dynamically is an alternative that avoids the need for changes directly your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2). It is the recommended method for the setting of SLA, and is presented in a more complete form [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4).
+**IMPORTANT** : Please note that method of setting SLA parameters dynamically is an alternative that avoids the need for changes directly your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2). It is the recommended method for the setting of SLA, and is presented in a more complete form [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#wq)
 
@@ -85,7 +85,7 @@ Please note that, while the airesize command could be applied to any _Virtual Ap
 
 **WQ7**: <a name="wq7"/> Can I attach data volumes to individual VM instances while deploying _Virtual Applications_?
 
-WA7: Yes, provided that your Cloud (and Cloud Adapter) supports additional data volumes. Using the the _Virtual Application_ type "cassandra_ycsb" as an example, add the following section on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
+WA7: Yes, provided that your Cloud (and Cloud Adapter) supports additional data volumes. Using the the _Virtual Application_ type "cassandra_ycsb" as an example, add the following section on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
 
 ```
 [AI_TEMPLATES : CASSANDRA_YCSB]
@@ -96,7 +96,7 @@ SEED_CLOUD_VV = 10
 This will instruct CB to create (and attach) a 10 GB Virtual Volume for each VM with the role the role "seed" or "ycsb" while deploying a new "cassandra_ycsb" _VApp_.
 
 
-**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```typealter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` CLI/API call).
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```typealter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` CLI/API call).
  
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#cq)
 
@@ -105,13 +105,13 @@ This will instruct CB to create (and attach) a 10 GB Virtual Volume for each VM 
 **WQ8**: <a name="wq8"/> Can I deploy a VM to act as load balancer between two application tiers in a given _Virtual Application_ instance?
 
 WA8: Yes, but only for _Virtual Application_ types where the inclusion of a "Load Balancer" instance is applicable. First, check if the parameter ```load_balancer_supported``` is ```True``` for the considered _VApp_ type, through the use of the command ```typeshow```. 
-For instance ```typeshow open_daytrader``` will show that this _VApp_ type does support a load balancer instance. In this is the case, just add a section to you [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
+For instance ```typeshow open_daytrader``` will show that this _VApp_ type does support a load balancer instance. In this is the case, just add a section to you [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
 
 ```
 [AI_TEMPLATES : OPEN_DAYTRADER]
 LOAD_BALANCER = $True
 ```
 
-**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```typealter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` CLI/API call).
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```typealter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` CLI/API call).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#wq)

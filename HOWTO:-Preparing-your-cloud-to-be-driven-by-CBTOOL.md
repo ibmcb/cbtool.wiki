@@ -14,17 +14,17 @@
 
 ## Cloud-specific info:
 
-1. [Amazon EC2](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#ec2)
-2. [OpenStack](https://github.com/ibmcb/cbtool/wiki/https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#osk)
-3. [Google Compute Engine](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#gce)
-4. [DigitalOcean](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#do)
-5. [Docker/Swarm (Parallel Docker Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#pdm)
-6. [LXD/LXC (Parallel Container Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#pcm)
-7. [Kubernetes](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#kub)
-8. [Libvirt (Parallel Libvirt Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#plm)
-9. [VMWare vCloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#vcd)
-10. [CloudStack](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#csk)
-11. [SoftLayer](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#slr)
+1. [Amazon EC2](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#ec2)
+2. [OpenStack](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#osk)
+3. [Google Compute Engine](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#gce)
+4. [DigitalOcean](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#do)
+5. [Docker/Swarm (Parallel Docker Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#pdm)
+6. [LXD/LXC (Parallel Container Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#pcm)
+7. [Kubernetes](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#kub)
+8. [Libvirt (Parallel Libvirt Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#plm)
+9. [VMWare vCloud](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#vcd)
+10. [CloudStack](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#csk)
+11. [SoftLayer](https://github.com/ibmcb/cbtool/wiki/HOWTO: Preparing your cloud to be driven by CBTOOL#slr)
 
 ***
 
@@ -165,7 +165,7 @@ TBD
 
 * The CBTOOL Orchestrator Node (ON) requires network access to all worker nodes on the Kubernetes cluster.
 
-* By default, the (Docker) images used by different Virtual Application types are pulled for the "ibmcb" repository on Docker Hub. This can be changed by altering the parameter ```IMAGE_PREFIX``` on the section ```[VM_DEFAULTS : KUB_CLOUDCONFIG]``` on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2).
+* By default, the (Docker) images used by different _Virtual Application_ types are pulled for the "ibmcb" repository on Docker Hub. This can be changed by altering the parameter ```IMAGE_PREFIX``` on the section ```[VM_DEFAULTS : KUB_CLOUDCONFIG]``` on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2).
 
 * Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
 
@@ -211,7 +211,7 @@ TBD
 
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the Softlayer API and to the instantiated VMs (once created), through their **backend** IP addresses.
 
-* Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
+* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
 
    a) Username and API key (SLR_CREDENTIALS)
       

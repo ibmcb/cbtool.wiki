@@ -4,11 +4,11 @@
 
 SA1: Three things. 
 
-a) Access to an IaaS (public or private) cloud (see the list of clouds supported [here] (https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds). 
+a) Access to an IaaS (public or private) cloud (see the list of clouds supported [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds). 
 
-b) One or more images that are prepared to be used with CBTOOL (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)). 
+b) One or more images that are prepared to be used with CBTOOL (see how to do it [here](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)). 
 
-c) A VM or HOST (with network access to the cloud), were CBTOOL can be installed (see how to do it [here] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation)).
+c) A VM or HOST (with network access to the cloud), were CBTOOL can be installed (see how to do it [here](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation)).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#sq)
 
@@ -26,7 +26,7 @@ SA2: Your "private" configuration file contains configuration changes made on CB
 
 SA3: **UPDATE: The "shared" attribute is now the default for _Object and Metric Stores_.**
 
-Assuming that the _Object and Metric Stores_ are reachable through IP address "ABC", add the following line to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2): 
+Assuming that the _Object and Metric Stores_ are reachable through IP address "ABC", add the following line to your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2): 
 
 ...
 ```
@@ -70,7 +70,7 @@ An alternative deployment architecture, where an external Redis server is used a
 
 **SQ5**: <a name="sq5"/> Can I run multiple instances of CBTOOL on the same orchestrator node?
 
-SA5: Yes, **as long as each instance is ran under a different user** (this is extremely important). For each user, change the following parameters on your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), picking different values for each user:
+SA5: Yes, **as long as each instance is ran under a different user** (this is extremely important). For each user, change the following parameters on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), picking different values for each user:
 
 ```
 [OBJECTSTORE]
@@ -98,7 +98,7 @@ PORT = 8037
 
 **SQ6**: <a name="sq6"/> I want to run the CBTOOL Orchestrator Node (ON) outside the cloud/I want to run a single large CBTOOL ON that benchmarks multiple clouds. How should I configure CBTOOL?
 
-SA6: First of all, please keep in mind that for Public clouds (e.g., Amazon EC2, Digital Ocean), it is possible to instruct CBTOOL to configure the instances through the public network, while letting the actual load generating processes on the _Virtual Application_ (VApp) to be executed over the private network. For instance, adding the following parameters to your [private configuration file] (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) will allow you to run the ON locally
+SA6: First of all, please keep in mind that for Public clouds (e.g., Amazon EC2, Digital Ocean), it is possible to instruct CBTOOL to configure the instances through the public network, while letting the actual load generating processes on the _Virtual Application_ (VApp) to be executed over the private network. For instance, adding the following parameters to your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) will allow you to run the ON locally
 
 ```
 [VM_DEFAULTS : EC2_CLOUDCONFIG]

@@ -20,7 +20,8 @@ SQ2. [What is my "private" cloud configuration file? Where is it located?](https
 
 SQ3. [I have an external Redis/MongoDB node (or set of nodes) that I would like to use as _Object Store_/_Metric Store_ for CBTOOL. Which configurations do I need to change to "point" CBTOOL to these?](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq3)
 
-SQ4. [Do you have any sizing guidelines for the CBTOOL orchestrator node?](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq4)
+SQ4. [Do you have any sizing guidelines for the CBTOOL orchestrator node?]
+(https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq4)
 
 SQ5. [Can I run multiple instances of CBTOOL on the same orchestrator node?](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq5)
 
@@ -28,30 +29,40 @@ SQ6. [I want to run the CBTOOL orchestrator node outside the cloud/I want to run
 
 ## Use <a name="uq"/>
 
-UQ1. [What is the difference between ```--soft_reset``` and ```--hard_reset``` ?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq1)
+UQ1. [What is the difference between ```--soft_reset``` and ```--hard_reset```?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq1)
 
-UQ2. [I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq2)
+UQ2. [I see that CBTOOL has a GUI. Where can I learn more?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq2)
 
-UQ3. [How can I quickly check the number of VMs failed/deployed?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq3)
+UQ3. [Do you have any utilities for automatic data plot generation?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq3)
 
-UQ4. [I have a VM image that was configured to run a certain application with a username different than the username that is indicated on the VM role template. Is there a way for me to specify a per-_Virtual Application_-type login for each VM "role"?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq4)
+UQ4. [I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq4)
 
-UQ5. [Can I extract collected performance data directly from the _Metric Store_?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq5)
+UQ5. [How can I quickly check the number of VMs failed/deployed?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq5)
 
-UQ6. [How can I experiment with VM image capture on a cloud?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq6)
+UQ6. [I have a VM image that was configured to run a certain application with a username different than the username that is indicated on the VM role template. Is there a way for me to specify a per-_Virtual Application_-type login for each VM "role"?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq6)
 
-UQ7. [I know that CBTOOL keeps polling the cloud in order to determine when VMs become "active" (i.e., the instance started the booting process). How can I control the polling frequency?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq7)
+UQ7. [Can I extract collected performance data directly from the _Metric Store_?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq7)
 
-UQ8. [How can I control the operation (e.g., vmattach) parallelism in CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq8)
+UQ8. [How can I experiment with VM image capture on a cloud?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq8)
 
-UQ9. [How can I debug vmattach errors in the post-instance start phase?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq9)
+UQ9. [I know that CBTOOL keeps polling the cloud in order to determine when VMs become "active" (i.e., the instance started the booting process). How can I control the polling frequency?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq9)
+
+UQ10. [How can I control the operation (e.g., vmattach) parallelism in CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq10)
+
+UQ11. [How can I debug vmattach errors in the post-instance start phase?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq11)
 
 ## Development <a name="dq"/>
-DQ1. [I want to add a new Cloud Adapter for CBTOOL, and I verified that this new Cloud Model is fully supported by LibCloud (https://libcloud.apache.org/). How should I proceed?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq1)
+DQ1. [I want to add a new Cloud Adapter for CBTOOL, and I verified that this new Cloud Model is fully supported by LibCloud (https://libcloud.apache.org/). How should I proceed?]
+(https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq1)
 
-DQ2. [I want to add a new Cloud Adapter for CBTOOL, and I **cannot** use LibCloud (https://libcloud.apache.org/). How should I proceed?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq2)
+DQ2. [I want to add a new Cloud Adapter for CBTOOL, and I **cannot** use LibCloud (https://libcloud.apache.org/). How should I proceed?]
+(https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq2)
 
-DQ3. [I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq3)
+DQ3. [I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?]
+(https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq3)
+
+DQ4. [I have implemented a new core feature, Cloud Adapter or _Virtual Application_ (VApp) for CBTOOL. How can I run a regression test?]
+(https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq4)
 
 ## Workloads <a name="wq"/>
 

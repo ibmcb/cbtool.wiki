@@ -25,7 +25,7 @@ Flushing Object Store... done
 Flushing Log Store... done
 
 Flushing Metric Store... done
-Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['16371'] (http://10.37.0.1:7037).
+Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['16371'](http://10.37.0.1:7037).
 Checking for a running GUI service daemon.....GUI Service daemon was successfully started. The process id is ['16674', '16675'], listening on port 8037. Full url is "http://10.37.0.1:8037".
  status: VPN configuration for this cloud already generated: /home/rdu37/cbtool/lib/auxiliary//../../configs/generated/RDU37_server-cb-openvpn.conf
 Checking for a running VPN daemon.....VPN daemon was successfully started. The process id is [].
@@ -48,7 +48,7 @@ The experiment identifier is EXP-02-23-2016-07-33-30-PM-UTC
  status: Removing all VVs previously created on VMC "RegionOne" (only VV names starting with "cb-rdu37-RDU37").....
  status: Discovering hosts on VMC "RegionOne".....
  status: Starting a new Host OS performance monitor daemon (gmetad.py)......
- status: Host OS performance monitor daemon (gmetad.py) started successfully. The process id is ['18297'] (using ports 8637 and 8737).
+ status: Host OS performance monitor daemon (gmetad.py) started successfully. The process id is ['18297'](using ports 8637 and 8737).
 All VMCs successfully attached to this experiment.
 (RDU37) vmdev
 The global object "vm_defaults" on Cloud RDU37 was modified:

@@ -27,7 +27,7 @@ Executing "soft" reset: (killing all running toolkit processes and flushing Obje
     Killing all processes... done
     Flushing Object Store... done
 
-Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['17394'] (http://172.17.1.2:7070).
+Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['17394'](http://172.17.1.2:7070).
 Checking for a running GUI service daemon.....GUI Service daemon was successfully started. The process id is ['17478', '17479'], listening on port 8080. Full url is "http://172.17.1.2:8080".
 
  ############################# Executing command "cldattach osk TESTOPENSTACK" (specified on the configuration file)
@@ -53,7 +53,7 @@ The experiment identifier is EXP-02-11-2017-12-11-07-AM-UTC
  status: Removing all VVs previously created on VMC "RegionOne" (only VV names starting with "cb-cbuser-TESTOPENSTACK").....
  status: VMC RegionOne (56139B20-F736-533D-B4BE-4015F62B7131) was successfully registered on OpenStack Cloud "TESTOPENSTACK"
  status: Starting a new Host OS performance monitor daemon (gmetad.py)......
- status: Host OS performance monitor daemon (gmetad.py) started successfully. The process id is ['4389'] (using ports 8651 and 8652).
+ status: Host OS performance monitor daemon (gmetad.py) started successfully. The process id is ['4389'](using ports 8651 and 8652).
 
 All VMCs successfully attached to this experiment.
 
