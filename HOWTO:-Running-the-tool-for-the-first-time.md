@@ -343,4 +343,4 @@ Cloud MYSIMCLOUD was successfully detached from this experiment.
 
 After this, you will see an empty prompt, ```()```, indicating that there is no cloud attached to this experiment.
 
-#### NEXT STEP: Proceed to the section [Preparing your cloud to be driven by CBTOOL] (https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL)
+#### NEXT STEP: Proceed to the section [Preparing your cloud to be driven by CBTOOL](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL)
