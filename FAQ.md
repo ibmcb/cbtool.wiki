@@ -20,8 +20,7 @@ SQ2. [What is my "private" cloud configuration file? Where is it located?](https
 
 SQ3. [I have an external Redis/MongoDB node (or set of nodes) that I would like to use as _Object Store_/_Metric Store_ for CBTOOL. Which configurations do I need to change to "point" CBTOOL to these?](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq3)
 
-SQ4. [Do you have any sizing guidelines for the CBTOOL orchestrator node?]
-(https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq4)
+SQ4. [Do you have any sizing guidelines for the CBTOOL orchestrator node?](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq4)
 
 SQ5. [Can I run multiple instances of CBTOOL on the same orchestrator node?](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq5)
 
@@ -48,14 +47,11 @@ UQ8. [How can I control the operation (e.g., vmattach) parallelism in CBTOOL?](h
 UQ9. [How can I debug vmattach errors in the post-instance start phase?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq9)
 
 ## Development <a name="dq"/>
-DQ1. [I want to add a new Cloud Adapter for CBTOOL, and I verified that this new Cloud Model is fully supported by LibCloud (https://libcloud.apache.org/). How should I proceed?]
-(https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq1)
+DQ1. [I want to add a new Cloud Adapter for CBTOOL, and I verified that this new Cloud Model is fully supported by LibCloud (https://libcloud.apache.org/). How should I proceed?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq1)
 
-DQ2. [I want to add a new Cloud Adapter for CBTOOL, and I **cannot** use LibCloud (https://libcloud.apache.org/). How should I proceed?]
-(https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq2)
+DQ2. [I want to add a new Cloud Adapter for CBTOOL, and I **cannot** use LibCloud (https://libcloud.apache.org/). How should I proceed?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq2)
 
-DQ3. [I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?]
-(https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq3)
+DQ3. [I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq3)
 
 ## Workloads <a name="wq"/>
 
@@ -65,7 +61,7 @@ WQ2. [I know that the _Virtual Application Submitters_ can continuously deploy _
 
 WQ3. [Can I use CBTOOL to just deploy a _Virtual Application_, without generating load after it is started?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq3)
 
-WQ4. [I have a _Virtual Application Submitter_ (VAppS) (_Application Instance Deployment Request Submitter_ (AIDRS)) and just want to have it immediately stopping the deployment of new _Virtual Application_ instances, while still removing the ones already created, once their lifetime expires. How can I do it?] (https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq4)
+WQ4. [I have a _Virtual Application Submitter_ (VAppS) (_Application Instance Deployment Request Submitter_ (AIDRS)) and just want to have it immediately stopping the deployment of new _Virtual Application_ instances, while still removing the ones already created, once their lifetime expires. How can I do it?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq4)
 
 WQ5. [Can I set SLA targets for _Virtual Application_ provisioning time and performance?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq5)
 
