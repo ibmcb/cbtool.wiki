@@ -43,7 +43,7 @@ USAGE = shared
 ...
 
 ...
-````
+```
 [LOGSTORE]
 HOST = ABC
 USAGE = shared
