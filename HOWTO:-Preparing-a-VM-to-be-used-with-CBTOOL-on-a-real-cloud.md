@@ -64,7 +64,7 @@ All VMCs successfully attached to this experiment.
 
 ### 2. Preparing the first image
  
-2.1 At this point, CBTOOL detected that none of the pre-configured images listed on CB's configuration file is present on this cloud, which caused it to switch to the "WALKTHROUGH mode". We will know follow the prompts, using as \<IMAGEID OF YOUR CHOICE\> the image ```xenial0```, which we now to be existing on this cloud (this image can be downloaded from https://cloud-images.ubuntu.com/xenial/current/xenial-server-cloudimg-amd64-disk1.img)
+2.1 At this point, CBTOOL detected that none of the pre-configured images listed on CB's configuration file is present on this cloud, which caused it to switch to the "WALKTHROUGH mode". We will now follow the prompts, using as \<IMAGEID OF YOUR CHOICE\> the image ```xenial0```, which we know to be existing on this cloud (this image can be downloaded from https://cloud-images.ubuntu.com/xenial/current/xenial-server-cloudimg-amd64-disk1.img)
 
 ```
 (TESTOPENSTACK WALKTHROUGH) vmattach check:xenial0
