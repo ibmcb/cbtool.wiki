@@ -32,7 +32,7 @@
     <td>do</td>
     <td>libcloud</td>
     <td><p>VV creation/attachment</p><p>Automatically create "jump host" VM</p></td>
-    <td>Michael R. Hines (mrhines@digitalocean.com)</td>
+    <td>Michael R. Hines</td>
   </tr>
   <tr>
     <td>VMware vCloud Director<sup>4</sup><p>-------------Not maintaned</p></td>
