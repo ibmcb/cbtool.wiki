@@ -25,6 +25,7 @@
 9. [VMWare vCloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#vcd)
 10. [CloudStack](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#csk)
 11. [SoftLayer](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#slr)
+12. [Azure Service Management](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#slr)
 
 ***
 
@@ -218,6 +219,20 @@ TBD
    b) SoftLayer DataCenter, the default being dal05 (SLR_INITIAL_VMCS)
 
    e) The name of user already existing on the VM images that CBTOOL will use to login on these (SLR_LOGIN)
+
+### <a name="asm"/>Azure Service Management
+
+* The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the Azure API and to the instantiated VMs (once created), through their **private** IP addresses.
+
+* Follow the instructions on the [libcloud Documentation](http://libcloud.readthedocs.io/en/latest/compute/drivers/azure.html) to create a new certificate file and upload it through the Azure Portal (https://portal.azure.com)
+
+* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
+
+   a) Subscription ID (get from the Portal) and Certificate file path, which you just generated (ASM_CREDENTIALS)
+      
+   b) Azure Region, the default being "Central US" (ASM_INITIAL_VMCS)
+
+   e) The name of user already existing on the VM images that CBTOOL will use to login on these (ASM_LOGIN)
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
