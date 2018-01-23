@@ -127,6 +127,6 @@ UA11: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-ini
 
 **UQ12**: <a name="uq12"/> How can I debug vmattach errors in the post-instance start phase?
 
-UA12: The `cbtool/cb` executable allows multiple (CBTOOL CLI) commands to be passed as a command line parameter.   For instance `./cbtool/cb -f vmlist,ailist` will instruct CBTOOL to perform a soft reset, start, execute - on the CBTOOL CLI - the commands `vmlist` and `ailist`, exit immediately, and continue running in the background.
+UA12: The `cbtool/cb` executable allows multiple (CBTOOL CLI) commands to be passed as a command line parameter.   For instance `./cbtool/cb -f vmlist,ailist` will instruct CBTOOL to perform a [soft reset](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq1), start, execute - on the CBTOOL CLI - the commands `vmlist` and `ailist`, exit immediately, and continue running in the background.
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
