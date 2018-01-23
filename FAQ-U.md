@@ -123,4 +123,10 @@ IMPORTANT: These same parameters are used by CBTOOL during the execution of the 
 
 UA11: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
 
+***
+
+**UQ12**: <a name="uq12"/> How can I debug vmattach errors in the post-instance start phase?
+
+UA12: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
+
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
