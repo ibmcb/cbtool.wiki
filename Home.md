@@ -68,6 +68,7 @@ Each individual application can have a specific load profile using probability d
 9. VMWare vCloud
 10. CloudStack
 11. SoftLayer
+12. Azure Service Management
 
 ## <a name="workloads">[Supported Workloads](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications)
 
