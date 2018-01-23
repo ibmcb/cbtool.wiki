@@ -220,6 +220,8 @@ TBD
 
    e) The name of user already existing on the VM images that CBTOOL will use to login on these (SLR_LOGIN)
 
+***
+
 ### <a name="asm"/>Azure Service Management
 
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the Azure API and to the instantiated VMs (once created), through their **private** IP addresses.
