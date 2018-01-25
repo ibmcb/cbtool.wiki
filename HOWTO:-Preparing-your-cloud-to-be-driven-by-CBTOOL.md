@@ -25,6 +25,7 @@
 9. [VMWare vCloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#vcd)
 10. [CloudStack](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#csk)
 11. [SoftLayer](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#slr)
+12. [Azure Service Management](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#slr)
 
 ***
 
@@ -87,7 +88,7 @@
 
 * Test the success of the configuration authentication by running a command such as gcloud compute machine-types list.
 
-* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
+* Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
 
    a) The project name where instances will be effectively run, and the project name that houses the images. Both as a comma-separated string pair (this can be obtained with "gcloud info") (GCE_ACCESS)
       
@@ -117,7 +118,7 @@ TBD
 
 * If multiple Docker hosts are used, make sure that the containers can communicate through the (Docker) overlay network (https://docs.docker.com/engine/userguide/networking/get-started-overlay/).
 
-* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
+* Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
 
    a) Comma-separated connection URLs in the format tcp://\<IP\>:\<PORT\> (PDM_ACCESS)
 
@@ -145,7 +146,7 @@ TBD
 
 * If multiple LXD hosts are used, make sure that the containers can communicate through the some type of overlay network (useful example: https://stgraber.org/2016/10/27/network-management-with-lxd-2-3/).
 
-* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
+* Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
 
    a) Comma-separated connection URLs in the format https://<IP>:<PORT>) (PCM_ACCESS)
 
@@ -211,13 +212,29 @@ TBD
 
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the Softlayer API and to the instantiated VMs (once created), through their **backend** IP addresses.
 
-* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
+* Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
 
    a) Username and API key (SLR_CREDENTIALS)
       
    b) SoftLayer DataCenter, the default being dal05 (SLR_INITIAL_VMCS)
 
    e) The name of user already existing on the VM images that CBTOOL will use to login on these (SLR_LOGIN)
+
+***
+
+### <a name="asm"/>Azure Service Management
+
+* The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the Azure API and to the instantiated VMs (once created), through their **private** IP addresses.
+
+* Follow the instructions on the [libcloud Documentation](http://libcloud.readthedocs.io/en/latest/compute/drivers/azure.html) to create a new certificate file and upload it through the [Azure Portal](https://portal.azure.com)
+
+* Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
+
+   a) Subscription ID (get from the Portal) and Certificate file path, which you just generated (ASM_CREDENTIALS)
+      
+   b) Azure Region, the default being "Central US" (ASM_INITIAL_VMCS)
+
+   e) The name of user already existing on the VM images that CBTOOL will use to login on these (ASM_LOGIN)
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 

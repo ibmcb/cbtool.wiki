@@ -68,10 +68,69 @@ Each individual application can have a specific load profile using probability d
 9. VMWare vCloud
 10. CloudStack
 11. SoftLayer
+12. Azure Service Management
 
 ## [Supported Workloads](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications)
 
 To get the most current list, start CBTOOL and type ```typelist``` on the CLI. To get more information about a given workload, ```typeshow <workload name>```.
+
+```
+(MYCLOUD) typelist
+AIs with the following types can be attached to to this experiment (Cloud TESTASM) :
+
+synthetic:
+  bonnie (default, full)
+  btest (default)
+  coremark (default)
+  ddgen (default)
+  filebench (fileserver, oltp_noism, varmail, videoserver, webproxy)
+  fio (default)
+  iperf (tcp, udp)
+  mlg (default)
+  netperf (tcp_stream, tcp_maerts, udp_stream, tcp_rr, tcp_cc, tcp_crr, udp_rr)
+  nuttcp (tcp, udp)
+  postmark (default)
+  unixbench (arithmetic, dhrystone, whetstone, load, misc, speed, oldsystem, system, fs, shell, index)
+  windesktop (default)
+  xping (icmp)
+
+application-stress:
+  memtier (default)
+  oldisim (default)
+  wrk (default)
+
+scientific:
+  hpcc (default)
+  linpack (default)
+  multichase (simple, work:N, t0-2, nta, movdqa, mvntdqa, parallel2-10, critword:N, critword2:N)
+  parboil (histo, bfs, stencil, mri-q, mri-gridding, lbm, tpacf, sad, spmv, sgemm, cutcp)
+  scimark (default)
+
+transactional:
+  cassandra_ycsb (workloada, workloadb, workloadc, workloadd, workloade, workloadf)
+  ibm_daytrader (default)
+  ibmdb2_tradelite (default)
+  ibmderby_tradelite (default)
+  mongo_acmeair (default)
+  mongo_ycsb (workloada, workloadb, workloadc, workloadd, workloade, workloadf)
+  mweb (default, banking, ecommerce, power)
+  open_daytrader (default)
+  redis_ycsb (workloada, workloadb, workloadc, workloadd, workloade, workloadf)
+  rubbos (workloada, workloadb, workloadc, workloadd, workloade, workloadf)
+  rubis (default)
+  specimap (default)
+  specjbb (preset, hbir)
+  sysbench (simple, complex, nontrx, sp)
+
+data-centric:
+  caffe (default)
+  giraph (pagerank, topkpagerank)
+  hadoop (sort, wordcount, terasort, dfsioe, nutchindexing, pagerank, bayes, kmeans, hivebench)
+
+fake:
+  gatest (default)
+  nullworkload (default)
+```
 
 Contacts:
 

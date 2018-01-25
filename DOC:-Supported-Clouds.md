@@ -32,7 +32,7 @@
     <td>do</td>
     <td>libcloud</td>
     <td><p>VV creation/attachment</p><p>Automatically create "jump host" VM</p></td>
-    <td>Michael R. Hines (mrhines@digitalocean.com)</td>
+    <td>Michael R. Hines</td>
   </tr>
   <tr>
     <td>VMware vCloud Director<sup>4</sup><p>-------------Not maintaned</p></td>
@@ -95,6 +95,13 @@
     <td>nop</td>
     <td>None</td>
     <td>VMs (or Hosts) have to be pre-deployed</td>
+    <td>Marcio Silva</td>
+  </tr>
+  <tr>
+    <td>Azure Service Management<sup>13</sup><p>-------------Actively maintaned</p></td>
+    <td>do</td>
+    <td>libcloud</td>
+    <td></td>
     <td>Marcio Silva</td>
   </tr>
 </table>
