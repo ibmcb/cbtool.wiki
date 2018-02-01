@@ -84,7 +84,7 @@
 
 * Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
 
-   a) Path to the "rc" file used to connect to the cloud (the file should be made available on the CBTOOL Orchestrator Node). This should be specified in the forma `<arbitrary tag>:<path to RC file> (OS_CREDENTIALS)
+   a) Path to the "rc" file used to connect to the cloud (the file should be made available on the CBTOOL Orchestrator Node). This should be specified in the format `<arbitrary tag>:<path to RC file>` (OS_CREDENTIALS)
 
    b) The name of an already existing security group, obtained with ```nova secgroup-list``` (OS_SECURITY_GROUPS)
 
