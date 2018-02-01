@@ -86,13 +86,13 @@
 
    a) Path to the "rc" file used to connect to the cloud (the file should be made available on the CBTOOL Orchestrator Node). This should be specified in the forma `<arbitrary tag>:<path to RC file> (OS_CREDENTIALS)
 
-   c) The name of an already existing security group, obtained with ```nova secgroup-list``` (OS_SECURITY_GROUPS)
+   b) The name of an already existing security group, obtained with ```nova secgroup-list``` (OS_SECURITY_GROUPS)
 
-   d) The name of an already existing Region (usually, just "RegionOne" OS_INITIAL_VMCS
+   c) The name of an already existing Region (usually, just "RegionOne" OS_INITIAL_VMCS
 
-   e) The name of user already existing on the VM images that CBTOOL will use to login on these (OS_LOGIN)
+   d) The name of user already existing on the VM images that CBTOOL will use to login on these (OS_LOGIN)
 
-   f) The name of an already existing network, obtained with the command ```nova network-list``` (OS_NETNAME).
+   e) The name of an already existing network, obtained with the command ```nova network-list``` (OS_NETNAME).
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
