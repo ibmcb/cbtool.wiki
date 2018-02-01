@@ -55,7 +55,7 @@
 
 ***
 
-### <a name="osk"/>Openstack
+### <a name="osk"/>Openstack (Native)
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the nova API endpoints and to the instantiated VMs (once created), through their fixed IP addresses.
 
 * Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
@@ -75,6 +75,23 @@
    e) The name of user already existing on the VM images that CBTOOL will use to login on these (OSK_LOGIN)
 
    f) The name of an already existing network, obtained with the command ```nova network-list``` (OSK_NETNAME).
+
+#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+
+### <a name="osk"/>Openstack (Libcloud)
+* The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the nova API endpoints and to the instantiated VMs (once created), through their fixed IP addresses.
+
+* Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
+
+   a) Path to the "rc" file used to connect to the cloud (the file should be made available on the CBTOOL Orchestrator Node). This should be specified in the forma `<arbitrary tag>:<path to RC file> (OS_CREDENTIALS)
+
+   c) The name of an already existing security group, obtained with ```nova secgroup-list``` (OS_SECURITY_GROUPS)
+
+   d) The name of an already existing Region (usually, just "RegionOne" OS_INITIAL_VMCS
+
+   e) The name of user already existing on the VM images that CBTOOL will use to login on these (OS_LOGIN)
+
+   f) The name of an already existing network, obtained with the command ```nova network-list``` (OS_NETNAME).
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
