@@ -50,8 +50,6 @@ UQ10. [How can I control the operation (e.g., vmattach) parallelism in CBTOOL?](
 
 UQ11. [How can I debug vmattach errors in the post-instance start phase?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq11)
 
-UQ12. [How can I run CBTOOL in background mode?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq12)
-
 ## Development <a name="dq"/>
 DQ1. [I want to add a new Cloud Adapter for CBTOOL, and I verified that this new Cloud Model is fully supported by LibCloud (https://libcloud.apache.org/). How should I proceed?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq1)
 
