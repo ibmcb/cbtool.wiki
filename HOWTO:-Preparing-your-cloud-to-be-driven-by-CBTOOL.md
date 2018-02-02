@@ -100,7 +100,7 @@
 
 ### <a name="gce"/>Google Compute Engine
 
-* Execute gcloud auth login --no-launch-browser. This command will output an URL that has to be accessed from a browser. It will produce an authentication string that has to be pasted back on the command’s prompt.
+* Execute `gcloud auth application-default login --no-launch-browser` (`gcloud auth login --no-launch-browser`). This command will output an URL that has to be accessed from a browser. It will produce an authentication string that has to be pasted back on the command’s prompt.
 
 * Execute gcloud config set project YOUR-PROJECT-ID, where YOUR-PROJECT-ID is the ID of the project.
 
