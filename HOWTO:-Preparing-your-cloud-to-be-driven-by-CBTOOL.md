@@ -63,7 +63,7 @@
 
    a) IP address for the nova API endpoint (OSK_ACCESS) **If the URL is reachable through a hostname that contains dashes (-), please replace those with the word \`_dash_`**. 
 
-      For instance, OSK_ACCESS=http://my-cloud-controller.mycloud.com:5000/v2.0/ should be rewritten as OSK_ACCESS=http://my_dash_cloud_dash_controller.mycloud.com:5000/v2.0/
+     For instance, OSK_ACCESS=http://my-cloud-controller.mycloud.com:5000/v2.0/ should be rewritten as OSK_ACCESS=http://my_dash_cloud_dash_controller.mycloud.com:5000/v2.0/
 
    b) API username, password and tenant name (OSK_CREDENTIALS). 
       Normally, this is simply a triple \<user\>-\<password\>-\<tenant\> (e.g., admin-temp4now-admin). 
