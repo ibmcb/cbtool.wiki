@@ -140,4 +140,6 @@ UA13: The `walkthrough mode` is automatically activated whenever CBTOOL is execu
 FORCE_WALKTHROUGH = $True
 ```
 
+If the user does not complete the walkthrough (i.e., the `tinyvm` image is not saved on the Cloud's image management system), simply restarting CBTOOL with a [soft reset](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq1) will cause it to enter in `walkthrough mode` again.
+
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
