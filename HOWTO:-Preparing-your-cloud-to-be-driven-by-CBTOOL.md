@@ -15,8 +15,7 @@
 ## Cloud-specific info:
 
 1. [Amazon EC2](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#ec2)
-2. [OpenStack (Native)](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#osk)
-2. [OpenStack (Libcloud)](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#os)
+2. [OpenStack](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#osk)
 3. [Google Compute Engine](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#gce)
 4. [DigitalOcean](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#do)
 5. [Docker/Swarm (Parallel Docker Manager)](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL#pdm)
@@ -55,7 +54,7 @@
 
 ***
 
-### <a name="osk"/>Openstack (Native)
+### <a name="osk"/>Openstack
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the nova API endpoints and to the instantiated VMs (once created), through their fixed IP addresses.
 
 * Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
@@ -78,28 +77,11 @@
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
-### <a name="os"/>Openstack (Libcloud)
-* The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the nova API endpoints and to the instantiated VMs (once created), through their fixed IP addresses.
-
-* Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
-
-   a) Path to the "rc" file used to connect to the cloud (the file should be made available on the CBTOOL Orchestrator Node). This should be specified in the format `<arbitrary tag>:<path to RC file>` (OS_CREDENTIALS)
-
-   b) The name of an already existing security group, obtained with ```nova secgroup-list``` (OS_SECURITY_GROUPS)
-
-   c) The name of an already existing Region (usually, just "RegionOne" OS_INITIAL_VMCS
-
-   d) The name of user already existing on the VM images that CBTOOL will use to login on these (OS_LOGIN)
-
-   e) The name of an already existing network, obtained with the command ```nova network-list``` (OS_NETNAME).
-
-#### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
-
 ***
 
 ### <a name="gce"/>Google Compute Engine
 
-* Execute `gcloud auth application-default login --no-launch-browser` (`gcloud auth login --no-launch-browser`). This command will output an URL that has to be accessed from a browser. It will produce an authentication string that has to be pasted back on the command’s prompt.
+* Execute gcloud auth login --no-launch-browser. This command will output an URL that has to be accessed from a browser. It will produce an authentication string that has to be pasted back on the command’s prompt.
 
 * Execute gcloud config set project YOUR-PROJECT-ID, where YOUR-PROJECT-ID is the ID of the project.
 
