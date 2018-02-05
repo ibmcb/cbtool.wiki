@@ -6,7 +6,7 @@
     
   b) Already modified your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) according to the [instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL)
 
-1.2 You can new exit the CBTOOL cli, and re-execute it forcing a re-read of the configuration file ```cb --soft_reset``` (--hard_reset could also be used). An example, using CBTOOL's OpenStack (osk) adapter follows:
+1.2 You can now exit the CBTOOL cli, and re-execute it forcing a re-read of the configuration file with ```~/cbtool/cb --soft_reset``` (if you selected [Option A](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation#optiona) for installation) or ```~/cbtool/cbdocker -d --soft_reset``` (if you selected [Option B](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation#optionb) for installation). Alternatively `--hard_reset` could also be used. An example, using CBTOOL's OpenStack (osk) adapter follows:
 
 ```
  ...
@@ -64,7 +64,7 @@ All VMCs successfully attached to this experiment.
 
 ### 2. Preparing the first image
  
-2.1 At this point, CBTOOL detected that none of the pre-configured images listed on CB's configuration file is present on this cloud, which caused it to switch to the "WALKTHROUGH mode". We will know follow the prompts, using as \<IMAGEID OF YOUR CHOICE\> the image ```xenial0```, which we now to be existing on this cloud (this image can be downloaded from https://cloud-images.ubuntu.com/xenial/current/xenial-server-cloudimg-amd64-disk1.img)
+2.1 At this point, CBTOOL detected that none of the pre-configured images listed on CB's configuration file is present on this cloud, which caused it to switch to the "WALKTHROUGH mode". We will now follow the prompts, using as \<IMAGEID OF YOUR CHOICE\> the image ```xenial0```, which we know to be existing on this cloud (this image can be downloaded from https://cloud-images.ubuntu.com/xenial/current/xenial-server-cloudimg-amd64-disk1.img)
 
 ```
 (TESTOPENSTACK WALKTHROUGH) vmattach check:xenial0
