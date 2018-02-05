@@ -126,6 +126,7 @@ Before fully making use of CB, you will have to create images for all other _Vir
 
 ### 5. Restart CBTOOL again
 
-   When done, exit the CBTOOL cli, and re-execute it forcing a re-read of the configuration file with ```cb --soft_reset``` (--hard_reset could also be used).
+   When done, exit the CBTOOL cli, and re-execute it forcing a re-read of the configuration file with ```~/cbtool/cb --soft_reset``` (if you selected [Option A](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation#optiona) for installation) or ```~/cbtool/cbdocker --soft_reset``` (if you selected [Option B](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation#optionb) for installation). **IMPORTANT: Please note that, from this point on, we are using `cbdocker` without the `-d/--debug` option.**
+
 
 #### NEXT STEP: Proceed to the section [Run simple experiments](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
