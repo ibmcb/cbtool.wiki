@@ -33,7 +33,7 @@
 ### <a name="ec2"/>Amazon EC2
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the EC2 API and to the instantiated VMs (once created), through either their private or public IP addresses.
 
-* Pieces of information needed for your [private configuration file (https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
+* Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
 
    a) AWS access key (EC2_ACCESS)
 
