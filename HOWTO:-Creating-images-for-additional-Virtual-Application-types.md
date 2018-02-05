@@ -7,6 +7,7 @@ Before fully making use of CB, you will have to create images for all other _Vir
    Go to ```cbtool/3rd_party/workload/``` and open the ```manually_download_files.txt```. Follow the instructions there to download all requested files, and in the end you should have this directory populated with a series of .tar, .tgz, .deb and .rpm files (again, this procedure is required only for files that cannot be automatically downloaded).  
 
 ### 2. Restart CBTOOL to make all files accessible through rsync
+   Type ```~/cbtool/cb --soft_reset``` (if you selected [Option A](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation#optiona) for installation) or ```~/cbtool/cbdocker -d --soft_reset``` (if you selected [Option B](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation#optionb) for installation)
 
    ```
    cbuser@klinux:~/cloudbench$ ~/cbtool/cb --soft_reset
