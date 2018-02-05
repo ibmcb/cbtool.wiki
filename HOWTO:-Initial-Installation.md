@@ -16,7 +16,7 @@ After the install is executed successfully (i.e., the message ```All dependencie
 ## <a name="optionb"/> Option B: Docker. 
 
 #### Option B1 - Just download the helper script `cbdocker`.
-    The Orchestrator image will be pulled from `https://hub.docker.com/u/ibmcb/ubuntu_cb_orchestrator`
+   The Orchestrator image will be pulled from `https://hub.docker.com/u/ibmcb/ubuntu_cb_orchestrator`
 ```mkdir -p ~/cbtool; cd ~/cbtool; wget https://raw.githubusercontent.com/ibmcb/cbtool/experimental/cbdocker; chmod +x ./cbdocker``` 
 
 #### Option B2 - Build the Orchestrator locally:
