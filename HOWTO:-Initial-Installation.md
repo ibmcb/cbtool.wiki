@@ -1,4 +1,4 @@
-## Option A: Automated installer. 
+## <a name="optiona"/> Option A: Automated installer. 
 - Tested on Ubuntu 16.04, Ubuntu 14.04, RHEL 7.1 and CentOS 7.1:
 
 #### STEP 1 - Clone the git repository (any user other than root):
@@ -13,7 +13,7 @@ After the install is executed successfully (i.e., the message ```All dependencie
 
 ***
 
-## Option B: Docker. 
+## <a name="optionb"/> Option B: Docker. 
 
 #### STEP 1 - Just download the helper script `cbdocker`
 ```cd ~; wget https://raw.githubusercontent.com/ibmcb/cbtool/experimental/cbdocker; chmod +x ./cbdocker``` 
