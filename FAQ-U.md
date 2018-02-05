@@ -129,4 +129,15 @@ UA11: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-ini
 
 UA12: The `cbtool/cb` executable allows multiple (CBTOOL CLI) commands to be passed as a command line parameter.   For instance `./cbtool/cb -f vmlist,ailist` will instruct CBTOOL to perform a [soft reset](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq1), start, execute - on the CBTOOL CLI - the commands `vmlist` and `ailist`, exit immediately, and continue running in the background.
 
+***
+
+**UQ13**: <a name="uq13"/> How can I force CBTOOL to run in walkthrough mode in background mode?
+
+UA13: The `walkthrough mode` is automatically activated whenever CBTOOL is executed against a cloud without any of the images configured in the section `[VM_TEMPLATES : <CLOUD_MODEL>_CLOUDCONFIG]`, specified either in the `templates/_<CLOUD_MODEL>.txt` or on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), present. The walkthrough ends with at least ONE image (`tinyvm`, used by the workload `nullworkload`) created and captured on the Cloud's image management system. If a user wants to re-activate the walkthrough afterwards, please add the following section to your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
+
+```
+[VMC_DEFAULTS]
+FORCE_WALKTHROUGH = $True
+```
+
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
