@@ -121,9 +121,21 @@ detachment (i.e., “virtual volumes”) through the methods “vvcreate” and 
 
 ***
 
-**DQ3**: <a name="dq3"/>I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?
+**DQ3**: <a name="dq3"/>I want to add a new Workload for CBTOOL. How should I proceed?
 
-DA3: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
+DA3: The inclusion of new Workloads - i.e., new Application Instance (AI) types - is a six-step process, whose complexity is entirely dependent on the complexity of the desired application. For reference, adding a new AI type that executes a "synthetic" benchmark (e.g., `netperf`, `bonnie`) can normally be done with simple configuration and execution scripts. A more complex AI type, such as `hadoop` of `hpcc` might require providing initial automation to fully form a (logical) cluster (of instances), as required by the application.
+
+1) Create a new subdirectory in https://github.com/ibmcb/cbtool/blob/master/scripts/, naming it after the desired AI type (in this example "New Application Type for CBTOOL" (natc)
+
+2) Create a file called `dependencies.txt` in `cbtool/scripts/`, listing all required software dependencies, its order and method of installation, which kinds of tests are required to check the installation, and which versions should be used. Examples of this file can be found in https://github.com/ibmcb/cbtool/blob/master/scripts/parboil/dependencies.txt (one of the simplest) and https://github.com/ibmcb/cbtool/blob/master/scripts/open_daytrader/dependencies.txt (one of the most complex)
+
+3) Write a Dockerfile to automate the installation of all required software packages in the image. This file will be used by the CBTOOL's automated installer to automatically install all dependencies in any of the supported clouds (and not only docker). For instance, the automated installer was used to configure an Instance with the requirements for the `nullworkload` AI type (`~/cbtool/install -r workload --wks nullworkload`) while in the initial configuration step [Preparing a VM to be used by with CBTOOL on a real Cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud). 
+
+4) Write a new "Workload Definition File"
+
+5) Write configuration scripts
+
+6) Write execution scripts
 
 ***
 
