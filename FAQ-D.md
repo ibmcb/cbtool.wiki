@@ -121,14 +121,14 @@ detachment (i.e., “virtual volumes”) through the methods “vvcreate” and 
 
 ***
 
-**DQ3**: <a name="dq3"/>I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?
+**DQ4**: <a name="dq3"/>I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?
 
-DA3: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
+DA4: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
 
 ***
 
-**DQ4**: <a name="dq4"/>I have implemented a new core feature, Cloud Adapter or Virtual Application (VApp) for CBTOOL. How can I run a regression test?
+**DQ5**: <a name="dq4"/>I have implemented a new core feature, Cloud Adapter or Virtual Application (VApp) for CBTOOL. How can I run a regression test?
 
-DA4: [Regression test instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-regression-tests)
+DA5: [Regression test instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-regression-tests)
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#dq)
