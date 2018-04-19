@@ -93,10 +93,10 @@ Open the file ```~/cbtool/lib/clouds/npc_cloud_ops.py``` and start by changing l
    * get_instances
    * get_images
    * get_networks
-   * vm_placement
 
 7. In addition to the “mandatory” methods one might opt for (as shown in the aforementioned table of already existing Cloud Adapters) to implement “optional” operations, such as “vmcapture” and “vmrunstate” (both additional methods in the same class).
 
+   * vm_placement
    * vmcapture
    * vmrunstate
    * vmmigrate
