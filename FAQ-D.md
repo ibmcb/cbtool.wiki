@@ -28,7 +28,7 @@ II. block storage snapshot management
 
 III. other esoteric functions provided by individual libcloud-based cloud providers.
 
-For example, if you have some “special” feature supported by your cloud which is not standard, such as, docker-specific commands, or auto-configuration of a secret feature that only your cloud knows about, then the simplified libcloud-approach is not for you. You will want to go with the [native approach](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2). Assuming that an adapter for a “New Awesome Cloud” (nac) will be written, here we have the required steps summarized:
+For example, if you have some “special” feature supported by your cloud which is not standard, such as, docker-specific commands, or auto-configuration of a secret feature that only your cloud knows about, then the simplified libcloud-approach is not for you. You will want to go with the [native approach](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq2). Assuming that an adapter for a “New Awesome Cloud” (nac) will be written, here we have the required steps summarized:
 
 1. Using ```~/cbtool/configs/templates/_digitalocean.txt``` as an example, create ```~/cbtool/configs/templates/_nac.txt```:
 A simple ```cp ~/cbtool/configs/templates/_digitalocean.txt ~/cbtool/configs/templates/_nac.txt``` should be enough.
