@@ -59,9 +59,11 @@ DQ1. [I want to add a new Cloud Adapter for CBTOOL, and I verified that this new
 
 DQ2. [I want to add a new Cloud Adapter for CBTOOL, and I **cannot** use LibCloud (https://libcloud.apache.org/). How should I proceed?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq2)
 
-DQ3. [I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq3)
+DQ3. [I want to add a new Workload for CBTOOL. How should I proceed?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq3)
 
-DQ4. [I have implemented a new core feature, Cloud Adapter or _Virtual Application_ (VApp) for CBTOOL. How can I run a regression test?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq4)
+DQ4. [I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq4)
+
+DQ5. [I have implemented a new core feature, Cloud Adapter or _Virtual Application_ (VApp) for CBTOOL. How can I run a regression test?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq5)
 
 ## Workloads <a name="wq"/>
 
