@@ -83,6 +83,8 @@ WQ7. [Can I attach data volumes to individual VM instances while deploying _Virt
 
 WQ8. [Can I deploy a VM to act as load balancer between two application tiers in a given _Virtual Application_ instance?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq8)
 
+WQ9. [What are the multiple `app` columns that I see on the generated csv files (`VM_runtime_app_<experiment id>.csv`) or on the Web GUI (`Application Performance` tab on `Dashboard`?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq9)
+
 ## Cloud-Specific
 
 ### OpenStack <a name="csoskq"/>
