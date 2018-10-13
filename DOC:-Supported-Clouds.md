@@ -99,7 +99,7 @@
   </tr>
   <tr>
     <td>Azure Service Management<sup>13</sup><p>-------------Actively maintaned</p></td>
-    <td>do</td>
+    <td>as</td>
     <td>libcloud</td>
     <td></td>
     <td>Marcio Silva</td>
