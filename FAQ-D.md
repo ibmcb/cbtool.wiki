@@ -73,7 +73,7 @@ Open the file ```~/cbtool/lib/clouds/npc_cloud_ops.py``` and start by changing l
    * vmccleanup(obj_attr_list): 
         * Lists all instances (and if supported, volumes) named by CloudBench and removes these
         * Instances (and Volumes) created by CB are always prefixed by `cb-<USERNAME>-<CLOUD NAME>-`
-        * This method is invoked when `--hard_reset` or `--soft_reset` [is used] (https://github.com/ibmcb/cbtool/wiki/FAQ-U#uq1) to start the tool.
+        * This method is invoked when `--hard_reset` or `--soft_reset` [is used](https://github.com/ibmcb/cbtool/wiki/FAQ-U#uq1) to start the tool.
    * vmcregister(obj_attr_list): 
         * Creates a record, inside CloudBench's [ObjectStore](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture), for each of the specified VMC (i.e., Virtual Machine Container, one of the four [_Concrete Objects_](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects)).
         * If supported by the Cloud's API (e.g., OpenStack), individual host discovery is performed within this method.
