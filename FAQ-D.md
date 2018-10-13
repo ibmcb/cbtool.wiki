@@ -73,7 +73,7 @@ Open the file ```~/cbtool/lib/clouds/npc_cloud_ops.py``` and start by changing l
    * vmccleanup(obj_attr_list): 
         * Lists all instances (and if supported, volumes) named by CloudBench and removes these
         * Instances (and Volumes) created by CB are always prefixed by `cb-<USERNAME>-<CLOUD NAME>-`
-        * This method is invoked when `--hard_reset` or `--soft_reset` [is used](https://github.com/ibmcb/cbtool/wiki/FAQ-U#uq1) to start the tool.
+        * This method is invoked when `--hard_reset` or `--soft_reset` [is used](https://github.com/ibmcb/cbtool/wiki/FAQ-U#uq1) to start the tool
    * vmcregister(obj_attr_list): 
         * Creates a record, inside CloudBench's [ObjectStore](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture), for each of the specified VMC (i.e., Virtual Machine Container, one of the four [_Concrete Objects_](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects)).
         * If supported by the Cloud's API (e.g., OpenStack), individual host discovery is performed within this method.
@@ -119,35 +119,35 @@ Open the file ```~/cbtool/lib/clouds/npc_cloud_ops.py``` and start by changing l
    * is_vm_running(obj_attr_list)
        * This method, invoked in a polling manner multiple methods, ensure that a given instance exists and started its boot process (e.g., it is state, as reported from the cloud) is `RUNNING` or `ACTIVE`)
        * Used by both ```vmcreate``` and ```vmdestroy``` methods.   
-   * is_vm_ready
+   * is_vm_ready(obj_attr_list)
        * This method, invoked in a polling manner multiple methods, ensure that a given instance exists, is running and has an IP address (assigned by the Cloud) associated with it.
        * Used by the method ```vmcreate```
-   * get_ip_address
+   * get_ip_address(obj_attr_list)
        * Get an instance's IP address
        * Used by the method ```is_vm_ready```
-   * get_instances
+   * get_instances(obj_attr_list)
        * Returns a python object that represents a created instance.
        * Used by the method ```is_vm_ready```
-   * get_images
+   * get_images(obj_attr_list)
        * Before creating the instance, queries the cloud and obtains information about the image which is about to be used
        * In order to put more stress on the Cloud's API, this is method is invoked, during ```vmcreate``` for each individual VM
-   * get_networks
+   * get_networks(obj_attr_list)
        * Before creating the instance, queries the cloud and obtains information about the network which is the VM about to be attached to
        * In order to put more stress on the Cloud's API, this is method is invoked, during ```vmcreate``` for each individual VM
 
 7. In addition to the “mandatory” methods one might opt for (as shown in the aforementioned table of already existing Cloud Adapters) to implement “optional” operations, such as “vmcapture” and “vmrunstate” (both additional methods in the same class).
    * **IMPORTANT**: In case your Cloud API does not support this operation, you can simply ```return 0, "NOT SUPPORTED"```
-   * vm_placement
+   * vm_placement(obj_attr_list)
        * If the Cloud API supports the identification and addressing of individual hosts, this method will be invoked during ```vmcreate``` to place specific instances into specific hosts.
    * vmcapture(obj_attr_list): 
         * Takes a running instance, stops it, creates a new bootable image and then deletes it.
-   * vmrunstate
+   * vmrunstate(obj_attr_list)
         * Translates the CBTOOL API call/CLI command ```vmrunstate``` into start/stop/save/resume/suspend operations on the cloud.
-   * vmmigrate
+   * vmmigrate(obj_attr_list)
         * Allows instances to be removed from one host to another.
-   * vmresize
+   * vmresize(obj_attr_list)
         * Allows instances to have its number of virtual CPUs or Memory size dynamically altered
-   * imgdelete
+   * imgdelete(obj_attr_list)
         * Allows images (created by a Cloud user, for instance by issuing the CBTOOL API call/CLI command ```vmcapture```) to be deleted
 
     It is also possible to add the ability for persistent storage attachment and
