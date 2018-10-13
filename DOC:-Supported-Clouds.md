@@ -80,7 +80,7 @@
     <td>Kubernetes<sup>10</sup><p>-------------Actively maintaned</p></td>
     <td>kub</td>
     <td>Native python client (<a href="https://github.com/kelproject/pykube">pykube</a>)</td>
-    <td><p>Kubernetes Pods, ReplicaSets or Deployments</p><p>Kubernetes Services (to allow connection back into Instances(</p></td>
+    <td><p>Kubernetes Pods, ReplicaSets or Deployments</p><p>Kubernetes Services (to allow connection back into Instances)</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
