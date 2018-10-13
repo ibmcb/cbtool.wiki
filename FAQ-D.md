@@ -20,7 +20,7 @@ e. multi-region support
 
 f. cloud-init support for both SSH-keys and OpenVPN.
 
-The things that our simplified libcloud-support does **NOT**  include: 
+The things that our simplified libcloud-support does **NOT** include: 
 
 I. floating IP addresses 
 
@@ -70,44 +70,95 @@ Open the file ```~/cbtool/lib/clouds/npc_cloud_ops.py``` and start by changing l
 
 3. CBTOOL’s abstract operations are mapped to five mandatory methods in the (newly created by the implementer) class NpcCmds:
 
-   * vmccleanup
-   * vmcregister
-   * vmcunregister
-   * vmcreate
-   * vmdestory
-   * vmcapture
+   * vmccleanup(obj_attr_list): 
+        * Lists all instances (and if supported, volumes) named by CloudBench and removes these
+        * Instances (and Volumes) created by CB are always prefixed by `cb-<USERNAME>-<CLOUD NAME>-`
+        * This method is invoked when `--hard_reset` or `--soft_reset` [is used] (https://github.com/ibmcb/cbtool/wiki/FAQ-U#uq1) to start the tool.
+   * vmcregister(obj_attr_list): 
+        * Creates a record, inside CloudBench's [ObjectStore](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture), for each of the specified VMC (i.e., Virtual Machine Container, one of the four [_Concrete Objects_](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects)).
+        * If supported by the Cloud's API (e.g., OpenStack), individual host discovery is performed within this method.
+        * May invoke the ```vmccleanup``` method if instructed to do so (i.e., CB was invoked with `--hard_reset` or `--soft_reset`
+   * vmcunregister(obj_attr_list): 
+        * Removes the record of a given VMC Concrete Object from CB's ObjectStore
+        * Usually, invokes the ```vmccleanup``` method (this behavior is controlled by the `cleanup_on_detach` VMC attribute
+   * vmcreate(obj_attr_list): 
+        * Creates a single instance on a given Cloud Region/Zone/DataCenter (i.e., VMC)
+        * Instances are always named with the aforementioned `cb-<USERNAME>-<CLOUD NAME>-` prefix
+        * If the Cloud's API supports so ([list of capabilities](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds)), one additional data volume per VM (controlled by the VM attribute `cloud_vv=<SIZE IN GB>` is also created.
+        * During the [multiple steps](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Virtual-Application-Deployment-Steps) of _Virtual Machine_/_Application Instance_ creation, the following methods will be invoked: ```connect```, ```is_vm_running```, ```is_vm_ready```, ```get_ip_address```, ```get_images```, ```get_networks```
+   * vmdestroy(obj_attr_list): 
+        * Deletes a single instance on a given Cloud Region/Zone/DataCenter (i.e., VMC)
+        * If the instance has a data volume associated to it, it is also deleted
+        * During the deletion, the following methods will be invoked: ```connect```, ```is_vm_running```
 
 4. In addition to the mandatory mapping methods, the following methods are also part of each Cloud adapter:
 
-   * get_description
-   * connect
-   * check_networks
-   * check_images
-   * check_ssh
-   * check_security_group
+   * get_description()
+       * Returns a string specifying the Cloud's "long name"
+   * connect(access, credentials, vmc_name, ...)
+       * Establishes a connection to the Cloud's API Endpoint
+       * Typically one connection per VMC
+       * Some native python clients are not thread-safe, and might required the storing of individual, per-instance connection in a python dictionary (look for `osk_cloud_ops.py` for an example) 
+       * Method invoked by many other methods  
+   * check_networks(vmc_name, vm_defaults)
+       * During the initial Cloud attachment operation (at CB's startup), check if the networks specified in the [cloud configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#sq2) are present.
+       * Used by the method ```test_vmc_connection```
+   * check_images(vmc_name, vm_defaults)
+       * During the initial Cloud attachment operation (at CB's startup), check how many of the images specified in the cloud-specific template (e.g., ```~/cbtool/configs/templates/_npc.txt```) are present on the cloud.
+       * If none is found, CB will drop into [_WALKTHROUGH MODE_](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
+       * Used by the method ```test_vmc_connection```
+   * check_ssh_key(vmc_name, vm_defaults)
+       * During the initial Cloud attachment operation (at CB's startup), check if the [SSH key](https://github.com/ibmcb/cbtool/wiki/FAQ-C#cq5) specified in the [cloud configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#sq2) is present.
+       * If the key is not present, CBTOOL will automatically create a the ssh key on the cloud (by invoking the method ```create_ssh_key```)
+       * Used by the method ```test_vmc_connection```
    * discover_hosts
-   * test_vmc_connection
-   * is_vm_running
+       * If the Cloud API's supports it, the method ```vmcregister``` will invoke this method to perform host discovery
+   * test_vmc_connection(cloud_name, vmc_name, access, credentials, key_name, security_group_name, vm_templates, vm_defaults, vmc_defaults)
+       * During the initial Cloud attachment operation (at CB's startup) perform all the sanity checks (networks, SSH keys, images) needed to make sure that this cloud is useable with the credentials supplied by the Experimenter.
+       * During the testing, the following methods will be invoked: ```connect```, ```check_networks```, ```check_ssh_key```, ```check_images```
+   * is_vm_running(obj_attr_list)
+       * This method, invoked in a polling manner multiple methods, ensure that a given instance exists and started its boot process (e.g., it is state, as reported from the cloud) is `RUNNING` or `ACTIVE`)
+       * Used by both ```vmcreate``` and ```vmdestroy``` methods.   
    * is_vm_ready
+       * This method, invoked in a polling manner multiple methods, ensure that a given instance exists, is running and has an IP address (assigned by the Cloud) associated with it.
+       * Used by the method ```vmcreate```
    * get_ip_address
+       * Get an instance's IP address
+       * Used by the method ```is_vm_ready```
    * get_instances
+       * Returns a python object that represents a created instance.
+       * Used by the method ```is_vm_ready```
    * get_images
+       * Before creating the instance, queries the cloud and obtains information about the image which is about to be used
+       * In order to put more stress on the Cloud's API, this is method is invoked, during ```vmcreate``` for each individual VM
    * get_networks
+       * Before creating the instance, queries the cloud and obtains information about the network which is the VM about to be attached to
+       * In order to put more stress on the Cloud's API, this is method is invoked, during ```vmcreate``` for each individual VM
 
 7. In addition to the “mandatory” methods one might opt for (as shown in the aforementioned table of already existing Cloud Adapters) to implement “optional” operations, such as “vmcapture” and “vmrunstate” (both additional methods in the same class).
-
+   * **IMPORTANT**: In case your Cloud API does not support this operation, you can simply ```return 0, "NOT SUPPORTED"```
    * vm_placement
-   * vmcapture
+       * If the Cloud API supports the identification and addressing of individual hosts, this method will be invoked during ```vmcreate``` to place specific instances into specific hosts.
+   * vmcapture(obj_attr_list): 
+        * Takes a running instance, stops it, creates a new bootable image and then deletes it.
    * vmrunstate
+        * Translates the CBTOOL API call/CLI command ```vmrunstate``` into start/stop/save/resume/suspend operations on the cloud.
    * vmmigrate
+        * Allows instances to be removed from one host to another.
    * vmresize
+        * Allows instances to have its number of virtual CPUs or Memory size dynamically altered
    * imgdelete
+        * Allows images (created by a Cloud user, for instance by issuing the CBTOOL API call/CLI command ```vmcapture```) to be deleted
 
     It is also possible to add the ability for persistent storage attachment and
 detachment (i.e., “virtual volumes”) through the methods “vvcreate” and “vvdestroy”.
 
    * vvcreate
+       * Create an additional data volume to be attached to a just created instance
+       * Used by the method ```vmcreate```
    * vvdestroy
+       * Delete the additional data volume attached to an already created instance
+       * Used by the method ```vmdestroy```
 
 9. Finally, it is important to remember that the parameters in _npc.txt will have to be changed taking into account specific features on this cloud.
 
