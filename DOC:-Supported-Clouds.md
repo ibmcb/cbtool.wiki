@@ -73,7 +73,7 @@
     <td>LXD<sup>9</sup><p>-------------Actively maintaned</p></td>
     <td>pcm</td>
     <td>Native python client (<a href="https://github.com/lxc/pylxd">pylxd</a>)</td>
-    <td><p>VM suspend/resume</p></td>
+    <td><p>VM suspend/resume</p><p>VM capture</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
