@@ -7,7 +7,6 @@ Before fully making use of CB, you will have to create images for all other _Vir
    Go to ```cbtool/3rd_party/workload/``` and open the ```manually_download_files.txt```. Follow the instructions there to download all requested files, and in the end you should have this directory populated with a series of .tar, .tgz, .deb and .rpm files (again, this procedure is required only for files that cannot be automatically downloaded).  
 
 ### 2. Restart CBTOOL to make all files accessible through rsync
-   Type ```~/cbtool/cb --soft_reset``` (if you selected [Option A](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation#optiona) for installation) or ```~/cbtool/cbdocker -d --soft_reset``` (if you selected [Option B](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation#optionb) for installation)
 
    ```
    cbuser@klinux:~/cloudbench$ ~/cbtool/cb --soft_reset
@@ -126,7 +125,6 @@ Before fully making use of CB, you will have to create images for all other _Vir
 
 ### 5. Restart CBTOOL again
 
-   When done, exit the CBTOOL cli, and re-execute it forcing a re-read of the configuration file with ```~/cbtool/cb --soft_reset``` (if you selected [Option A](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation#optiona) for installation) or ```~/cbtool/cbdocker --soft_reset``` (if you selected [Option B](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Initial-Installation#optionb) for installation). **IMPORTANT: Please note that, from this point on, we are using `cbdocker` without the `-d/--debug` option.**
-
+   When done, exit the CBTOOL cli, and re-execute it forcing a re-read of the configuration file with ```cb --soft_reset``` (--hard_reset could also be used).
 
 #### NEXT STEP: Proceed to the section [Run simple experiments](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-simple-experiments)
