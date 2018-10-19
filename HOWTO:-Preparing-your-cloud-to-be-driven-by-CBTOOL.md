@@ -135,7 +135,9 @@ TBD
 
 ### <a name="pcm"/>Parallel Container Manager
 
-* The CBTOOL Orchestrator Node (ON) requires network access to all LXD daemons running on each Host.
+* The CBTOOL Orchestrator Node (ON) requires network access to all LXD daemons running on each Host. Install a relatively recent version of the lxd package (e.g., ```sudo apt-get install lxd lxd-client``` on Ubuntu 16.04 will install lxd version 2.X)
+
+    * Don't forget to run ```lxd init``` on all hosts after the initial installation.
 
 * The CBTOOL ON will also require passwordless root access via SSH to all hosts running an LXD daemon. We fully agree that it is a far from acceptable situation, but until we have a "blessed" (by the LXD community) way of performing instance port mapping on the hosts, we have to rely on rinetd.
 
@@ -155,7 +157,7 @@ TBD
 
    c) LXD network name, typically ```lxdbr0``` (PCM_NETNAME)
 
-   d) The name of user already existing on the Docker images that CBTOOL will use to login on these (PCM_LOGIN)
+   d) The name of user already existing on the container images that CBTOOL will use to login on these (PCM_LOGIN)
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
@@ -185,7 +187,52 @@ TBD
 
 ### <a name="plm"/>Parallel Libvirt Manager
 
-TBD
+* The CBTOOL Orchestrator Node (ON) requires network access to all libvirt daemons running on each Host. Install a relatively recent version of Libvirt and its dependencies (e.g., ```sudo apt-get install libvirt-dev libvirt-bin python-libvirt libvirt-clients``` on Ubuntu 17.10 will install version 3.X)
+
+     * Make sure libvirt is properly configured, with all authentication disabled, and listening to TCP requests on port 16509 (by default). In Ubuntu, the following set of commands should take care of it :
+     ```
+      sudo sed -i -e "s/#listen_tcp/listen_tcp/g" /etc/libvirt/libvirtd.conf
+      sudo sed -i -e "s/#listen_tls/listen_tls/g" /etc/libvirt/libvirtd.conf
+      sudo sed -i -e "s/#listen_addr/listen_addr/g" /etc/libvirt/libvirtd.conf
+      sudo sed -i -e "s/192.168.0.1/0.0.0.0/g" /etc/libvirt/libvirtd.conf
+      sudo sed -i -e "s/#auth_tcp/auth_tcp/g" /etc/libvirt/libvirtd.conf
+      sudo sed -i -e "s/#auth_unix_ro/auth_unix_ro/g" /etc/libvirt/libvirtd.conf
+      sudo sed -i -e "s/#auth_unix_rw/auth_unix_rw/g" /etc/libvirt/libvirtd.conf
+      sudo sed -i -e "s/0770/0777/g" /etc/libvirt/libvirtd.conf
+      sudo sed -i -e "s/sasl/none/g" /etc/libvirt/libvirtd.conf
+      sudo sed -i -e "s/#security_driver =.*/security_driver = \"none\"/g" /etc/libvirt/qemu.conf
+      sudo sed -i -e "s/#libvirtd_opts.*/libvirtd_opts=\"-l\"/g" /etc/default/libvirtd
+      sudo systemctl restart libvirtd
+     ```  
+     * Make sure that libvirt has at least one storage pool defined. By default,  CBTOOL will attempt to use the `default` storage pool. In case it is not yet set, the following sequence of commands would take care of it:
+    ```
+    sudo mkdir -p /var/lib/libvirt/images/
+    sudo virsh pool-define-as default dir - - - - /var/lib/libvirt/images/
+    sudo virsh pool-autostart default
+    sudo virsh pool-start default
+    ```  
+
+* The CBTOOL ON will also require passwordless root access via SSH to all hosts running a Libvirt daemon. We fully agree that it is a far from acceptable situation, but until we have a "blessed" (by the Libvirt community) way of performing instance port mapping on the hosts, we have to rely on rinetd.
+
+* The package rinetd (```sudo apt-get install rinetd```/```sudo yum install rinetd```) has to be installed on all hosts running a Libvirt daemon.
+
+* CBTOOL will attempt to SSH into the running instances. For instance, download an [Ubuntu cloud image](https://cloud-images.ubuntu.com/xenial/current/) or [Centos cloud image](https://cloud.centos.org/centos/7/images/) (e.g., in qcow2 format) and place it on the path of the libvirt storage pool (by default `/var/lib/libvirt/images`. Do it for each individual Libvirt host that you intend to use (please remember to restart the libvirt daemon after adding new images to its storage pool).
+
+* If multiple Libvirt hosts are used, make sure that the VMs can communicate through the some type of overlay network (useful example: https://www.packtpub.com/mapt/book/networking_and_servers/9781784399054/9/ch09lvl1sec65/configuring-open-vswitch-tunnels-with-vxlan).
+
+     * If a single Libvirt host is used, just make sure that NAT'ed virtual network `default` is defined and started (confirm with `virsh net-list --all`).
+
+* Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) :
+
+   a) Comma-separated connection URLs in the format qemu+tcp://<IP>) (PLM_ACCESS)
+
+   b) A "Libvirt Region", for now just set as "world" (PLM_INITIAL_VMCS)
+
+   c) Libvirt network name, typically ```default``` (PLM_NETNAME)
+
+   d) Libvirt storage pool name, typically ```default``` (PLM_POOLNAME)
+
+   e) The name of user already existing on the VM images that CBTOOL will use to login on these (PLM_LOGIN)
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 

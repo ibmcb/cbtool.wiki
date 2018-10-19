@@ -73,14 +73,14 @@
     <td>LXD<sup>9</sup><p>-------------Actively maintaned</p></td>
     <td>pcm</td>
     <td>Native python client (<a href="https://github.com/lxc/pylxd">pylxd</a>)</td>
-    <td><p>VM suspend/resume</p></td>
+    <td><p>VM suspend/resume</p><p>VM capture</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
     <td>Kubernetes<sup>10</sup><p>-------------Actively maintaned</p></td>
     <td>kub</td>
     <td>Native python client (<a href="https://github.com/kelproject/pykube">pykube</a>)</td>
-    <td><p>VM suspend/resume</p></td>
+    <td><p>Kubernetes Pods, ReplicaSets or Deployments</p><p>Kubernetes Services (to allow connection back into Instances)</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
@@ -95,6 +95,13 @@
     <td>nop</td>
     <td>None</td>
     <td>VMs (or Hosts) have to be pre-deployed</td>
+    <td>Marcio Silva</td>
+  </tr>
+  <tr>
+    <td>Azure Service Management<sup>13</sup><p>-------------Actively maintaned</p></td>
+    <td>as</td>
+    <td>libcloud</td>
+    <td></td>
     <td>Marcio Silva</td>
   </tr>
 </table>

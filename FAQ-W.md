@@ -114,4 +114,30 @@ LOAD_BALANCER = $True
 
 **IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```typealter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` CLI/API call).
 
+***
+
+**WQ9**: <a name="wq9"/> 
+
+**WQ9**: What are the multiple `app` columns that I see on the generated csv files (`VM_runtime_app_<experiment id>.csv`) or on the Web GUI (`Application Performance` tab on `Dashboard`?
+
+WA9: Those are the [Application Performance Metric](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection) samples (one of the three categories of metrics) produced during the normal execution of a [_Virtual Application_](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment). These metrics can be roughly divided in two categories: generic and _VApp_ type-specific
+
+* Generic Application Performance metrics
+   * `app_load_id`: (Monotonically increasing) Number of executions of a given workload (look at the bottom graph with time as the x-axis [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment) for an illustration on how the same workload keeps being re-executed until the _VApp_ is removed).
+   * `app_load_profile`: For _VApp_ types with multiple profiles - e.g., Hadoop which can execute sort, wordcount, terasort, dfsioe, nutchindexing, pagerank, bayes, kmeans, or hivebench - this field will indicate which profile is currently being executed. In case of applications with a single profile, the value of this field will be `default`.
+   * `app_load_level`: Numerical value with a meaning that is specific to each _Virtual Application_ type. For instance, for a DayTrader _Vapp_, it represents the number of simultaneous clients on the load generator, while for Hadoop _Vapp_ it represents the size of dataset to be processed. While it can be set by the user as random distributions (exponential, uniform, gamma, normal), fixed numbers or monotonically increasing/decreasing sequences, this field will always have a numerical value during data collection.
+   * `app_load_duration`: Numerical value, in seconds, that represents for how long a given execution of the _VApp_ (i.e., a specific `app_load_id`) should run. This means that expected number for `app_load_id` is the quotient of the total life time of a given _Vapp_ divided by `app_load_duration`. Very important: not every _Vapp_ type respects this parameter. For instance, while it is perfectly possible to run the Iperf _Vapp_ for a specific number of seconds, the same cannot be done in the Giraph _Vapp_, where the application runs until it complete a specific number of tasks.
+   * `app_datagen_size`: Size of the dataset generated prior the actual execution of a specific _Vapp_ type. For _VApp_ types where data generation is not needed (e.g., Netperf), this field will always be zero.
+   * `app_datagen_time`: Time (in seconds) spent generating the dataset to be used on the actual execution of a specific _Vapp_ type. For _VApp_ types where data generation is not needed (e.g., Netperf), this field will always be zero.
+   * `app_quiescent_time`: Time (in seconds) between the end of `app_load_id` n and the beginning of `app_load_id` n+1. This allows the experimenter to have an estimation of the "duty cycle" for a given _VApp_
+   * `app_errors`: Cumulative number of `app_load_id`s where the execution of the application ended in error.
+
+* VApp type-specific (examples)
+  * These values are reported by the actual application being executed inside each individual _Virtual Application_ Instance, and collected by CBTOOL
+  * `app_latency`
+  * `app_throughput`
+  * `app_bandwidth`
+  * `app_loss`
+  * `app_jitter`
+
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#wq)

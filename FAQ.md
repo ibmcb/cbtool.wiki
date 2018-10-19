@@ -55,9 +55,11 @@ DQ1. [I want to add a new Cloud Adapter for CBTOOL, and I verified that this new
 
 DQ2. [I want to add a new Cloud Adapter for CBTOOL, and I **cannot** use LibCloud (https://libcloud.apache.org/). How should I proceed?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq2)
 
-DQ3. [I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq3)
+DQ3. [I want to add a new Workload for CBTOOL. How should I proceed?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq3)
 
-DQ4. [I have implemented a new core feature, Cloud Adapter or _Virtual Application_ (VApp) for CBTOOL. How can I run a regression test?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq4)
+DQ4. [I am creating a new _Virtual Application_ (VApp) type for CBTOOL. How can I debug my  application-specific "setup" configuration scripts?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq4)
+
+DQ5. [I have implemented a new core feature, Cloud Adapter or _Virtual Application_ (VApp) for CBTOOL. How can I run a regression test?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq5)
 
 ## Workloads <a name="wq"/>
 
@@ -76,6 +78,8 @@ WQ6. [Can I "scale-out" (i.e., increase the number of VMs) an already deployed _
 WQ7. [Can I attach data volumes to individual VM instances while deploying _Virtual Applications_?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq7)
 
 WQ8. [Can I deploy a VM to act as load balancer between two application tiers in a given _Virtual Application_ instance?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq8)
+
+WQ9. [What are the multiple `app` columns that I see on the generated csv files (`VM_runtime_app_<experiment id>.csv`) or on the Web GUI (`Application Performance` tab on `Dashboard`?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq9)
 
 ## Cloud-Specific
 

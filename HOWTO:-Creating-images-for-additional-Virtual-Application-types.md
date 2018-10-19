@@ -90,7 +90,7 @@ Before fully making use of CB, you will have to create images for all other _Vir
    -rw-r--r--        256,000 2017/02/01 17:45:26 pb2.5driver.tar
    ```
 
-### 3. Optional, but highly recommended: Build all the workloads from Dockerfiles
+### 3. Optional, but highly recommended for anyone experimenting with "pure Docker" clouds (PDM) : Build all the workloads from Dockerfiles
 
    The automated image building mechanism used by CBTOOL can be executed against VMs, Containers (Docker and LXD), or even VMs. However, it extracts the actual commands used to install the dependencies directly from Dockerfiles. Therefore, it is always a good idea to try to build all the _Virtual Application_ types (workloads) from its original Dockerfiles first. This manner, in case of successful build run, there is a high degree of probability that the building of the actual workload images, be it on VMs, Containers or Bare-metal will work.
 
@@ -101,7 +101,7 @@ Before fully making use of CB, you will have to create images for all other _Vir
    ./build_workloads.sh -r <myrepository>
    ```
 
-   In case node running the Docker engine is differente from the CBTOOOL Orchestrator Node, you will have to copy the ```cbtool/docker``` directory to there, and the add an additional parameter to the execution:
+   In case the node running the Docker engine is differente from the CBTOOOL Orchestrator Node, you will have to copy the contents of ```cbtool/docker``` directory to there, and the add an additional parameter to the execution:
 
    ```
    cd cbtool/docker
@@ -117,7 +117,34 @@ Before fully making use of CB, you will have to create images for all other _Vir
 
    Typically, the building of Docker images for all _Virtual Application_ types takes around 1 hour.
 
-### 4. Build images for the rest of the _Virtual Application_ types:
+### 4. Also Optional, but highly recommended for anyone experimenting with "pure Libvirt" clouds (PLM) : Build all the workloads into qcow2 images
+
+   The automated image building mechanism used by CBTOOL can be executed against VMs, Containers (Docker and LXD), or even VMs. However, for the direct creation of qcow2 images, we leverage the `virt-customize` utility. This will result in qcow2 images which can be either directly used by "pure Libvirt" clouds or imported into other clouds (e.g., OpenStack). Please note that we recommend this process to be performed after all Docker images containing the workloads are created (in the previous step), just to increase the likelihood of a successful build here.
+
+   Assuming that the Libvirt daemon is co-located with the CBTOOL Orchestrator Node, just execute : 
+
+   ```
+   cd cbtool/kvm-qemu
+   ./build_workloads.sh -r <path to my libvirt storage pool>
+   ```
+
+   In case the node running the Libvirt daemon is differente from the CBTOOOL Orchestrator Node, you will have to copy the ```cbtool/kvm-qemu``` directory to there, and the add an additional parameter to the execution:
+
+   ```
+   cd cbtool/kvm-qemu
+   ./build_workloads.sh -r <path to my libvirt storage pool> --rsync <FILESTORE_HOSTNAME>-<FILESTORE_PORT>-<CBTOOL_UNSERNAME> 
+   ```
+
+   For instance, using the previously mentioned CBTOOL Orchestrator Node, we will have, for a non-colocated Libvirt daemon:
+
+   ```
+   cd cbtool/kvm-qemu
+   ./build_workloads.sh -r <path to my libvirt storage pool> --rsync 172.17.1.2-10000-cbuser 
+   ```
+
+   Typically, the building of qcow2 images for all _Virtual Application_ types takes around 2 hours.
+
+### 5. Build images for the rest of the _Virtual Application_ types:
 
    At this point we: a) downloaded all the third-party requirements that required manual intervention, b) made it available through an rsync server running on the CBTOOL Orchestrator Node and c) checked that all images can be built from Dockerfiles. We can now proceed to the other images.
 
