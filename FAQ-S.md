@@ -35,15 +35,13 @@ HOST = ABC
 USAGE = shared
 ```
 ...
-````
+```
 [METRICSTORE]
 HOST = ABC
 USAGE = shared
 ```
 ...
-
-...
-````
+```
 [LOGSTORE]
 HOST = ABC
 USAGE = shared
