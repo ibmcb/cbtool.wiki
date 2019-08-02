@@ -189,7 +189,7 @@ TBD
 
 ### <a name="plm"/>Parallel Libvirt Manager
 
-* The CBTOOL Orchestrator Node (ON) requires network access to all libvirt daemons running on each Host. Install a relatively recent version of Libvirt and its dependencies (e.g., ```sudo apt-get install libvirt-dev libvirt-bin python-libvirt libvirt-clients``` on Ubuntu 17.10 will install version 3.X)
+* The CBTOOL Orchestrator Node (ON) requires network access to all libvirt daemons running on each Host. Install a relatively recent version of Libvirt and its dependencies (e.g., ```sudo apt-get install libvirt-dev libvirt-bin python-libvirt libvirt-clients qemu-utils``` on Ubuntu 17.10 will install version 3.X)
 
      * Make sure libvirt is properly configured, with all authentication disabled, and listening to TCP requests on port 16509 (by default). In Ubuntu, the following set of commands should take care of it :
      ```
