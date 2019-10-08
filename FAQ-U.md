@@ -66,6 +66,8 @@ UA7: The attribute `NETNAME` indicates the name of an already existing (virtual)
 
 An illustrative example of a situation where these two different networks can be used simultaneously in can be seen [here](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq6) (i.e, a Public cloud where the instances have both public and private IP addresses, and the ON is outside of the cloud). More examples of the separation between "provisioning" (`PROV_NETNAME`) and "running" (`RUN_NETNAME`) can be found on this [how to](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-the-CloudBench-orchestrator-outside-of-the-cloud-%28or-with-multiple-tenant-networks%29)
 
+**IMPORTANT** : keep in mind that these parameters can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter vm_defaults <parameter> <value>``` or by dynamically overriding the parameters during an ```vmattach``` or ```aiattach``` CLI/API call).
+
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
 ***
@@ -229,7 +231,9 @@ UA19: First of all, instruct CBTOOL to fully deploy the Virtual Application inst
 
 **UQ20**: <a name="uq20"/>What are the attributes `IMAGE_PREFIX` and `IMAGE_SUFFIX`?
 
-UA20: These attributes, specified under the section ```[VM_DEFAULTS : <MODEL>_CLOUDCONFIG]``` on [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) will automatically append a prefix/suffix , to all image names as defined for each [_VM role_](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects) 
+UA20: These attributes, specified under the section ```[VM_DEFAULTS : <MODEL>_CLOUDCONFIG]``` on [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) will automatically append a prefix/suffix , to all image names (attribute `imageid1`) as defined for each [_VM role_](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects) 
+
+**IMPORTANT** : keep in mind that these parameters can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter vm_defaults <parameter> <value>``` or by dynamically overriding the parameters during an ```vmattach``` or ```aiattach``` CLI/API call).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
@@ -238,6 +242,8 @@ UA20: These attributes, specified under the section ```[VM_DEFAULTS : <MODEL>_CL
 **UQ21**: <a name="uq21"/>Can CBTOOL execute generic action before/during/after deploying _VMs_ or _VApps_ ?
 
 UA21: TBD
+
+**IMPORTANT** : keep in mind that these parameters can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter vm_defaults <parameter> <value>``` or by dynamically overriding the parameters during an ```vmattach``` or ```aiattach``` CLI/API call).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
