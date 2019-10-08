@@ -13,6 +13,7 @@ To extract the application performance samples, use ```monextract all```, which 
 In addition to the four comma-separated value files (```.csv```) described above, CBTOOL will also create a helper script, ```~/cbtool/data/<experiment_identifier>/plot.sh```. This script invokes the CBTOOL - experimental GNU R code - ```~/cbtool/util/plot/cbplotgen.R``` which will produce multiple graphs in PDF format, as exemplified
 
 The R code ```~/cbtool/util/plot/cbplotgen.R``` is quite experimental at this point. The dependencies for it are not part of the main CBTOOL installation at this point. They are basically:
+
      * pdftk (in Ubuntu, ```apt-get install pdftk``` is enough)
      * the following R libraries (it is recommended that you install these as root, by executing ```~/cbtool/util/plot/cbplotgen.R --help``` once).
 
