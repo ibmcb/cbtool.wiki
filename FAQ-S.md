@@ -103,7 +103,10 @@ SA6: First of all, please keep in mind that for Public clouds (e.g., Amazon EC2,
 RUN_NETNAME = private
 PROV_NETNAME = public
 ```
+A more detailed explanation of these two parameters can be found [here](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq7).
 
 Please note that this configuration assumes that actual instances that form a VApp can send data back to the Orchestrator Node outside of the cloud. For private clouds, such as OpenStack and CloudStack, there is a whole gamut of options described on this [how to](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-the-CloudBench-orchestrator-outside-of-the-cloud-%28or-with-multiple-tenant-networks%29) will show you how to do this.
+
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter vm_defaults <parameter> <value>``` or by dynamically overriding the parameters during an ```vmattach``` or ```aiattach``` CLI/API call).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#sq)
