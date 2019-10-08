@@ -114,7 +114,7 @@ RUNSTATE_PARALLELISM = 5
 ```
 ...
 
-IMPORTANT: These same parameters are used by CBTOOL during the execution of the "clddetach" operation.
+**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter vm_defaults <parameter> <value>``` or by dynamically overriding the parameters during an ```vmattach``` or ```aiattach``` CLI/API call).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
