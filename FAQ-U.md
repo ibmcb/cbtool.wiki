@@ -62,6 +62,7 @@ For instance, suppose that the VM with role "db2" has to be accessed using the u
 
 3) Finally, the specific parameters can be [dynamically overridden](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) during a _VApp_ deployment. For instance, the command ```aiattach ibm_daytrader default default none none none db2_login=db2user,was_login=appuser``` will override whatever is defined on the [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) or what was defined through the ```typealter``` command.
 
+Please not that these three ways are simply a particular case of the generalized parameter change methods discussed in [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4)
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
 ***
