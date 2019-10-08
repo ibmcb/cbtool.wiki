@@ -59,21 +59,21 @@
     <td>Google Compute Engine<sup>7</sup><p>-------------Actively maintaned</p></td>
     <td>gce</td>
     <td>Native python client (<a href="https://github.com/google/google-api-python-client">google-api-python</a>)</td>
-    <td><p>VM suspend/resume</p><p>VV creation/attachment</p></td>
+    <td><p>VM suspend/resume</p><p>VV creation/attachment</p><p>Configuration via cloud-init</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
     <td>Docker/Swarm<sup>8</sup><p>-------------Actively maintaned</p></td>
     <td>pdm</td>
     <td>Native python client (<a href="https://github.com/docker/docker-py">docker-py</a>)</td>
-    <td><p>VM suspend/resume</p><p>VV creation/attachment</p><p>Configuration via cloud-init</p></td>
+    <td><p>VM suspend/resume</p><p>VV creation/attachment</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
     <td>LXD<sup>9</sup><p>-------------Actively maintaned</p></td>
     <td>pcm</td>
     <td>Native python client (<a href="https://github.com/lxc/pylxd">pylxd</a>)</td>
-    <td><p>VM suspend/resume</p><p>VM capture</p></td>
+    <td><p>VM suspend/resume</p><p>VM capture</p><p>Configuration via cloud-init</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
