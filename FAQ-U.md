@@ -189,8 +189,18 @@ UA18: TBD
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
+***
+
 **UQ19**: <a name="uq19"/>Can CBTOOL execute generic action before/during/after deploying _VMs_ or _VApps_ ?
 
 UA19: TBD
+
+[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
+
+*** 
+
+**UQ20**: <a name="uq20"/> How can I experiment with "fault injection" on a cloud?
+
+UA20: TBD
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
