@@ -25,9 +25,9 @@
 
 2. Manually create/prepare two VMs/Hosts. The CBTOOL automated installer can be helpful in this preparation (for instance, you can run ```~/cbtool/install --wks netperf``` on both VMs/Hosts). Take note of the IPs for the VMs/Hosts (e.g., 10.10.0.8 for the VM with the "netserver" _role_ and 10.10.0.7 for the VM with the "netclient" _role_).
 
-   3 Start CBTOOL (e.g., ```~/cbtool/cb --soft_reset```)
+3. Start CBTOOL (e.g., ```~/cbtool/cb --soft_reset```)
 
-   4 Supply the IPs for the VMs/Hosts during the new netperf _Virtual Application_ instantiation by adding additional parameters to the command line: ```aiattach netperf netserver_cloud_ips=10.10.0.8,netclient_cloud_ips=10.10.0.7```. In case of application with multiple VMs with the same _role_, such as hadoop, just add all IPs pertaining a given role separated by semi-colons (e.g., ```attach hadoop hadoopmaster_cloud_ips=10.20.80.31,hadoopslave_cloud_ips=10.20.80.33;10.20.80.34;10.20.80.36;10.20.80.32```)
+4. Supply the IPs for the VMs/Hosts during the new netperf _Virtual Application_ instantiation by adding additional parameters to the command line: ```aiattach netperf netserver_cloud_ips=10.10.0.8,netclient_cloud_ips=10.10.0.7```. In case of application with multiple VMs with the same _role_, such as hadoop, just add all IPs pertaining a given role separated by semi-colons (e.g., ```attach hadoop hadoopmaster_cloud_ips=10.20.80.31,hadoopslave_cloud_ips=10.20.80.33;10.20.80.34;10.20.80.36;10.20.80.32```)
 
 * Please keep in mind that, after an ```aidetach``` in a NOOP cloud, there will be quite a bit of stateful application information left over on the VMs/Hosts. CBTOOL will kill and remove its own processes, but it will
 not remove files/directories/volumes.
