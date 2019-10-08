@@ -52,7 +52,7 @@ UA5: Issue the CLI command ```monextract all```, will instruct CB to get all the
 
 ***
 
-**UQ6**: <a name="uq5"/>Do you have any utilities for automatic data plot generation?
+**UQ6**: <a name="uq6"/>Do you have any utilities for automatic data plot generation?
 
 UA6: Yes, the CLI command ```monextract all```, in addition to the four comma-separated value files (```.csv```) described in the [previous question](https://github.com/ibmcb/cbtool/wiki/FAQ-U#uq5), will also create a helper script, ```~/cbtool/data/<experiment_identifier>/plot.sh```. This script invokes the CBTOOL - experimental GNU R code - ```~/cbtool/util/plot/cbplotgen.R``` which will produce multiple graphs in PDF format, as exemplified [here](). 
 
@@ -60,9 +60,9 @@ UA6: Yes, the CLI command ```monextract all```, in addition to the four comma-se
 
 ***
 
-**UQ6**: <a name="uq6"/>What is the difference between the attributes `NETNAME`, `RUN_NETNAME` and `PROV_NETNAME`?
+**UQ7**: <a name="uq7"/>What is the difference between the attributes `NETNAME`, `RUN_NETNAME` and `PROV_NETNAME`?
 
-UA6: The attribute `NETNAME` indicates the name of an already existing (virtual) network on a cloud. It is specified under the section ```[USER-DEFINED : CLOUDOPTION_MY<CLOUD MODEL>]``` on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) (usually while [preparing your cloud to be driven by CBTOOL](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL). CBTOOL will use this assign the value of this single parameter to both `RUN_NETAME` and `PROV_NETNAME`. The first parameter indicates which virtual network will be used by all instances which are part of a _Virtual Application Instance_ to exchange application data. The second indicates which virtual network will be used by the instances to communicate (in/out) with the CBTOOL Orchestrator Node (ON). 
+UA7: The attribute `NETNAME` indicates the name of an already existing (virtual) network on a cloud. It is specified under the section ```[USER-DEFINED : CLOUDOPTION_MY<CLOUD MODEL>]``` on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) (usually while [preparing your cloud to be driven by CBTOOL](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-your-cloud-to-be-driven-by-CBTOOL). CBTOOL will use this assign the value of this single parameter to both `RUN_NETAME` and `PROV_NETNAME` (specified under the section ```[VM_DEFAULTS : <MODEL>_CLOUDCONFIG]```). The first parameter indicates which virtual network will be used by all instances which are part of a _Virtual Application Instance_ to exchange application data. The second indicates which virtual network will be used by the instances to communicate (in/out) with the CBTOOL Orchestrator Node (ON). 
 
 An illustrative example of a situation where these two different networks can be used simultaneously in can be seen [here](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq6) (i.e, a Public cloud where the instances have both public and private IP addresses, and the ON is outside of the cloud). More examples of the separation between "provisioning" (`PROV_NETNAME`) and "running" (`RUN_NETNAME`) can be found on this [how to](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Run-the-CloudBench-orchestrator-outside-of-the-cloud-%28or-with-multiple-tenant-networks%29)
 
@@ -70,9 +70,9 @@ An illustrative example of a situation where these two different networks can be
 
 ***
 
-**UQ7**: <a name="uq7"/>Does CBTOOL supports `cloud-init`?
+**UQ8**: <a name="uq8"/>Does CBTOOL supports `cloud-init`?
 
-UA7:Yes. The first versions of CBTOOL ignored the use of `cloud-init` due to its lack of maturity, but given its current status a "de-facto" standard in cloud, it is currently fully supported. A list of Cloud Adapters with support for this feature can be found [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds). CBTOOL will implicitly use `cloud-init` for the following:
+UA8:Yes. The first versions of CBTOOL ignored the use of `cloud-init` due to its lack of maturity, but given its current status a "de-facto" standard in cloud, it is currently fully supported. A list of Cloud Adapters with support for this feature can be found [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds). CBTOOL will implicitly use `cloud-init` for the following:
 
 1. Automatically and idempotently create the user specified by the _VM_-specific attribute `LOGIN`. Controlled by the attribute `USERDATA` under the section `[VM_DEFAULTS : <MODEL>_CLOUDCONFIG]` (automatically set to "True" on all cloud models/adapters where `cloud-init` is supported)
 
@@ -90,9 +90,9 @@ UA7:Yes. The first versions of CBTOOL ignored the use of `cloud-init` due to its
 
 ***
 
-**UQ8**: <a name="uq8"/>How can I quickly check if CBTOOL is properly configured to deploy VMs in my cloud`?
+**UQ9**: <a name="uq9"/>How can I quickly check if CBTOOL is properly configured to deploy VMs in my cloud`?
 
-UA8: Once a cloud is attached, take note of the name or identifier (`imaged`) for at least one base (unconfigured) Ubuntu or RHEL/Centos/Fedora image to be used later for the creation of the workloads (e.g., "ami-a9d276c9" on EC2's "us-west-2" or "ubuntu-1604-xenial-v20161221" on Google Compute Engine"). You can now try the following commands:
+UA9: Once a cloud is attached, take note of the name or identifier (`imaged`) for at least one base (unconfigured) Ubuntu or RHEL/Centos/Fedora image to be used later for the creation of the workloads (e.g., "ami-a9d276c9" on EC2's "us-west-2" or "ubuntu-1604-xenial-v20161221" on Google Compute Engine"). You can now try the following commands:
 
 1. `vmattach check:<imageid>`: if successful, it will ensure that CB can interact with the cloud, a deploy a running instance.
 
@@ -102,25 +102,25 @@ UA8: Once a cloud is attached, take note of the name or identifier (`imaged`) fo
 
 ***
 
-**UQ9**: <a name="uq9"/>I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?
+**UQ10**: <a name="uq10"/>I just want the instantiate VMs, but don't want them to run any application. I just want to see the cloud's provisioning performance with "zero application load". Can I do that with CBTOOL?
 
-UA9: Yes. Just deploy one or more instances of the _Virtual Application_ (VApp) called _NullWorkload_. On the CLI, type ```aiattach nullworkload```
-
-[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
-
-***
-
-**UQ10**: <a name="uq10"/> How can I quickly check the number of VMs failed/deployed?
-
-UA10: Just use the ```stats``` command, and look for the counters under the "------------------ EXPERIMENT-WIDE COUNTERS ------------------" section.
+UA10: Yes. Just deploy one or more instances of the _Virtual Application_ (VApp) called _NullWorkload_. On the CLI, type ```aiattach nullworkload```
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
 ***
 
-**UQ11**: <a name="uq10"/> I have a VM image that was configured to run a certain application with a username different than the username that is indicated on the VM role template. Is there a way for me to specify a per-_Virtual Application_-type login for each VM "role"?
+**UQ11**: <a name="uq11"/> How can I quickly check the number of VMs failed/deployed?
 
-UA11: This can be accomplished in three ways:
+UA11: Just use the ```stats``` command, and look for the counters under the "------------------ EXPERIMENT-WIDE COUNTERS ------------------" section.
+
+[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
+
+***
+
+**UQ12**: <a name="uq12"/> I have a VM image that was configured to run a certain application with a username different than the username that is indicated on the VM role template. Is there a way for me to specify a per-_Virtual Application_-type login for each VM "role"?
+
+UA12: This can be accomplished in three ways:
 
 1) Just re-define the VM role attributes directly on your private [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), on the "VM_TEMPLATES" _Configuration (Global) Object_, just as described [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3)
  
@@ -142,25 +142,25 @@ For instance, suppose that the VM with role "db2" has to be accessed using the u
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 ***
 
-**UQ12**: <a name="uq12"/> Can I extract collected performance data directly from the _Metric Store_?
+**UQ13**: <a name="uq13"/> Can I extract collected performance data directly from the _Metric Store_?
 
-UA12: Yes. Take a look at this [how to](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Extract-performance-data-directly-from-the-Metric-Store)
-
-[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
-
-***
-
-**UQ13**: <a name="uq13"/> How can I experiment with VM image capture on a cloud?
-
-UA13: Assuming that your cloud supports the "capture" operation from within CBTOOL - the support is clearly specified in the [supported clouds list](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds) - individual _Virtual Machines_ (i.e. VMs that do not belong to any _VApp_) can be captured with the command ```vmcapture VM_NAME```, while _Virtual Applications_ can be captured with the command ```aicapture AI_NAME```. Please note that in the case of the _Virtual Applications_, CBTOOL will capture only one of the VMs that are part of the _VApp_, just destroying all others in the process.
+UA13: Yes. Take a look at this [how to](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Extract-performance-data-directly-from-the-Metric-Store)
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
 ***
 
-**UQ14**: <a name="uq14"/> I know that CBTOOL keeps polling the cloud in order to determine when VMs become "active" (i.e., the instance started the booting process). How can I control the polling frequency?
+**UQ14**: <a name="uq14"/> How can I experiment with VM image capture on a cloud?
 
-UA14: Both the number of polling attempts (for each VM creation) and the interval between attempts are controlled by the ```UPDATE_FREQUENCY``` and ```UPDATE_ATTEMPTS``` attributes on the [configuration object](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects) _VM_DEFAULTS_. If you want to change these, just add the following entry to your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2): 
+UA14: Assuming that your cloud supports the "capture" operation from within CBTOOL - the support is clearly specified in the [supported clouds list](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds) - individual _Virtual Machines_ (i.e. VMs that do not belong to any _VApp_) can be captured with the command ```vmcapture VM_NAME```, while _Virtual Applications_ can be captured with the command ```aicapture AI_NAME```. Please note that in the case of the _Virtual Applications_, CBTOOL will capture only one of the VMs that are part of the _VApp_, just destroying all others in the process.
+
+[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
+
+***
+
+**UQ15**: <a name="uq15"/> I know that CBTOOL keeps polling the cloud in order to determine when VMs become "active" (i.e., the instance started the booting process). How can I control the polling frequency?
+
+UA15: Both the number of polling attempts (for each VM creation) and the interval between attempts are controlled by the ```UPDATE_FREQUENCY``` and ```UPDATE_ATTEMPTS``` attributes on the [configuration object](https://github.com/ibmcb/cbtool/wiki/DOC:-Configuration-Objects) _VM_DEFAULTS_. If you want to change these, just add the following entry to your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2): 
 
 ```
 [VM_DEFAULTS]
@@ -176,9 +176,9 @@ Please note that a similar attribute pair exists for other configuration objects
 
 ***
 
-**UQ15**: <a name="uq10"/> How can I control the operation (e.g., vmattach) parallelism in CBTOOL?
+**UQ16**: <a name="uq16"/> How can I control the operation (e.g., vmattach) parallelism in CBTOOL?
 
-UA15: In CBTOOL specific operations, executed over specific objects, can be configured with different degrees of parallelism. For instance, to set the parallelism for operations against _Virtual Application_ instances, the following parameters can be set in your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) (here the default values for a generic cloud are shown)
+UA16: In CBTOOL specific operations, executed over specific objects, can be configured with different degrees of parallelism. For instance, to set the parallelism for operations against _Virtual Application_ instances, the following parameters can be set in your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) (here the default values for a generic cloud are shown)
 ...
 ```
 [AI_DEFAULTS]
@@ -195,48 +195,56 @@ RUNSTATE_PARALLELISM = 5
 
 ***
 
-**UQ15**: <a name="uq15"/> How can I debug `vmattach` errors in the post-instance start phase?
+**UQ17**: <a name="uq17"/> How can I debug `vmattach` errors in the post-instance start phase?
 
-UA15: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
+UA17: First of all, instruct CBTOOL to deploy the instances without attempting to establishing contact to these, by running the command `vmdev`. After that, just run `vmattach <VM ROLE NAME>` once. CBTOOL will output each command that would have been executed against the VM. At this point, you can just execute the commands yourself and check for error messages. Once done, do not forget to disable the debug mode by issuing the command `vmundev`
 
-[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
+*NOTE*: There is a small utility, called "cbssh", that could be used to directly connect to the VMs. To try it, just run - on a bash prompt - `cd ~/cbtool; ~/cbtool/cbssh vm_1`, and you should be able to login on the instance.
 
-***
-
-**UQ16**: <a name="uq16"/> How can I debug `aiattach` errors in the post-instance start phase?
-
-UA16: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
+[Additional detailed debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
 ***
 
-**UQ17**: <a name="uq17"/> How can I debug "application load" (i.e., `load manager`) errors in the post-instance start phase?
+**UQ18**: <a name="uq18"/> How can I debug `aiattach` errors in the post-instance start phase?
 
-UA17: [Debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
+UA18: First of all, instruct CBTOOL to deploy the Virtual Application instances without attempting to run the configuration scripts on its multiple VMs, by running the command ```appdev```. After that, just run ```aiattach <AI TYPE NAME>``` once. CBTOOL will output each command that would have been executed against each one of the VMs that compose the VApp. At this point, you can just execute the command yourself and check what could be wrong. **IMPORTANT:Please note that some commands should be executed in parallel (or at least in a non-sequential manner) and therefore might required multiple prompts for overlapping execution**. Once done, do not forget to disable the debug mode by issuing the command ```appundev```
 
-[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
-
-***
-
-**UQ18**: <a name="uq18"/>What are the attributes `IMAGE_PREFIX` and `IMAGE_SUFFIX`?
-
-UA18: TBD
+[Additional detailed debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
 ***
 
-**UQ19**: <a name="uq19"/>Can CBTOOL execute generic action before/during/after deploying _VMs_ or _VApps_ ?
+**UQ19**: <a name="uq19"/> The _Virtual Application Instance_ deploys properly, but no application performance metrics samples are generated. How can I debug "application load" (i.e., `load manager`) errors in the post-_Application Instance_ start phase?
 
-UA19: TBD
+UA19: First of all, instruct CBTOOL to fully deploy the Virtual Application instance, but do not start the actual load generation by running the command ```appnoload```. After that, just run ```aiattach <AI TYPE NAME>``` once. At the very end, CBTOOL will output a message such as ```**Load Manager will NOT be automatically started on <VM NAME> during the deployment of <VAPP NAME>...**```. After the _Virtual Application_ attachment completes, just move to another terminal and login on the instance name with ```cd ~cbtool; ~/cbtool/cbssh <VM NAME>```, and then run ```/usr/local/bin/cbloadman debug```. Once done, do not forget to disable the debug mode by issuing the command ```appload```
+
+[Additional detailed debug instructions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Debug-initial-setup)
+
+[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
+
+***
+
+**UQ20**: <a name="uq20"/>What are the attributes `IMAGE_PREFIX` and `IMAGE_SUFFIX`?
+
+UA20: These attributes, specified under the section ```[VM_DEFAULTS : <MODEL>_CLOUDCONFIG]``` on [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) will automatically append a prefix/suffix , to all image names as defined for each [_VM role_](https://github.com/ibmcb/cbtool/wiki/DOC:-Key-Concepts-and-Objects) 
+
+[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
+
+***
+
+**UQ21**: <a name="uq21"/>Can CBTOOL execute generic action before/during/after deploying _VMs_ or _VApps_ ?
+
+UA21: TBD
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
 *** 
 
-**UQ20**: <a name="uq20"/> How can I experiment with "fault injection" on a cloud?
+**UQ22**: <a name="uq22"/> How can I experiment with "fault injection" on a cloud?
 
-UA20: TBD
+UA22: TBD
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
