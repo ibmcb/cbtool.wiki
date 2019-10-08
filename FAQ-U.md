@@ -20,7 +20,7 @@ UA2: Basic information on how [administrating the tool with the Graphical Enviro
 
 **UQ3**: <a name="uq3"/>Do you have any utilities for automatic data plot generation?
 
-UA3: Yes, we do have a set of [R plotting functions](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Save-Monitoring-Data-on-the-Command-Line), which will produce graphs from data extracted from the _Metrics Stores_ on to CSVs.
+UA3: Yes, issuing the CLI command ```monextract all```, will instruct CB to get all the performance data from the [_Metric Store_](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture) and dump it on four comma-separated value files (```.csv```), under a newly created directory named after the experiment (i.e.,  ```~/cbtool/data/<experiment_identifier>```). In addition to these files, a helper script, ```~/cbtool/data/<experiment_identifier>/plot.sh``` will be created. This script invokes the CBTOOL - experimental  GNU R code - ```~/cbtool/util/plot/cbplotgen.R``` which will produce graphs. 
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
