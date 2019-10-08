@@ -8,7 +8,7 @@
 
     - Once done, do not forget to disable the debug mode by issuing the command ```vmundev```
 
-    - NOTE: There is a small utility, called "cbssh", that could be used to directly connect to the VMs. To try it, just run - on a bash prompt - ```cd ~/cbtool; ~/cbtool/cbssh vm_1```, and you should be able to login on the node.
+    - NOTE: There is a small utility, called "cbssh", that could be used to directly connect to the VMs. To try it, just run - on a bash prompt - ```cd ~/cbtool; ~/cbtool/cbssh vm_1```, and you should be able to login on the instance.
 
     - EXAMPLE: 
 ```
