@@ -14,8 +14,8 @@ In addition to the four comma-separated value files (```.csv```) described above
 
 The R code ```~/cbtool/util/plot/cbplotgen.R``` is quite experimental at this point. The dependencies for it are not part of the main CBTOOL installation at this point. They are basically:
 
-     * pdftk (in Ubuntu, ```apt-get install pdftk``` is enough)
-     * the following R libraries (it is recommended that you install these as root, by executing ```~/cbtool/util/plot/cbplotgen.R --help``` once).
+   * pdftk (in Ubuntu, ```apt-get install pdftk``` is enough)
+   * the following R libraries (it is recommended that you install these as root, by executing ```~/cbtool/util/plot/cbplotgen.R --help``` once).
 
 To use the tool (again, unlike the rest of CBTOOL, this tool is not part of any regular regression testing :-), just execute it with the appropriate parameters: ```~/cbtool/util/plot/cbplotgen.R -d ~/cbtool/data -e <experiment_name> -c -p -r -l```. The ```-p``` tells the tool to generate plots using provisioning performance data, the ```-r```, to generate plots using application performance data, and the ```-l```, to overlay provisioning events on the same time axis as the application performance data (useful to show the effect of provisioning on application performance). Check the full range of options by running the tool with the ```--help``` command line option. 
 
