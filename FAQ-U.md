@@ -96,7 +96,7 @@ UA9: Once a cloud is attached, take note of the name or identifier (`imaged`) fo
 
 1. `vmattach check:<imageid>`: if successful, it will ensure that CB can interact with the cloud, a deploy a running instance.
 
-2. `vmattach check:<imageid>`:cbuser`: if successful, it will ensure that CB can interact with the cloud, deploy an running instance and then contact such instance over the network. 
+2. `vmattach check:<imageid>:cbuser`: if successful, it will ensure that CB can interact with the cloud, deploy an running instance and then contact such instance over the network. 
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
