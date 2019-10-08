@@ -10,7 +10,7 @@
 
 * Here follows a simple example on how to use CBTOOL with the NOOP cloud adapter to deploy a netperf _Virtual Application_ instance.
 
-1 Add the following lines to your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2).  
+1. Add the following lines to your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2).  
 
 ```
    CLOUDOPTION_TESTNOPCLOUD = cldattach nop, vmcattach all
@@ -23,7 +23,7 @@
    NOP_LOGIN = A USER ALREADY CREATED ON THE VMs/HOSTs WHERE THE APPLICATION WILL BE RUN
 ```
 
-2 Manually create/prepare two VMs/Hosts. The CBTOOL automated installer can be helpful in this preparation (for instance, you can run ```~/cbtool/install --wks netperf``` on both VMs/Hosts). Take note of the IPs for the VMs/Hosts (e.g., 10.10.0.8 for the VM with the "netserver" _role_ and 10.10.0.7 for the VM with the "netclient" _role_).
+2. Manually create/prepare two VMs/Hosts. The CBTOOL automated installer can be helpful in this preparation (for instance, you can run ```~/cbtool/install --wks netperf``` on both VMs/Hosts). Take note of the IPs for the VMs/Hosts (e.g., 10.10.0.8 for the VM with the "netserver" _role_ and 10.10.0.7 for the VM with the "netclient" _role_).
 
    3 Start CBTOOL (e.g., ```~/cbtool/cb --soft_reset```)
 
