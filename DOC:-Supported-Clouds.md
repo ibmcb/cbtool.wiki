@@ -10,28 +10,28 @@
     <td>Parallel Libvirt Manager<sup>1</sup><p>-------------Actively maintaned</p></td>
     <td>plm</td>
     <td>Native python client (<a href="http://libvirt.org/">libvirt</a>)</td>
-    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>configuration via cloud-init</p></td>
+    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>Configuration via cloud-init</p></td>
     <td><p>Marcio Silva</p><p>Michael Hines</p></td>
   </tr>
   <tr>
     <td>Amazon Elastic Compute Cloud<sup>2</sup><p>-------------Actively maintaned</p></td>
     <td>ec2</td>
     <td>Native python client (<a href=https://github.com/boto/boto">boto</a>)</td>
-    <td><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p></td>
+    <td><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p><p>Configuration via cloud-init</p></td>
     <td><p>Marcio Silva</p><p>Michael Hines</p></td>
   </tr>
   <tr>
     <td>OpenStack<sup>3</sup><p>-------------Actively maintaned</p></td>
     <td>osk</td>
     <td>Native python client (<a href=https://github.com/openstack/python-novaclient">novaclient</a>)</td>
-    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p><p>Automatically create "jump host" VM</p></td>
+    <td><p>Place VMs on individual Hosts</p><p>VM suspend/resume</p><p>VM capture</p><p>VV creation/attachment</p><p>Automatically create "jump host" VM</p><p>Configuration via cloud-init</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
     <td>DigitalOcean<sup>4</sup><p>-------------Actively maintaned</p></td>
     <td>do</td>
     <td>libcloud</td>
-    <td><p>VV creation/attachment</p><p>Automatically create "jump host" VM</p></td>
+    <td><p>VV creation/attachment</p><p>Automatically create "jump host" VM</p><p>Configuration via cloud-init</p></td>
     <td>Michael R. Hines (mrhines@digitalocean.com)</td>
   </tr>
   <tr>
@@ -52,7 +52,7 @@
     <td>SoftLayer<sup>6</sup><p>-------------Actively maintaned</p></td>
     <td>slr</td>
     <td>Native python client (<a href="https://github.com/softlayer/softlayer-python">softlayer-python</a>)</td>
-    <td><p>VM suspend/resume</p><p>VM capture</p></td>
+    <td><p>VM suspend/resume</p><p>VM capture</p><p>Configuration via cloud-init</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
@@ -66,7 +66,7 @@
     <td>Docker/Swarm<sup>8</sup><p>-------------Actively maintaned</p></td>
     <td>pdm</td>
     <td>Native python client (<a href="https://github.com/docker/docker-py">docker-py</a>)</td>
-    <td><p>VM suspend/resume</p><p>VV creation/attachment</p></td>
+    <td><p>VM suspend/resume</p><p>VV creation/attachment</p><p>Configuration via cloud-init</p></td>
     <td>Marcio Silva</td>
   </tr>
   <tr>
