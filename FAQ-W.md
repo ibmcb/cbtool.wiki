@@ -116,9 +116,7 @@ LOAD_BALANCER = $True
 
 ***
 
-**WQ9**: <a name="wq9"/> 
-
-**WQ9**: What are the multiple `app` columns that I see on the generated csv files (`VM_runtime_app_<experiment id>.csv`) or on the Web GUI (`Application Performance` tab on `Dashboard`?
+**WQ9**: <a name="wq9"/>What are the multiple `app` columns that I see on the generated csv files (`VM_runtime_app_<experiment id>.csv`) or on the Web GUI (`Application Performance` tab on `Dashboard`?
 
 WA9: Those are the [Application Performance Metric](https://github.com/ibmcb/cbtool/wiki/DOC:-Metrics-Collection) samples (one of the three categories of metrics) produced during the normal execution of a [_Virtual Application_](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment). These metrics can be roughly divided in two categories: generic and _VApp_ type-specific
 
