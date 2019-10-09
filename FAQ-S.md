@@ -110,3 +110,38 @@ Please note that this configuration assumes that actual instances that form a VA
 **IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter vm_defaults <parameter> <value>``` or by dynamically overriding the parameters during an ```vmattach``` or ```aiattach``` CLI/API call).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#sq)
+
+***
+
+**SQ7**: <a name="sq7"/> Are there any tools available to help with the building of images containing all the requirements for different _Virtua Application_ types?
+
+SA7: Yes, CB has tooling which allows the creation of Docker and KVM/QEMU (QCOW2) images for all [supported workloads](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications) plus the Orchestrator Node. Full details are discussed [here](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Creating-images-for-additional-Virtual-Application-types)
+
+[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#sq)
+
+***
+
+**SQ8**: <a name="sq8"/>Is it possible to programmatically/automatically create a [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2)?
+
+SA8: Yes, it is. Basically, you can define environment variables (all starting with `CB_`) and then invoke the script `~/cbtool/configs/build_cloud_config_file_from_env.sh`. This script will use the ["vanilla" cloud configuration file](https://github.com/ibmcb/cbtool/blob/master/configs/cloud_definitions.txt) and will create a new file `~/cbtool/configs/<USERNAME>_cloud_definitions.txt`.
+
+The `cloud model` (i.e., which [Cloud Adapter Identifier](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds) is specified by the variable `CB_STARTUP_CLOUD`. Cloud-agnostic parameters are expressed in the form `CB_<SECTION>_NAME` (e.g., `CB_METRICSTORE_DATABASE=metrics`). Cloud-specific parameters are expressed in the form `CB_<OBJECT NAME>_<CLOUD MODEL>_<ATTRIBUTE>` (e.g., `CB_VMC_DEFAULTS_PLM_DISCOVER_HOSTS=True`)
+
+Here follows an illustrative example: ```export CB_STARTUP_CLOUD=MYPDM; export CB_CLOUD_RENAME=TESTDOCKERCLOUD; export CB_PDM_ACCESS=172.17.0.1; ~/cbtool/configs/build_cloud_config_file_from_env.sh`
+
+[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#sq)
+
+***
+
+**SQ9**: <a name="sq9"/>Can I execute the CBTOOL Orchestrator as a Docker container?
+
+SA9: Yes, you can. First of all, the configuration of the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) can be done via environment variables, exactly as explained in the [previous question](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq9). Once all environment variables are properly set, you can do ```cd cbtool; ./cbdocker --help```. Some relevant command line options:
+
+  * `cbdocker`    : attach a cloud and leaves the container running in background
+  * `cbdocker -d` : attach a cloud leaves it a CB's prompt (interactive)
+  * `cbdocker -k` : kill currently running docker
+  * `cbdocker -e` bash : start the container interactively and drop to a bash prompt.
+
+**IMPORTANT**: This is a self-contained "fat" docker, running copies of all CBTOOL [stores](https://github.com/ibmcb/cbtool/wiki/DOC:-Detailed-Architecture) processes (e.g., Redis and MongoDB). While this can be used for small-scale experiments (few hundreds of VMs), larger ones (e.g., tens of thousands of VMs) might require dedicated nodes just for the stores, given the [resource requirements](https://github.com/ibmcb/cbtool/wiki/FAQ-S#sq4). You might be willing to consider at least a dedicated node for all CBTOOL stores, as explained [here](https://github.com/ibmcb/cbtool/wiki/FAQ-S#sq3)
+
+[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#sq)
