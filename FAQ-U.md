@@ -248,6 +248,8 @@ It is expected that the script return a zero exit code. Fail to do so will cause
 
 The possible values for `staging` are `execute_provision_originated`,
 `execute_provision_started`, `execute_provision_complete`, `execute_deprovision_finished`. For _VApps_ an additional possibility is the `all_vms_booted`, to indicate a script which has to be execute after all _VMs_ which forms a whole _AI_ are ready, but the application/workload configuration/startup hasn't started yet.
+
+An [illustrative example](https://github.com/ibmcb/cbtool/wiki/FAQ-CS#csoskq3) of the use of this functionality is available on the "OpenStack-specific" section of this FAQ.
  
 **IMPORTANT** : keep in mind that these parameters (`execute_script_name` and `staging`) can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter vm_defaults <parameter> <value>``` or by dynamically overriding the parameters during an ```vmattach``` or ```aiattach``` CLI/API call).
 
