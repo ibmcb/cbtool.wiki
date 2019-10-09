@@ -2,17 +2,17 @@
 
 **WQ1**: <a name="wq1"/>I see that CBTOOL can run a variety of different benchmarks/workloads. Will CBTOOL install these applications (e.g., Hadoop, MySQL, DB2, WebSphere) on the VMs automatically for me?
 
-WA1: No. CBTOOL assumes that the application binaries are already installed on the image. It will configure and start the applications automatically (as explained [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Virtual-Application-Deployment)) but you will have to perform the initial install. Some (but not all) workloads do have an automated installer, which can be invoked with ```~/cbtool/install --wks <workload type>```. Not however, that you still have to: 
+WA1: Yes, CBTOOL can automatically install all the requirements directly in an unconfigured image during deployment. While this is technically possible, we *strongly* recommend you create the images using the method described described [here](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Creating-images-for-additional-Virtual-Application-types). While this is technically possible, it comes with significant drawbacks.
 
-a) boot a VM
+  * First of all, it is important to keep in mind that deploying relying on CB to install all the workload requirements directly on top of an unconfigured image will add a significant additional time for the completion of the deployment: on the more complex workloads, we are talking about tens of minutes to up to an hour.
+  * Second, this requires every booted instance to have internet access, given the need to install packages from official `apt`, `yum`, `pip` and `docker` repositories.
+  * Third, any failure to install a particular dependency on any image will cause the whole deployment to fail. Therefore, simple transient network failures while attempting to access an external package repository can cause a multi-_VM_ deployment to fail.
 
-b) run the installer
+For these reasons, we *strongly* advise you to build the required images beforehand, using any of the methods discussed in this [howto](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Creating-images-for-additional-Virtual-Application-types). With this disclaimer, we proceed to explain how to use the "_Virtual Application_ dynamic build" feature. There are two main ways of deploying all the dependencies on top of the image:
 
-c) run ```~/cbtool/scripts/common/cb_prepare_for_capture.sh```
+a) Directly: a new _AI_ that is attached with a command like ```aiattach build:<IMAGE IDENTIFIER FOR AN UNCONFIGURED IMAGE>:<Virtual Application Type>``` (e.g. `aiattach build:bionic-server-cloudimg-amd64.img:iperf`). In case of the API, just add change the _Virtual Application Type_ parameter on the call (e.g., ```api.appattach(<CLOUDNAME>, "build:<IMAGE IDENTIFIER FOR AN UNCONFIGURED IMAGE>:<VIRTUAL APPLICATION TYPE>```). During the initial _VApp_ attachment, CB will attempt to run, for each instance, the automated installer script (i.e., `~/cloudbench/pre_install.sh; ~/cloudbench/install --role workload --wks <Virtual Application type> ... && ~/cloudbench/scripts/common/cb_post_boot.sh```) on each instance.
 
-d) capture the VM
-
-e) add the VM back into the ```[VM_TEMPLATES]``` section of your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2).
+b) "Nested" Docker images:
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#wq)
 
