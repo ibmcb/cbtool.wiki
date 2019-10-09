@@ -12,7 +12,7 @@ For these reasons, we *strongly* advise you to build the required images beforeh
 
 a) Directly: a new _AI_ that is attached with a command like ```aiattach build:<IMAGE IDENTIFIER FOR AN UNCONFIGURED IMAGE>:<Virtual Application Type>``` (e.g. `aiattach build:bionic-server-cloudimg-amd64.img:iperf`). In case of the API, just add change the _Virtual Application Type_ parameter on the call (e.g., ```api.appattach(<CLOUDNAME>, "build:<IMAGE IDENTIFIER FOR AN UNCONFIGURED IMAGE>:<VIRTUAL APPLICATION TYPE>```). During the initial _VApp_ attachment, CB will attempt to run, for each instance, the automated installer script (i.e., `~/cloudbench/pre_install.sh; ~/cloudbench/install --role workload --wks <Virtual Application type> ... && ~/cloudbench/scripts/common/cb_post_boot.sh```) on each instance.
 
-b) "Nested" Docker images:
+b) "Nested" Docker images: TBD
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#wq)
 
