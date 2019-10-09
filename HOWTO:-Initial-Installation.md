@@ -1,5 +1,5 @@
 ## Option A: Automated installer. 
-- Tested on Ubuntu 16.04, Ubuntu 14.04, RHEL 7.1 and CentOS 7.1:
+- Tested on Ubuntu 18.04, and CentOS 7.2:
 
 #### STEP 1 - Clone the git repository (any user other than root):
 ```git clone https://github.com/ibmcb/cbtool.git``` 
