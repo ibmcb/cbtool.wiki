@@ -72,7 +72,7 @@ An illustrative example of a situation where these two different networks can be
 
 ***
 
-**UQ8**: <a name="uq8"/>Does CBTOOL supports `cloud-init`?
+**UQ8**: <a name="uq8"/>Does CBTOOL support `cloud-init`?
 
 UA8:Yes. The first versions of CBTOOL ignored the use of `cloud-init` due to its lack of maturity, but given its current status a "de-facto" standard in cloud, it is currently fully supported. A list of Cloud Adapters with support for this feature can be found [here](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds). CBTOOL will implicitly use `cloud-init` for the following:
 
