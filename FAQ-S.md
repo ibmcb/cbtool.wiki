@@ -121,7 +121,7 @@ SA7: Yes, CB has tooling which allows the creation of Docker and KVM/QEMU (QCOW2
 
 ***
 
-**SQ8**: <a name="sq8"/>Is it possible to programmatically/automatically create a [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2)?
+**SQ8**: <a name="sq8"/>Is it possible to programmatically/automatically create a [private cloud configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2)?
 
 SA8: Yes, it is. Basically, you can define environment variables (all starting with `CB_`) and then invoke the script `~/cbtool/configs/build_cloud_config_file_from_env.sh`. This script will use the ["vanilla" cloud configuration file](https://github.com/ibmcb/cbtool/blob/master/configs/cloud_definitions.txt) and will create a new file `~/cbtool/configs/<USERNAME>_cloud_definitions.txt`.
 
