@@ -102,7 +102,7 @@ This will instruct CB to create (and attach) a 10 GB Virtual Volume for each VM 
 
 ***
 
-**WQ8**: <a name="wq8"/> Can I deploy a VM to act as load balancer between two application tiers in a given _Virtual Application_ instance?
+**WQ8**: <a name="wq8"/> Can I deploy a VM to act as "load balancer" between two application tiers in a given _Virtual Application_ instance?
 
 WA8: Yes, but only for _Virtual Application_ types where the inclusion of a "Load Balancer" instance is applicable. First, check if the parameter ```load_balancer_supported``` is ```True``` for the considered _VApp_ type, through the use of the command ```typeshow```. 
 
@@ -145,3 +145,9 @@ WA9: Those are the [Application Performance Metric](https://github.com/ibmcb/cbt
   * `app_jitter`
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#wq)
+
+***
+
+**WQ10**: <a name="wq10"/>Can I deploy multiple "load generator" _VMs_ into a single _Virtual Application_?
+
+WA10: Yes
