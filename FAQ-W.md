@@ -10,7 +10,7 @@ WA1: Yes, CBTOOL can automatically install all the requirements directly in an u
 
 For these reasons, we *strongly* advise you to build the required images beforehand, using any of the methods discussed in this [howto](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Creating-images-for-additional-Virtual-Application-types). With this disclaimer, we proceed to explain how to use the "_Virtual Application_ dynamic build" feature. There are two main ways of deploying all the dependencies on top of the image:
 
-a) Directly: a new _AI_ that is attached with a command like ```aiattach build:<IMAGE IDENTIFIER FOR AN UNCONFIGURED IMAGE>:<Virtual Application Type>``` (e.g. `aiattach build:bionic-server-cloudimg-amd64.img:iperf`). In case of the API, just add change the _Virtual Application Type_ parameter on the call (e.g., ```api.appattach(<CLOUDNAME>, "build:<IMAGE IDENTIFIER FOR AN UNCONFIGURED IMAGE>:<VIRTUAL APPLICATION TYPE>```). During the initial _VApp_ attachment, CB will attempt to run, for each instance, the automated installer script (i.e., `~/cloudbench/pre_install.sh; ~/cloudbench/install --role workload --wks <Virtual Application type> ... && ~/cloudbench/scripts/common/cb_post_boot.sh```) on each instance.
+a) Directly: a new _AI_ that is attached with a CB CLI command like ```aiattach build:<IMAGE IDENTIFIER FOR AN UNCONFIGURED IMAGE>:<Virtual Application Type>``` (e.g. `aiattach build:bionic-server-cloudimg-amd64.img:iperf`). In case of the API, just add change the _Virtual Application Type_ parameter on the call (e.g., ```api.appattach(<CLOUDNAME>, "build:<IMAGE IDENTIFIER FOR AN UNCONFIGURED IMAGE>:<VIRTUAL APPLICATION TYPE>```). During the initial _VApp_ attachment, CB will attempt to run, for each instance, the automated installer script (i.e., `~/cloudbench/pre_install.sh; ~/cloudbench/install --role workload --wks <Virtual Application type> ... && ~/cloudbench/scripts/common/cb_post_boot.sh```) on each instance.
 
 b) "Nested" Docker images: TBD
 
@@ -28,7 +28,7 @@ WQ2: Yes. On the CLI, just type ```aiattach <vapp type> async=N``` (where N is t
 
 **WQ3**: <a name="wq3"/>Can I use CBTOOL to just deploy a _Virtual Application_, without generating load after it is started?
 
-WQ3: Yes. On the CLI, just type ```cldalter ai_defaults dont_start_load_manager=true```. After this, any VApp deployed with ```aiattach (vapp type)``` will just be deployed, without generating any application load.
+WQ3: Yes. On the CLI, just type ```appnoload```. After this, any _VApp_ deployed with ```aiattach (vapp type)``` will just be deployed, without generating any application load. In order to resume deploying _VApps_ with load generation (this will *not* affect the already deployed _Application Instances_), just issue ```appload``` on the CLI.
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#wq)
 
@@ -105,15 +105,21 @@ This will instruct CB to create (and attach) a 10 GB Virtual Volume for each VM 
 **WQ8**: <a name="wq8"/> Can I deploy a VM to act as load balancer between two application tiers in a given _Virtual Application_ instance?
 
 WA8: Yes, but only for _Virtual Application_ types where the inclusion of a "Load Balancer" instance is applicable. First, check if the parameter ```load_balancer_supported``` is ```True``` for the considered _VApp_ type, through the use of the command ```typeshow```. 
-For instance ```typeshow open_daytrader``` will show that this _VApp_ type does support a load balancer instance. In this is the case, just add a section to you [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
+
+For instance ```typeshow open_daytrader``` will show that this _VApp_ type does support a load balancer instance. In this is the case, you have, as usual three options to change it, a discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4)
+
+a) just add a section to you [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
 
 ```
 [AI_TEMPLATES : OPEN_DAYTRADER]
 LOAD_BALANCER = $True
 ```
 
-**IMPORTANT** : keep in mind that this parameter can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```typealter <vapp type> <parameter> <value>``` or by dynamically overriding the parameters during an ```aiattach``` CLI/API call).
+b) CB CLI command: ```aiattach open_daytrader load_balancer=true```
 
+c) API call : ``api.appattach(<CLOUDNAME>, "open_daytrader", temp_attr_list = "load_balancer=true"```)
+
+[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#cq)
 ***
 
 **WQ9**: <a name="wq9"/>What are the multiple `app` columns that I see on the generated csv files (`VM_runtime_app_<experiment id>.csv`) or on the Web GUI (`Application Performance` tab on `Dashboard`?
