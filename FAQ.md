@@ -28,7 +28,7 @@ SQ6. [I want to run the CBTOOL orchestrator node outside the cloud/I want to run
 
 SQ7. [Are there any tools available to help with the building of images containing all the requirements for different _Virtua Application_ types](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq7)
 
-SQ8. [Is it possible to programmatically/automatically create a [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2)](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq8)
+SQ8. [Is it possible to programmatically/automatically create a private cloud configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq8)
 
 SQ9. [Can I execute the CBTOOL Orchestrator as a Docker container?](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq9)
 
