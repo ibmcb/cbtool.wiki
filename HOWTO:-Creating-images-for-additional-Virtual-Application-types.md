@@ -2,7 +2,7 @@
 
 Before fully making use of CB, you will have to create images for all other _Virtual Application_ types. While we provide a method for the automatic creation of all images, unfortunately some packages and binaries (e.g., coremark, parboil) simply cannot be automatically downloaded, due to licensing restrictions.
 
-### 1. Download all third party requirements
+### 1. <a name="cis1"/> Download all third party requirements
 
    Go to ```cbtool/3rd_party/workload/``` and open the ```manually_download_files.txt```. Follow the instructions there to download all requested files, and in the end you should have this directory populated with a series of .tar, .tgz, .deb and .rpm files (again, this procedure is required only for files that cannot be automatically downloaded).  
 
