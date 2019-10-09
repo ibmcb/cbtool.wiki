@@ -127,7 +127,7 @@ SA8: Yes, it is. Basically, you can define environment variables (all starting w
 
 The `cloud model` (i.e., which [Cloud Adapter Identifier](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds) is specified by the variable `CB_STARTUP_CLOUD`. Cloud-agnostic parameters are expressed in the form `CB_<SECTION>_NAME` (e.g., `CB_METRICSTORE_DATABASE=metrics`). Cloud-specific parameters are expressed in the form `CB_<OBJECT NAME>_<CLOUD MODEL>_<ATTRIBUTE>` (e.g., `CB_VMC_DEFAULTS_PLM_DISCOVER_HOSTS=True`)
 
-Here follows an illustrative example: ```export CB_STARTUP_CLOUD=MYPDM; export CB_CLOUD_RENAME=TESTDOCKERCLOUD; export CB_PDM_ACCESS=172.17.0.1; ~/cbtool/configs/build_cloud_config_file_from_env.sh`
+Here follows an illustrative example: ```export CB_STARTUP_CLOUD=MYPDM; export CB_CLOUD_RENAME=TESTDOCKERCLOUD; export CB_PDM_ACCESS=172.17.0.1; ~/cbtool/configs/build_cloud_config_file_from_env.sh```
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#sq)
 
