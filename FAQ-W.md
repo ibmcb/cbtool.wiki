@@ -117,7 +117,7 @@ LOAD_BALANCER = $True
 
 b) CB CLI command: ```aiattach open_daytrader load_balancer=true```
 
-c) API call : ``api.appattach(<CLOUDNAME>, "open_daytrader", temp_attr_list = "load_balancer=true"```)
+c) API call : ```api.appattach(<CLOUDNAME>, "open_daytrader", temp_attr_list = "load_balancer=true"```)
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#cq)
 ***
