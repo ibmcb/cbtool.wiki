@@ -109,6 +109,8 @@ WQ8. [Can I deploy a VM to act as load balancer between two application tiers in
 
 WQ9. [What are the multiple `app` columns that I see on the generated csv files (`VM_runtime_app_<experiment id>.csv`) or on the Web GUI (`Application Performance` tab on `Dashboard`?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq9)
 
+WQ10. [Can I deploy multiple "load generator" _VMs_ into a single _Virtual Application_?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq10)
+
 ## Cloud-Specific
 
 ### OpenStack <a name="csoskq"/>
