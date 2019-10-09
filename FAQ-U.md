@@ -239,11 +239,17 @@ UA20: These attributes, specified under the section ```[VM_DEFAULTS : <MODEL>_CL
 
 ***
 
-**UQ21**: <a name="uq21"/>Can CBTOOL execute generic action before/during/after deploying _VMs_ or _VApps_ ?
+**UQ21**: <a name="uq21"/>Can CBTOOL execute generic actions before/during/after deploying _VMs_ or _VApps_ ?
 
-UA21: TBD
+UA21: Yes, CBTOOL can execute generic scripts at multiple points during the deployment of _VMs_ or _Virtual Applications_. The name of the script to be executed is specified by the attribute (applicable to both individual _VMs_ or whole _AIs_) `execute_script_name`. This script is invoked with a single paramater: the name of a json file (name after the object's UUID under `/tmp`) containing a dump of the object's (i.e., _VM_ or _VApp_) attributes (meaning that it is up to the script to parse the object for specific attribute values).
+The decision on the exact point in time where the script will be executed on is controlled by the (again, applicable to both individual _VMs_ or whole _AIs_) `staging`. So, if one wants to execute an script even before a VM is created (for instance one wants to create a new virtual network even before an instance is created), a CLI/API call such as `vmattach <VM ROLE> staging=execute_provision_originated` will trigger the execution of the script specified by `execute_script_name` very early in the deployment process.
 
-**IMPORTANT** : keep in mind that these parameters can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter vm_defaults <parameter> <value>``` or by dynamically overriding the parameters during an ```vmattach``` or ```aiattach``` CLI/API call).
+It is expected that the script return a zero exit code. Fail to do so will cause CBTOOL to abort the deployment of the _VM_ or _VApp_. It should be noted that these scripts **can** modify the CBTOOL object's attributes values. All that is required is that the scripts standard output to be in the format `<attribute>:<value>`, with multiple attributes comma-separated.
+
+The possible values for `staging` are `execute_provision_originated`,
+`execute_provision_started`, `execute_provision_complete`, `execute_deprovision_finished`. For _VApps_ an additional possibility is the `all_vms_booted`, to indicate a script which has to be execute after all _VMs_ which forms a whole _AI_ are ready, but the application/workload configuration/startup hasn't started yet.
+ 
+**IMPORTANT** : keep in mind that these parameters (`execute_script_name` and `staging`) can be changed in any of the 3 ways discussed [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) and [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4) (i.e., by changing the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), by issuing the CLI/API ```cldalter vm_defaults <parameter> <value>``` or by dynamically overriding the parameters during an ```vmattach``` or ```aiattach``` CLI/API call).
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
 
