@@ -183,11 +183,19 @@ Please note that a similar attribute pair exists for other configuration objects
 UA16: In CBTOOL specific operations, executed over specific objects, can be configured with different degrees of parallelism. For instance, to set the parallelism for operations against _Virtual Application_ instances, the following parameters can be set in your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) (here the default values for a generic cloud are shown)
 ...
 ```
+[VM_DEFAULTS]
+DETACH_PARALLELISM = 20
+RUNSTATE_PARALLELISM = 5
+
 [AI_DEFAULTS]
 ATTACH_PARALLELISM = 1
 DETACH_PARALLELISM = 20
 EXECUTE_PARALLELISM = 6
 RUNSTATE_PARALLELISM = 5
+
+[AIDRS_DEFAULTS]
+DETACH_PARALLELISM = 20
+DAEMON_PARALLELISM = 50 
 ```
 ...
 
