@@ -78,6 +78,9 @@ UQ20. [What are the attributes `IMAGE_PREFIX` and `IMAGE_SUFFIX`?](https://githu
 UQ21. [Can CBTOOL execute generic actions before/during/after deploying _VMs_ or _VApps_ ?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq21)
 
 UQ22. [How can I experiment with "fault injection" on a cloud?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq22)
+
+UQ23. [How can I access the GUI on a remote Orchestrator Node?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq23)
+
 ## Development <a name="dq"/>
 DQ1. [I want to add a new Cloud Adapter for CBTOOL, and I verified that this new Cloud Model is fully supported by LibCloud (https://libcloud.apache.org/). How should I proceed?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq1)
 
