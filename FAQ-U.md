@@ -262,3 +262,13 @@ An [illustrative example](https://github.com/ibmcb/cbtool/wiki/FAQ-CS#csoskq3) o
 UA22: TBD
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
+
+*** 
+
+**UQ23**: <a name="uq23"/> How can I access the GUI on a remote Orchestrator Node?
+
+UA23: A very common use case for CBTOOL - especially when experimenting on Public Clouds - is the establishment of an Orchestrator Node (ON) directly on a Region/Availability Zone. In this case, it is not uncommon that only method of access to the ON is via SSH. For this case, you can still access the [GUI](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment) with a simple SSH tunnel. Please keep in mind that the port where the GUI listens on is controlled by the attribute `PORT` under `[GUI_DEFAULTS]` (default is 8080), and the whole URL for the GUI is displayed during CBTOOL's startup.
+
+From you workstation just do: `ssh -L <GUI PORT>:localhost:<GUI PORT> <IP ORCHESTRATOR>`. After it connects, just point your workstation's browser to `http://127.0.0.1:<GUI PORT>`
+
+[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
