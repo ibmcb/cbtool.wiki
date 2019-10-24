@@ -279,4 +279,10 @@ UA23: A very common use case for CBTOOL - especially when experimenting on Publi
 
 From you workstation just do: `ssh -L <GUI PORT>:localhost:<GUI PORT> <IP ORCHESTRATOR>`. After it connects, just point your workstation's browser to `http://127.0.0.1:<GUI PORT>`
 
+*** 
+
+**UQ24**: <a name="uq24"/> How can I access the GUI on a remote Orchestrator Node?
+
+UA24: First obtain a list of currently deployed VM by issuing the command `vmlist` on the CLI. Once you selected a particular VM, exit the CLI (or just go to a separated terminal window), do `cd cbtool`, and issue the command `./cbssh <VM NUMBER>, where `<VM_NUMBER>` is in the format `vm_<X>`.
+
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
