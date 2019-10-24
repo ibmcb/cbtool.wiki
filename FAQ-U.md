@@ -281,8 +281,8 @@ From you workstation just do: `ssh -L <GUI PORT>:localhost:<GUI PORT> <IP ORCHES
 
 *** 
 
-**UQ24**: <a name="uq24"/> How can I access the GUI on a remote Orchestrator Node?
+**UQ24**: <a name="uq24"/> How can I SSH into a newly created Virtual Machine?
 
-UA24: First obtain a list of currently deployed VM by issuing the command `vmlist` on the CLI. Once you selected a particular VM, exit the CLI (or just go to a separated terminal window), do `cd cbtool`, and issue the command `./cbssh <VM NUMBER>, where `<VM_NUMBER>` is in the format `vm_<X>`.
+UA24: First obtain a list of currently deployed VM by issuing the command `vmlist` on the CLI. Once you selected a particular VM, exit the CLI (or just go to a separated terminal window), do `cd cbtool`, and issue the command `./cbssh <VM NUMBER>, where `<VM_NUMBER>` is in the format `vm_<number>`.
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
