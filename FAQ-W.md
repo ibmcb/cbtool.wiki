@@ -151,3 +151,9 @@ WA9: Those are the [Application Performance Metric](https://github.com/ibmcb/cbt
 **WQ10**: <a name="wq10"/>Can I deploy multiple "load generator" _VMs_ into a single _Virtual Application_?
 
 WA10: Yes
+
+***
+
+**WQ11**: <a name="wq10"/>Can I temporarily stop/suspend load generation on a a single _Virtual Application_?
+
+WA11: Yes, just change the `state` of _Virtual Application_ Instance, e.g., `statealter ai_1 stopped`. The _Load Manager_ process, running in all "load generator" _VMs_, will stop generating load (the application restart scripts are still executed every 5 seconds). In order to resume load, just do `statealter ai_1 attached`
