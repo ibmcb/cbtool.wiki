@@ -116,6 +116,8 @@ WQ9. [What are the multiple `app` columns that I see on the generated csv files 
 
 WQ10. [Can I deploy multiple "load generator" _VMs_ into a single _Virtual Application_?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq10)
 
+WQ11. [Can I temporarily stop/suspend load generation on a a single _Virtual Application_?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq11)
+
 ## Cloud-Specific
 
 ### OpenStack <a name="csoskq"/>
