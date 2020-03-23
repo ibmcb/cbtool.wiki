@@ -81,7 +81,9 @@ UQ22. [How can I experiment with "fault injection" on a cloud?](https://github.c
 
 UQ23. [How can I access the GUI on a remote Orchestrator Node?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq23)
 
-UQ24. [How can I SSH into a newly created _Virtual Machine_?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq24)
+UQ24. [How can I debug the (starting of the process which implements) the GUI?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq25)
+
+UQ25. [How can I SSH into a newly created _Virtual Machine_?](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq25)
 
 ## Development <a name="dq"/>
 DQ1. [I want to add a new Cloud Adapter for CBTOOL, and I verified that this new Cloud Model is fully supported by LibCloud (https://libcloud.apache.org/). How should I proceed?](https://github.com/ibmcb/cbtool/wiki/FAQ-D#wiki-dq1)
