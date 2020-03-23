@@ -37,13 +37,13 @@ Subscribe to our mailing list:
 
 11. Read our latest paper [IC2E 2013](http://dl.acm.org/citation.cfm?id=2497243).
 
-12. Try to get connected with the [Graphical Wizard](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Wizard-for-first-time-connection)
+12. Try administrating the tool with the [Graphical Environment](https://github.ibm.com/marcios/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
 
-13. Try administrating the tool with the [Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Using-the-Graphical-Environment)
+    1. Then try [monitoring your experiments with the Graphical Environment](https://github.ibm.com/marcios/cbtool/wiki/HOWTO:-Monitoring-with-the-Graphical-Environment)
 
-14. Then try [monitoring your experiments with the Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Monitoring-with-the-Graphical-Environment)
+    2. Try to [customize your dashboard monitoring data with filters in the Graphical Environment](https://github.ibm.com/marcios/cbtool/wiki/HOWTO:-Customize-Dashboard-Monitoring-in-the-Graphical-Environment)
 
-15. Try to [customize your dashboard monitoring data with filters in the Graphical Environment](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Customize-Dashboard-Monitoring-in-the-Graphical-Environment)
+    3. You can also try to use the [Graphical Wizard](https://github.ibm.com/marcios/cbtool/wiki/HOWTO:-Using-the-Wizard-for-first-time-connection) for a first-time connection.
 
 16. Read the [Frequently Asked Questions](https://github.com/ibmcb/cbtool/wiki/FAQ)
 
@@ -55,7 +55,7 @@ Each individual application can have a specific load profile using probability d
 - Collects application and system (OS) performance data from hosts and guests in real time.
 - It is designed from the ground up to be highly scalable and parallel.
 
-## [Supported Clouds](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds):
+## <a name="adapters">[Supported Clouds](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds):
 
 1. Amazon EC2
 2. OpenStack (and RackSpace)
@@ -64,15 +64,64 @@ Each individual application can have a specific load profile using probability d
 5. Docker/Swarm
 6. LXD/LXC
 7. Kubernetes
-8. Libvirt+KVM or Libvirt+XEN (soon)
-9. VMWare vCloud
-10. CloudStack
+8. Libvirt+KVM
+9. VMWare vCloud (NOT actively maintained)
+10. CloudStack (NOT actively maintained)
 11. SoftLayer
 
-## [Supported Workloads](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications)
+Want to add support for a new Cloud? Take a look at our [Frequently Asked Questions](https://github.com/ibmcb/cbtool/wiki/FAQ#development-)
 
-To get the most current list, start CBTOOL and type ```typelist``` on the CLI. To get more information about a given workload, ```typeshow <workload name>```.
+## <a name="workloads">[Supported Workloads](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications)
 
+To get the most current list, start CBTOOL and type ```typelist``` on the CLI. To get more information about a given workload, ```typeshow <workload name>```:
+
+```
+(MYCLOUD) typelist
+AIs with the following types can be attached to to this experiment (Cloud MYSIMCLOUD) :
+
+synthetic:
+  bonnie (default, full)
+  btest (default)
+  coremark (default)
+  ddgen (default)
+  filebench (fileserver, oltp_noism, varmail, videoserver, webproxy)
+  fio (default)
+  iperf (tcp, udp)
+  mlg (default)
+  netperf (tcp_stream, tcp_maerts, udp_stream, tcp_rr, tcp_cc, tcp_crr, udp_rr)
+  nuttcp (tcp, udp)
+  postmark (default)
+  unixbench (arithmetic, dhrystone, whetstone, load, misc, speed, oldsystem, system, fs, shell, index)
+  xping (icmp)
+
+application-stress:
+  memtier (default)
+  oldisim (default)
+  wrk (default)
+
+scientific:
+  hpcc (default)
+  linpack (default)
+  multichase (simple, work:N, t0-2, nta, movdqa, mvntdqa, parallel2-10, critword:N, critword2:N)
+  parboil (histo, bfs, stencil, mri-q, mri-gridding, lbm, tpacf, sad, spmv, sgemm, cutcp)
+  scimark (default)
+
+transactional:
+  cassandra_ycsb (workloada, workloadb, workloadc, workloadd, workloade, workloadf)
+  ibm_daytrader (default)
+  mongo_ycsb (workloada, workloadb, workloadc, workloadd, workloade, workloadf)
+  open_daytrader (default)
+  redis_ycsb (workloada, workloadb, workloadc, workloadd, workloade, workloadf)
+  specjbb (preset, hbir)
+  sysbench (simple, complex, nontrx, sp)
+
+data-centric:
+  giraph (pagerank, topkpagerank)
+  hadoop (sort, wordcount, terasort, dfsioe, nutchindexing, pagerank, bayes, kmeans, hivebench)
+
+fake:
+  nullworkload (default)
+```
 Contacts:
 
 Marcio Silva marcios@us.ibm.com
