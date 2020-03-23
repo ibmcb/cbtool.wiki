@@ -281,8 +281,28 @@ From you workstation just do: `ssh -L <GUI PORT>:localhost:<GUI PORT> <IP ORCHES
 
 *** 
 
-**UQ24**: <a name="uq24"/> How can I SSH into a newly created Virtual Machine?
+**UQ24**: <a name="uq24"/> How can I debug the (starting of the process which implements) the GUI?
 
-UA24: First obtain a list of currently deployed VM by issuing the command `vmlist` on the CLI. Once you selected a particular VM, exit the CLI (or just go to a separated terminal window), do `cd cbtool`, and issue the command `./cbssh <VM NUMBER>`, where `<VM_NUMBER>` is in the format `vm_<x>`.
+UA24: Whenever CB CLI is invoked (i.e., simply typing `~/cbtool/cb`, even without `--soft_reset` or `--hard-reset`), a message will be printed out indicating the PID of the process which implements both the CB GUI and CB API. Example:
+
+```
+Checking for a running API service daemon.....API Service daemon was successfully started. The process id is ['72579'] (http://192.168.122.1:7070).
+Checking for a running GUI service daemon.....GUI Service daemon was successfully started. The process id is ['72645', '72646'], listening on port 8080. Full url is "http://192.168.122.1:8080".
+```
+
+It is important to note that the GUI process runs inside a [`screen`](https://www.gnu.org/software/screen/) virtual terminal, named `cbgui<USERNAME>`. During the initial start of CB (i.e. when CB was invoked with the options `--soft_reset` or `--hard_reset`) a small helper script, named `/tmp/restart_cb_gui_<USERNAME>` was created. In ordem to restart the GUI in debug mode just do:
+
+1) `sed -i 's/sudo pgrep/pgrep/g' /tmp/restart_cb_gui_<USERNAME>` (there is a small bug on the generation of this script, which will be fixed soon)
+2) `/tmp/restart_cb_gui_<USERNAME> debug` (you might have to execute it twice)
+3) Leave the process running in foreground and make sure you can now access the GUI
+4) Once the normal operation, you can restart the process inside the `screen` session, with `/tmp/restart_cb_gui_<USERNAME>`
+
+[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
+
+*** 
+
+**UQ25**: <a name="uq25"/> How can I SSH into a newly created Virtual Machine?
+
+UA25: First obtain a list of currently deployed VM by issuing the command `vmlist` on the CLI. Once you selected a particular VM, exit the CLI (or just go to a separated terminal window), do `cd cbtool`, and issue the command `./cbssh <VM NUMBER>`, where `<VM_NUMBER>` is in the format `vm_<x>`.
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
