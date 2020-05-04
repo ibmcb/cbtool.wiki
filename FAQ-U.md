@@ -128,7 +128,7 @@ UA12: This can be accomplished in three ways:
  
 Example:
 ```
-[VM_TEMPLATES : OSK_CLOUDCONFIG]
+[VM_TEMPLATES]
 CASSANDRA = size:m1.medium, imageid1:cb_speccloud_cassandra_2111, login:cbuser
 SEED = size:m1.medium, imageid1:cb_speccloud_cassandra_2111, login:cbuser
 ```
