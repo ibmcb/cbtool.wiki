@@ -67,13 +67,13 @@
       Normally, this is simply a triple \<user\>-\<password\>-\<tenant\> (e.g., admin-temp4now-admin). 
       **If HTTPS access is required**, then the parameter should be \<user\>-\<password\>-\<tenant\>-\<cacert\> (path to certificate) instead of simply \<user\>-\<password\>-\<tenant\> (e.g., OSK_CREDENTIALS = admin-abcdef-admin-/etc/openstack/openstack.crt).
 
-   c) The name of an already existing security group, obtained with ```nova secgroup-list``` (OSK_SECURITY_GROUPS)
+   c) The name of an already existing security group, obtained with ```openstack security group list``` (OSK_SECURITY_GROUPS)
 
    d) The name of an already existing Region (usually, just "RegionOne" OSK_INITIAL_VMCS
 
-   e) The name of user already existing on the VM images that CBTOOL will use to login on these (OSK_LOGIN)
+   e) The name of an user that CBTOOL will use to login on these (OSK_LOGIN). In case of OpenStack, if the user account does not exist already on the instance at boot time, it will be created by `cloud-init`
 
-   f) The name of an already existing network, obtained with the command ```nova network-list``` (OSK_NETNAME).
+   f) The name of an already existing network, obtained with the command ```openstack network list``` (OSK_NETNAME).
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
