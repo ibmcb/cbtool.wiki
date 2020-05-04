@@ -57,6 +57,8 @@
 ### <a name="osk"/>Openstack
 * The CBTOOL Orchestrator Node (ON) is supposed to have network access to both the nova API endpoints and to the instantiated VMs (once created), through their fixed IP addresses.
 
+* Currently, we are transitioning from a "native" cloud adapter for OpenStack (OSK) to a "Libcloud"-based one (OS). For now, we recommend the use of the native adapter. More information on the [FAQ](https://github.com/ibmcb/cbtool/wiki/FAQ-CS#wiki-csoskq7)
+
 * Pieces of information needed for your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2):
 
    a) IP address for the nova API endpoint (OSK_ACCESS) **If the URL is reachable through a hostname that contains dashes (-), please replace those with the word \_dash_**. 
@@ -75,6 +77,32 @@
 
    f) The name of an already existing network, obtained with the command ```openstack network list``` (OSK_NETNAME).
 
+**IMPORTANT** It is also possible for an user to just leverage an already functional "credentials file" (e.g., `stacker` for OpenStack. In this case, `a)` (OSK_ACCESS) and `b)` (OSK_CREDENTIALS) become much simpler. Here follows an example:
+
+```
+stack@osk4cbvm1:~$ cat ~/.stackrc
+export OS_TENANT_NAME=demo
+export OS_USERNAME=demo
+export OS_PASSWORD=temp4now
+export OS_AUTH_URL=http://100.100.0.10/identity/v3
+export OS_NO_CACHE=1
+export OS_REGION_NAME=RegionOne
+export OS_USER_DOMAIN_NAME=Default
+export OS_PROJECT_DOMAIN_ID=default
+export OS_INTERFACE=public
+```
+And then on the [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) the user simply specifies 
+```
+[USER-DEFINED : CLOUDOPTION_MYOSK]
+OSK_ACCESS=~/.stackrc
+OSK_CREDENTIALS=AUTO
+OSK_INITIAL_VMCS = <same as above>
+OSK_SECURITY_GROUPS = <same as above>
+OSK_NETNAME = <same as above>
+OSK_SSH_KEY_NAME = <same as above>
+OSK_KEY_NAME = <same as above>
+OSK_LOGIN = <same as above>
+```
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
 ***
