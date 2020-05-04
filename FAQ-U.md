@@ -122,9 +122,9 @@ UA11: Just use the ```stats``` command, and look for the counters under the "---
 
 **UQ12**: <a name="uq12"/> I have a VM image that was configured to run a certain application with a username different than the username that is indicated on the VM role template. Is there a way for me to specify a per-_Virtual Application_-type login for each VM "role"?
 
-UA12: This can be accomplished in three ways:
+UA12: Any role-specific parameter can be changed from the default (size, imageid) or added (e.g., an image-specific `login`) in multiple different ways:
 
-1) Just re-define the VM role attributes directly on your private [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), on the `[VM_TEMPLATES]` _Configuration (Global) Object_, just as described [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3)
+1) Just re-define the VM role attributes directly on your private [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), on the `[VM_TEMPLATES]` _Configuration (Global) Object_, just as described [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3), **adding** the parameter `login`
  
 Example:
 ```
