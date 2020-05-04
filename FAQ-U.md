@@ -124,13 +124,13 @@ UA11: Just use the ```stats``` command, and look for the counters under the "---
 
 UA12: This can be accomplished in three ways:
 
-1) Just re-define the VM role attributes directly on your private [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), on the "VM_TEMPLATES" _Configuration (Global) Object_, just as described [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3)
+1) Just re-define the VM role attributes directly on your private [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2), on the `[VM_TEMPLATES]` _Configuration (Global) Object_, just as described [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3)
  
 Example:
 ```
 [VM_TEMPLATES]
-CASSANDRA = size:m1.medium, imageid1:cb_speccloud_cassandra_2111, login:cbuser
-SEED = size:m1.medium, imageid1:cb_speccloud_cassandra_2111, login:cbuser
+CASSANDRA = size:04-16384, imageid1:cb_speccloud_cassandra_2111, login:cbuser
+SEED = size:04-16384, imageid1:cb_speccloud_cassandra_2111, login:cbuser
 ```
 
 2) Just use the ```typealter``` command to specify a different login for each VM "role" on your _Virtual Application_. Also described in further detail [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) 
