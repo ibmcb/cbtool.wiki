@@ -10,7 +10,7 @@
 
    c) Location info (e.g., Region or Availability Zone)
 
-   d) The name or identifier for at least one base (unconfigured) Ubuntu or RHEL/Centos/Fedora image to be used later for the creation of the workloads (e.g., "ami-a9d276c9" on EC2's "us-west-2" or "ubuntu-1604-xenial-v20161221" on Google Compute Engine"). Please take note of the username that should be used to connected to this image.
+   d) The name or identifier for at least one base (unconfigured) Ubuntu or RHEL/Centos/Fedora image to be used later for the creation of the workloads (e.g., "ami-a9d276c9" on EC2's "us-west-2" or "ubuntu-1604-xenial-v20161221" on Google Compute Engine"). A good example on how to "override" the default parameters for "roles" (such as imageid) directly on your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2) can be seen [here](https://github.com/ibmcb/cbtool/wiki/FAQ-U#wiki-uq12)
 
 ## Cloud-specific info:
 
