@@ -108,6 +108,10 @@ CSOSKA6: Not at the moment. Working on it.
 
 ***
 
+**CSOKQ7**: <a name="csoskq7"/> Why there are two different cloud adapters for Openstack in cbtool?
+
+CSOSKA7: We started slowly "porting" our "native" [Cloud Adapters](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Clouds) to [Libcloud](https://libcloud.apache.org)-based ones, in order to reduce our code maintenance requirements. This is particularly true for the "native OpenStack" cloud adapter, which had to be changed several times in order to keep compatibility with the different versions of OpenStack. While the transition is not fully complete, we keep the two adapters for OpenStack, the "native" (identified by the "cloud model" OSK) and the "Libcloud" (identified by the "cloud model" OS) active and tested.  
+
 ### Docker/Swarm (Parallel Docker Manager - PDM)
 
 **CSPDMQ1**: <a name="cspdmq1"/> My Docker/Swarm cluster is configured in such a way that each newly created Docker instance gets an IP address that is directly reachable by nodes outside the cluster. I have no need to make the instance reachable through a port (by default, port 22 on the instance) exposed on the host. How can I tell CBTOOL to stop exposing the ports?
