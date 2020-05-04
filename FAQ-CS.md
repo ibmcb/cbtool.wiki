@@ -14,7 +14,7 @@ The OpenStack (OSK) section of your configuration file should look like this:
 ```
 [USER-DEFINED : CLOUDOPTION_TESTOPENSTACK ]
 OSK_ACCESS = https://identity.api.rackspacecloud.com/v2.0/
-OSK_CREDENTIALS = ```YOUR_RACKSPACE_USER```-```YOUR_RACKSPACE_API_KEY```-```YOUR_RACKSPACE_USER```
+OSK_CREDENTIALS = <YOUR_RACKSPACE_USER>-<YOUR_RACKSPACE_API_KEY>-<YOUR_RACKSPACE_USER>
 OSK_SECURITY_GROUPS = default
 OSK_INITIAL_VMCS = DFW:sut
 OSK_LOGIN = cbuser
@@ -102,7 +102,7 @@ USE_NEUTRONCLIENT = $False
 
 **CSOSKQ6**: <a name="csoskq6"/> Do you support Keystone V3?
 
-CSOSKA6: Not at the moment. Working on it.
+CSOSKA6: It is supported since commit id 6bc23dbd1f208ae4659b5d70ef1cae31f3381bcf (Oct 3rd 2017)
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#csoskq)
 
