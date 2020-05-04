@@ -41,7 +41,7 @@
       
    d) EC2 Region, being the default us-east-1 (EC2_INITIAL_VMCS)
 
-   e) The name of user already existing on the VM images that CBTOOL will use to login on these (EC2_LOGIN)
+   e) The name of an user that CBTOOL will use to login on these (EC2_LOGIN). In case of EC2, if the user account does not exist already on the instance at boot time, it will be created by `cloud-init`
 
 * **IMPORTANT: On the most current version of the code, SSH key pairs are automatically created and managed by CBTOOL.** If you insist in using your own keys (** NOT RECOMMENDED **), then there are two additional parameters that will require changes:
 
@@ -95,7 +95,7 @@
       
    b) Google Compute Engine Region, the default being us-east1-b (GCE_INITIAL_VMCS)
 
-   e) The name of user already existing on the VM images that CBTOOL will use to login on these (GCE_LOGIN)
+   e)  The name of an user that CBTOOL will use to login on these (GCE_LOGIN). In case of GCE, if the user account does not exist already on the instance at boot time, it will be created by `cloud-init`
 
 #### NEXT STEP: Proceed to the section [Preparing a VM to be used with CBTOOL on a real cloud](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Preparing-a-VM-to-be-used-with-CBTOOL-on-a-real-cloud)
 
