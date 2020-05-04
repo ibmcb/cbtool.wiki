@@ -129,8 +129,8 @@ UA12: This can be accomplished in three ways:
 Example:
 ```
 [VM_TEMPLATES]
-CASSANDRA = size:04-16384, imageid1:cb_speccloud_cassandra_2111, login:cbuser
-SEED = size:04-16384, imageid1:cb_speccloud_cassandra_2111, login:cbuser
+CASSANDRA = size:04-16384, imageid1:cb_ycsb, login:cbuser
+SEED = size:04-16384, imageid1:cb_ycsb, login:cbuser
 ```
 
 2) Just use the ```typealter``` command to specify a different login for each VM "role" on your _Virtual Application_. Also described in further detail [here](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq3) 
