@@ -136,6 +136,8 @@ CSOKQ5. [I am running CBTOOL against an OpenStack cloud that does not have Cinde
 
 CSOKQ6. [Do you support Keystone V3?](https://github.com/ibmcb/cbtool/wiki/FAQ-CS#wiki-csoskq6)
 
+CSOKQ7. [Why there are two different cloud adapters for Openstack in cbtool?](https://github.com/ibmcb/cbtool/wiki/FAQ-CS#wiki-csoskq7)
+
 ### Docker/Swarm (Parallel Docker Manager - PDM) <a name="cspdmq"/>
 
 CSPDMQ1. [My Docker/Swarm cluster is configured in such a way that each newly created Docker instance gets an IP address that is directly reachable by nodes outside the cluster. I have no need to make the instance reachable through a port (by default, port 22 on the instance) exposed on the host. How can I tell CBTOOL to stop exposing the ports?](https://github.com/ibmcb/cbtool/wiki/FAQ-CS#wiki-cspdmq1)
