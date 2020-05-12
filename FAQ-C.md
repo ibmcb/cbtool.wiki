@@ -132,11 +132,9 @@ For instance, to deploy of _VApp_ of the ```open_daytrader``` type, with a load 
 
 **CQ5**: <a name="cq5"/>In the [USER-DEFINED] section of many clouds (e.g., OpenStack, Amazon EC2) there are two attributes relating to SSH keys (e.g., OSK_KEY_NAME and OSK_SSH_KEY_NAME for OpenStack). This seems confusing. What exactly are these?
 
-CA5: **UPDATE: CBTOOL can now automatically create SSH keys. A typical user will not have to deal with these complexities anymore.**
+CA5: Let's use OpenStack (OSK) as an example. The OSK_KEY_NAME is the cloud-specific name of the public key which will be injected on the image during an instance's boot (i.e., it is the parameter `<name>` on the command `openstack keypair create`). For instance, in OpenStack, the key is normally injected - via `cloud-init` - in ```/root/.ssh/authorized_keys```, allowing a user to login on a VM after the boot as root.
 
-Let's use OpenStack (OSK) as an example. The OSK_KEY_NAME is the name of the (public) key that will be "injected" on an image before it is booted. For instance, in OpenStack, the key is normally injected in ```/root/.ssh/authorized_keys```, allowing a user to login on a VM after the boot as root. This attribute refers to a key that is managed directly by the OpenStack cloud.
-
-On other hand, OSK_SSH_KEY_NAME is the name of the key used to login on a VM as the user (non-root) specified by OSK_LOGIN. This key will not (necessarily) be injected on the image. It is expected that the key and username specified by OSK_SSH_KEY_NAME and OSK_LOGIN are pre-defined on the VM. These attributes are not managed (or known at all) by the OpenStack cloud.
+On other hand, OSK_SSH_KEY_NAME is the name of the file that holds the private key used to login on a VM as the user (non-root) specified by OSK_LOGIN. CB leverages `cloud-init` to make sure that public portion of this SSH key (i.e., the filename with the `.pub` suffix) is injected both under `/root/.ssh/authorized_keys` and `/home/<OSK_LOGIN>/.ssh/authorized_keys`.
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#cq)
 
