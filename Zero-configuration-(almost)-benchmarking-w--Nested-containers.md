@@ -8,7 +8,7 @@ We do this, essentially, the same way a container-management system does: with D
 Advantages:
 1. You don't have to lift a finger for the workloads.
 2. Your base image becomes almost irrelevant and the workload should run on nearly any Linux distribution (knock on wood).
-3. You get more consistent application verions => You can pin the application version (Because it's docker)
+3. You get more consistent application versions => You can pin the application version (Because it's docker)
 
 Disadvantages:
 1. Startup times are MUCH longer. Because the entire docker image holding the workload has to get re-downloaded every single time. (You can work around this by snapshotting the VM, but that kind of defeats the whole point).
