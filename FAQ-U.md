@@ -306,3 +306,11 @@ It is important to note that the GUI process runs inside a [`screen`](https://ww
 UA25: First obtain a list of currently deployed VM by issuing the command `vmlist` on the CLI. Once you selected a particular VM, exit the CLI (or just go to a separated terminal window), do `cd cbtool`, and issue the command `./cbssh <VM NUMBER>`, where `<VM_NUMBER>` is in the format `vm_<x>`.
 
 [Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
+
+*** 
+
+**UQ26**: <a name="uq26"/> Can I skip the VM snapshots? Avoid preparing workload images?
+
+UA26: Yes: We have a (nearly) zero-configuration docker-based solution for you: [Are you impatient? Use our workloads instead.](https://github.com/ibmcb/cbtool/wiki/DOC:-Zero-configuration-(almost)-benchmarking-w--Nested-containers)
+
+[Back](https://github.com/ibmcb/cbtool/wiki/FAQ#uq)
