@@ -45,6 +45,8 @@ Once you've got that configuration in place, here is a running example on Digita
 
 As you can see above, we are booting a *vanilla* "18.04.3 (LTS) x64" virtual machine in the cloud.
 
+In the log message above, you should also see "**container: ubuntu_cb_nullworkload"**. This is the name of the container in the registry that will be pulled. So, if you're preparing your own registry, you want to either use the same naming scheme or override the name using the configuration file.
+
 Then finally, you should see messages in **/var/log/cloudbench/XXXX_remotescripts.log** to the effect of:
 
 ```
