@@ -168,4 +168,28 @@ As you can see above, the metric is refreshed approximately every minute. This i
 
 Now that you have time and date and metric key names, you can then use standard SQL techniques to cross-reference metrics between tables.
 
+## Quering API (management) metrics:
+
+You can also query information about interactions with cloud, for example. 
+
+Here is a list of available keys VM provisioning metric keys:
+
+```
+mysql> select JSON_KEYS(document) as 'Keys available' from management_VM_mrhines where expid = 'EXP-06-19-2020-03-18-35-AM-UTC' and uuid = 'EC0FE3FB-E43A-51A6-B0C4-8251547F2B6C' limit 1;
+| ["ai", "_id", "name", "role", "size", "type", "uuid", "abort", "aidrs", "expid", "model", "state", "tenant", "ai_name", "netname", "pattern", "cloud_ip", "comments", "imageid1", "obj_type", "vmc_name", "host_name", "aidrs_name", "cloud_name", "vmc_cloud_ip", "cloud_hostname", "last_known_state", "utc_offset_delta", "mgt_005_file_transfer", "application_start_on_vm", "mgt_004_network_acessible", "mgt_007_application_start", "instance_preparation_on_vm", "dostaging_005_get_size_time", "mgt_006_instance_preparation", "dostaging_004_get_sshkey_time", "dostaging_003_get_imageid_time", "dostaging_001_authenticate_time", "mgt_002_provisioning_request_sent", "dostaging_007_instance_active_time", "dostaging_006_instance_creation_time", "dostaging_008_instance_reachable_time", "mgt_003_provisioning_request_completed", "mgt_001_provisioning_request_originated", "dostaging_002_check_existing_instance_time"] |
+```
+
+Let's extract VM `mgt_004_network_acessible`, which is a typo, but it's been that way for many years, so we cannot change it. =)
+
+```
+mysql> select FROM_UNIXTIME(document->>'$.mgt_001_provisioning_request_originated') as "Time VM was created", (document->>'$.mgt_003_provisioning_request_completed' + document->>'$.mgt_004_network_acessible') as 'Time to SSH
++----------------------------+-------------------+
+| Time VM was created        | Time to SSH Ready |
++----------------------------+-------------------+
+| 2020-06-20 12:11:10.000000 |                92 |
+| 2020-06-20 12:11:10.000000 |                92 |
++----------------------------+-------------------+
+```
+There are, of course, many other metrics above, such as metrics for when the VM was *removed*, how long it took the application to start, and so forth.
+
 Good luck!
