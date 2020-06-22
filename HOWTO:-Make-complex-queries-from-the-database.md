@@ -56,7 +56,7 @@ If you're installing CloudBench for the first time, the two tables that matter t
 runtime_app_VM_mrhines
 runtime_os_VM_mrhines
 ```
-`app` means application metrics and `os` means guest Operating system metrics.system metrics and the 2nd
+`app` means application metrics and `os` means guest Operating system metrics.
 
 ## Primary keys
 
@@ -101,7 +101,10 @@ Here, the "leader" VM (e.g. `netclient`) is the the VM object where the timeseri
 First, let's see what keys are available to us:
 ```
 mysql> select JSON_KEYS(document) as 'Keys available' from runtime_app_VM_mrhines where expid = 'EXP-06-19-2020-03-18-35-AM-UTC' and uuid = 'EC0FE3FB-E43A-51A6-B0C4-8251547F2B6C' limit 1;
-| Keys available                                                                                                                                                                                                            | ["time", "uuid", "expid", "time_h", "app_errors", "app_load_id", "time_cbtool", "app_bandwidth", "time_cbtool_h", "app_load_level", "app_load_profile", "app_load_duration", "app_quiescent_time", "app_completion_time"] 
+
+| Keys available                                                                                                                                                                                                            
+
+| ["time", "uuid", "expid", "time_h", "app_errors", "app_load_id", "time_cbtool", "app_bandwidth", "time_cbtool_h", "app_load_level", "app_load_profile", "app_load_duration", "app_quiescent_time", "app_completion_time"] 
 1 row in set (0.00 sec)
 ```
 
@@ -112,6 +115,7 @@ OK, let's choose bandwidth from netperf:
 
 ```
 mysql> select STR_TO_DATE(document->>'$.time_h', '%m/%d/%Y %r UTC') as date, document->>'$.app_bandwidth.val' as 'Throughput', document->>'$.app_bandwidth.units' as 'Unit' from runtime_app_VM_mrhines where expid = 'EXP-06-19-2020-03-18-35-AM-UTC' and uuid = 'EC0FE3FB-E43A-51A6-B0C4-8251547F2B6C';
+
 +---------------------+------------+------+
 | date                | Throughput | Unit |
 +---------------------+------------+------+
@@ -130,6 +134,7 @@ Now, let's take a look at guest operating system metrics and see what keys are a
 ```
 mysql> select JSON_KEYS(document) as 'Keys available' from runtime_os_VM_mrhines where expid = 'EXP-06-19-2020-03-18-35-AM-UTC' and uuid = 'EC0FE3FB-E43A-51A6-B0C4-8251547F2B6C' limit 1;
 | Keys available
+
 | ["time", "uuid", "expid", "time_h", "cpu_num", "cpu_wio", "pkts_in", "boottime", "bytes_in", "cpu_idle", "cpu_intr", "cpu_nice", "cpu_user", "load_one", "mem_free", "pkts_out", "proc_run", "bytes_out", "cpu_aidle", "cpu_sintr", "cpu_speed", "cpu_steal", "disk_free", "load_five", "mem_dirty", "mem_total", "swap_free", "cpu_system", "disk_total", "ds_KB_read", "mem_cached", "mem_mapped", "mem_shared", "proc_total", "swap_total", "tcp_closed", "tcp_listen", "ds_KB_write", "ds_ios_read", "mem_buffers", "tcp_closing", "tcp_lastack", "tcp_synrecv", "tcp_synsent", "tcp_synwait", "tcp_unknown", "ds_in_flight", "ds_ios_write", "load_fifteen", "swap_KB_read", "tcp_finwait1", "tcp_finwait2", "tcp_timewait", "latest_update", "mem_anonpages", "mem_writeback", "part_max_used", "swap_KB_write", "swap_ios_read", "tcp_closewait", "swap_in_flight", "swap_ios_write", "tcp_established", "ds_procs_blocked", "ds_procs_running", "swap_procs_blocked", "swap_procs_running", "mem_hardware_corrupted"] |
 ```
 
@@ -176,6 +181,7 @@ Here is a list of available keys VM provisioning metric keys:
 
 ```
 mysql> select JSON_KEYS(document) as 'Keys available' from management_VM_mrhines where expid = 'EXP-06-19-2020-03-18-35-AM-UTC' and uuid = 'EC0FE3FB-E43A-51A6-B0C4-8251547F2B6C' limit 1;
+
 | ["ai", "_id", "name", "role", "size", "type", "uuid", "abort", "aidrs", "expid", "model", "state", "tenant", "ai_name", "netname", "pattern", "cloud_ip", "comments", "imageid1", "obj_type", "vmc_name", "host_name", "aidrs_name", "cloud_name", "vmc_cloud_ip", "cloud_hostname", "last_known_state", "utc_offset_delta", "mgt_005_file_transfer", "application_start_on_vm", "mgt_004_network_acessible", "mgt_007_application_start", "instance_preparation_on_vm", "dostaging_005_get_size_time", "mgt_006_instance_preparation", "dostaging_004_get_sshkey_time", "dostaging_003_get_imageid_time", "dostaging_001_authenticate_time", "mgt_002_provisioning_request_sent", "dostaging_007_instance_active_time", "dostaging_006_instance_creation_time", "dostaging_008_instance_reachable_time", "mgt_003_provisioning_request_completed", "mgt_001_provisioning_request_originated", "dostaging_002_check_existing_instance_time"] |
 ```
 
