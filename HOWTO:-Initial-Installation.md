@@ -5,7 +5,7 @@
 ```git clone https://github.com/ibmcb/cbtool.git``` 
 
 #### STEP 2 - Run the CBTOOL's automated installer and just follow the instructions there:
-```~/cbtool/install -r orchestrator``` 
+```~/cbtool/cbtool/install -r orchestrator``` 
 
 After the install is executed successfully (i.e., the message ```All dependencies are in place``` is displayed). 
 
