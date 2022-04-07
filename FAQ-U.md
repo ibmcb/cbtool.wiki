@@ -94,7 +94,7 @@ UA8:Yes. The first versions of CBTOOL ignored the use of `cloud-init` due to its
 
 **UQ9**: <a name="uq9"/>How can I quickly check if CBTOOL is properly configured to deploy VMs in my cloud`?
 
-UA9: Once a cloud is attached, take note of the name or identifier (`imaged`) for at least one base (unconfigured) Ubuntu or RHEL/Centos/Fedora image to be used later for the creation of the workloads (e.g., "ami-a9d276c9" on EC2's "us-west-2" or "ubuntu-1604-xenial-v20161221" on Google Compute Engine"). You can now try the following commands:
+UA9: Once a cloud is attached, take note of the name or identifier (`imageid`) for at least one base (unconfigured) Ubuntu or RHEL/Centos/Fedora image to be used later for the creation of the workloads (e.g., "ami-a9d276c9" on EC2's "us-west-2" or "ubuntu-1604-xenial-v20161221" on Google Compute Engine"). You can now try the following commands:
 
 1. `vmattach check:<imageid>`: if successful, it will ensure that CB can interact with the cloud, a deploy a running instance.
 
