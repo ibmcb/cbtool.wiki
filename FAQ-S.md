@@ -113,7 +113,7 @@ Please note that this configuration assumes that actual instances that form a VA
 
 ***
 
-**SQ7**: <a name="sq7"/> Are there any tools available to help with the building of images containing all the requirements for different _Virtua Application_ types?
+**SQ7**: <a name="sq7"/> Are there any tools available to help with the building of images containing all the requirements for different _Virtual Application_ types?
 
 SA7: Yes, CB has tooling which allows the creation of Docker and KVM/QEMU (QCOW2) images for all [supported workloads](https://github.com/ibmcb/cbtool/wiki/DOC:-Supported-Virtual-Applications) plus the Orchestrator Node. Full details are discussed [here](https://github.com/ibmcb/cbtool/wiki/HOWTO:-Creating-images-for-additional-Virtual-Application-types)
 
