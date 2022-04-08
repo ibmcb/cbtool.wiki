@@ -26,7 +26,7 @@ SQ5. [Can I run multiple instances of CBTOOL on the same orchestrator node?](htt
 
 SQ6. [I want to run the CBTOOL orchestrator node outside the cloud/I want to run a single large CBTOOL orchestrator node that benchmarks multiple clouds. How should I configure CBTOOL?](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq6)
 
-SQ7. [Are there any tools available to help with the building of images containing all the requirements for different _Virtua Application_ types](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq7)
+SQ7. [Are there any tools available to help with the building of images containing all the requirements for different _Virtual Application_ types](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq7)
 
 SQ8. [Is it possible to programmatically/automatically create a private cloud configuration file?](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq8)
 
