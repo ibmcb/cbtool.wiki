@@ -154,6 +154,96 @@ WA10: Yes
 
 ***
 
-**WQ11**: <a name="wq10"/>Can I temporarily stop/suspend load generation on a a single _Virtual Application_?
+**WQ11**: <a name="wq11"/>Can I temporarily stop/suspend load generation on a a single _Virtual Application_?
 
 WA11: Yes, just change the `state` of _Virtual Application_ Instance, e.g., `statealter ai_1 stopped`. The _Load Manager_ process, running in all "load generator" _VMs_, will stop generating load (the application restart scripts are still executed every 5 seconds). In order to resume load, just do `statealter ai_1 attached`
+
+***
+
+**WQ12**: <a name="wq11"/> Which "tunable" parameters are available for given _Virtual Application_ type? How can I alter these?
+
+WA12: First of all, just issue the command `typeshow <virtual application type>` (the list of available types is obtained via `typelist`) on the CB CLI. An illustrative example:
+
+```
+(CBWKS0) typeshow cassandra_ycsb
+The AI with the type cassandra_ycsb has the following configuration on experiment (Cloud CBWKS0) :
+
+description: Deploys a Cassandra cluster (N seed instances and M data instances),
+plus one instance running the YCSB benchmark. This single instance
+sends requests to all seed node instances simultaneously.
+  - LOAD_PROFILE possible values: workloada,workloadb,workloadc,workloadd,workloade,workloadf (for a proper
+    description, consult the section "Core Workloads" on the YCSB
+    documentation)
+  - LOAD_LEVEL meaning: number of threads on YCSB (parameter -threads).
+  - LOAD_DURATION meaning: not used, a run ends when all YCSB
+    operations (default is 1000) are finished.
+  - COMMENT: One of the "Big Data" Workloads. One of the two
+    Virtual Applications types selected for the SPECCloud 2014 v1.0
+    benchmark. When new seed nodes are added (after an "airesize")
+    the VM running YCSB will automatically direct requests to these
+    new seed nodes.
+
+# Attributes MANDATORY for all Virtual Applications:
+
+sut: ycsb->2_x_seed
+load_balancer_supported: False
+resize_supported: True
+regenerate_data: True
+role_list: ycsb,seed
+load_generator_role: ycsb
+load_manager_role: ycsb
+metric_aggregator_role: ycsb
+capture_role: ycsb
+load_balancer: False
+load_profile: workloadd
+load_level: 1
+load_duration: 60
+reported_metrics: throughput,latency,datagen_time,datagen_size,completion_time,errors,insert_operations,read_operations,quiescent_time
+
+# Virtual Application-specific MANDATORY attributes:
+
+category: transactional
+profiles: workloada,workloadb,workloadc,workloadd,workloade,workloadf
+reference: https://github.com/brianfrankcooper/YCSB
+license: Apache v2
+
+cassandra_setup1: cb_restart_node.sh
+seed_setup1: cb_restart_seed.sh
+ycsb_setup2: cb_setup_ycsb.sh
+cassandra_reset1: cb_restart_node.sh
+seed_reset1: cb_restart_seed.sh
+cassandra_resize1: cb_restart_node.sh
+seed_resize1: cb_restart_seed.sh
+ycsb_start1: cb_run_ycsb.sh
+
+# Virtual Application-specific OPTIONAL attributes:
+
+app_collection: lazy
+cassandra_data_dir: /dbstore
+cassandra_data_fstyp: ext4
+database_size_versus_memory: 0.5
+drop_keyspace: 1
+input_records: 10000
+java_home: auto
+java_ver: 8
+jvm_stack_size: 1024k
+load_generator_sources: 1
+load_threads: 8
+operation_count: 10000
+read_ratio: workloaddefault
+record_size: 2.35
+replication_factor: 3
+seed_data_dir: /dbstore
+seed_data_fstyp: ext4
+seed_ram_percentage: AUTO
+update_ratio: workloaddefault
+ycsb_data_fstyp: ext4
+ycsb_profile: cassandra-10
+yscb_data_dir: /dbstore
+```
+
+Here we can see `Attributes MANDATORY for all Virtual Applications`, `Virtual Application-specific MANDATORY attributes`, `Virtual Application-specific OPTIONAL attributes`. Each of these attributes can be changed, either statically (changes directly your [private configuration file](https://github.com/ibmcb/cbtool/wiki/FAQ-S#wiki-sq2)) or [dynamically](https://github.com/ibmcb/cbtool/wiki/FAQ-C#wiki-cq4). Please note that the values present here are the **default** values for attribute.
+
+As an illustrative example, let's deploy a single application instance of this _Virtual Application_ type (`cassandra_ycsb`) with a higher thread count `load_threads` and bigger record size `record_size`). On the CB CLI, we issue the command:
+
+```aiattach cassandra_ycsb default default none none none load_threads=16,record_size=10```
