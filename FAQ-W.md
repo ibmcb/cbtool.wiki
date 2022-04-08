@@ -247,3 +247,5 @@ Here we can see `Attributes MANDATORY for all Virtual Applications`, `Virtual Ap
 As an illustrative example, let's deploy a single application instance of this _Virtual Application_ type (`cassandra_ycsb`) with a higher thread count `load_threads` and bigger record size `record_size`). On the CB CLI, we issue the command:
 
 ```aiattach cassandra_ycsb default default none none none load_threads=16,record_size=10```
+
+Once this _Virtual Application_ instance is deployed, one can check that these are indeed the new values for the aforementioned parameters by issuing `aishow ai_<number obtained from the output of the previous command>`
