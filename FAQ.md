@@ -120,6 +120,8 @@ WQ10. [Can I deploy multiple "load generator" _VMs_ into a single _Virtual Appli
 
 WQ11. [Can I temporarily stop/suspend load generation on a a single _Virtual Application_?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq11)
 
+WQ12. [Which "tunable" parameters are available for given _Virtual Application_ type? How can I alter these?](https://github.com/ibmcb/cbtool/wiki/FAQ-W#wiki-wq12)
+
 ## Cloud-Specific
 
 ### OpenStack <a name="csoskq"/>
